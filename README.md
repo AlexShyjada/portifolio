@@ -21,11 +21,14 @@ Os textos das listas ficam em `src/data/site.ts`. Os títulos das seções ficam
 O que ainda é de exemplo está marcado com `PROVISÓRIO`:
 
 - contato, redes sociais e páginas legais
-- logotipo, em `src/components/Wordmark.tsx`
 - projetos
 - clientes e depoimentos
 - fotos e números
 - respostas das dúvidas frequentes
+
+## Logotipo
+
+O logotipo fica em `src/components/Wordmark.tsx` e o ícone da aba em `src/app/icon.svg`.
 
 ## Fontes e ícones
 

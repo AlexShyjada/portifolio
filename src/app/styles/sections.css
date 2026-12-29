@@ -4,7 +4,7 @@
 .header.on-dark { color: var(--white); background: rgb(9 9 11 / 0.64); --fill: rgb(255 255 255 / 0.06); --cta: #fff; --cta-tx: #000; }
 .header__row { position: relative; display: flex; align-items: center; justify-content: space-between; height: 64px; padding-inline: calc(var(--gutter) + var(--pad-x) + 1px); transition: height 0.4s; }
 .header__logo { display: grid; align-items: center; height: 44px; }
-.wordmark { width: 133px; height: auto; fill: currentColor; overflow: visible; } .wordmark text { font: 700 20px var(--font); }
+.wordmark { width: min(150px, 100vw - 224px); height: auto; fill: currentColor; }
 .header__nav { display: none; position: absolute; left: 50%; translate: -50% 0; padding: 4px; border-radius: 8px; background: var(--fill); }
 .header__nav a { display: block; padding: 4px 16px; border-radius: 4px; font-size: 14px; font-weight: 500; transition: background 0.3s; } .header__nav a:hover { background: var(--fill); }
 .header__end { display: flex; align-items: center; padding: 4px; border-radius: 999px; background: var(--fill); }
@@ -23,13 +23,13 @@
 .menu__status, .menu__social { display: flex; align-items: center; margin-top: 12px; padding-top: 20px; border-top: 1px solid var(--line-dark); color: var(--n-400); font-size: 14px; } .menu__social { gap: 24px; margin-top: 20px; }
 .status i, .menu__status i { flex: none; width: 8px; height: 8px; margin-right: 12px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 0 var(--ok); animation: pulse 2s infinite; }
 @keyframes pulse { 70%, 100% { box-shadow: 0 0 0 8px transparent; } }
-@media (min-width: 390px) and (max-width: 809px) { .wordmark { width: 133px; } }
 @media (min-width: 810px) {
   .header__row { height: 79px; } .is-compact .header__row { height: 64px; }
   .header__nav { display: flex; } .header__nav a { padding-inline: 11px; }
   .wordmark { width: 177px; } .header__menu { display: none; } .header__end { gap: 16px; padding: 0; background: none; } .header__cta { display: flex; width: 40px; } .header__cta .roll { display: none; } .lang > button { height: 40px; }
 }
-@media (min-width: 1200px) { .header__nav a { padding-inline: 16px; } .header__cta { width: auto; padding-inline: 16px; } .header__cta .roll { display: block; } }
+@media (min-width: 810px) and (max-width: 959px) { .header__nav { display: none; } .header__menu { display: flex; } }
+@media (min-width: 1200px) { .header .wordmark { width: 200px; } .header__nav a { padding-inline: 16px; } .header__cta { width: auto; padding-inline: 16px; } .header__cta .roll { display: block; } }
 
 /* Abertura */
 .hero { --bg: linear-gradient(var(--ink) 8%, var(--deep-1) 50%, var(--paper)); padding-top: 64px; }
