@@ -108,6 +108,10 @@ h1 { font-size: clamp(30px, calc(10.7vw - 9px), 72px); line-height: 1.15; letter
 @media (min-width: 1200px) { .problems__body { gap: 160px; } .problems__grid { grid-template-columns: repeat(4, 1fr); } .problems__grid li { min-height: 320px; } .solution { grid-template-columns: 1.3333fr 1fr 1fr; } .solution__intro { grid-column: auto; } }
 
 /* Projetos */
+.segments { display: flex; width: fit-content; max-width: 100%; margin-bottom: calc(24px - var(--gap)); padding: 4px; border-radius: 12px; background: var(--paper); }
+.segments button { min-height: 44px; padding: 8px 14px; border-radius: 8px; color: var(--n-600); font-size: 14px; line-height: 20px; font-weight: 500; transition: background 0.3s, color 0.3s; } .segments button:hover { color: var(--ink); }
+.segments [aria-selected='true'] { background: var(--white); color: var(--ink); box-shadow: 0 1px 4px rgb(0 0 0 / 0.12); }
+.carousel { animation: appear 0.4s; } .caption .caption__context { margin: 4px 0 0; color: var(--n-600); }
 .projects .head { max-width: 720px; } .projects .lead { max-width: 560px; }
 .carousel { margin-right: calc((100% - 100vw) / 2); }
 .carousel__track { position: relative; display: flex; gap: 16px; margin: -24px 0 -64px -48px; padding: 24px 16px 64px 48px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 48px; scrollbar-width: none; }
@@ -123,6 +127,7 @@ h1 { font-size: clamp(30px, calc(10.7vw - 9px), 72px); line-height: 1.15; letter
   .carousel__track { gap: 40px; } .carousel__track > li { width: 720px; aspect-ratio: auto; height: 457px; --w: 62%; } .carousel__track .tag { top: 24px; right: 24px; } .case__screen { top: 12%; }
   .carousel__foot { grid-template-columns: 1fr auto; width: 720px; margin-top: 40px; } .carousel__captions { max-width: 738px; } .carousel__nav { order: 0; } .caption h3 { font-size: 24px; line-height: 32px; letter-spacing: -0.5px; } .caption p, .caption li { font-size: 16px; line-height: 24px; }
 }
+@media (min-width: 810px) { .segments { margin-bottom: calc(40px - var(--gap)); } .segments button { padding-inline: 20px; font-size: 16px; line-height: 24px; } }
 @media (min-width: 1200px) { .carousel__track > li { width: 850px; height: 540px; } .carousel__foot { width: 850px; } }
 
 /* Depoimentos */

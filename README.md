@@ -21,7 +21,7 @@ Os textos das listas ficam em `src/data/site.ts`. Os títulos das seções ficam
 O que ainda é de exemplo está marcado com `PROVISÓRIO`:
 
 - contato, redes sociais e páginas legais
-- projetos
+- projetos, separados em `experiencia` e `cliente` pelo campo `group`
 - clientes e depoimentos
 - fotos e números
 - respostas das dúvidas frequentes
