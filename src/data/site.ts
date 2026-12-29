@@ -44,16 +44,8 @@ export type ScreenKind = 'campus' | 'lobby' | 'matricula' | 'limites' | 'sistema
 
 // PROVISÓRIO: projetos de exemplo, com telas desenhadas em código.
 // Para usar uma imagem sua, salve em public/ e preencha `image` com '/arquivo.jpg'.
-// Em experiências profissionais, `context` traz cargo, empresa e período. Em clientes, o nome do cliente.
-export const caseGroups = [
-  { id: 'experiencia', label: 'Experiências profissionais' },
-  { id: 'cliente', label: 'Clientes' },
-] as const;
-
-export const cases: { group: (typeof caseGroups)[number]['id']; context: string; kind: ScreenKind; name: string; tag: string; summary: string; points: string[]; image?: string }[] = [
+export const cases: { kind: ScreenKind; name: string; tag: string; summary: string; points: string[]; image?: string }[] = [
   {
-    group: 'experiencia',
-    context: 'Cargo na Empresa, ano a ano',
     kind: 'campus',
     name: 'Portal do aluno',
     tag: 'Universidade',
@@ -61,8 +53,6 @@ export const cases: { group: (typeof caseGroups)[number]['id']; context: string;
     points: ['Aulas, prazos e notas reunidos na mesma tela.', 'Hierarquia definida pela urgência de cada tarefa.', 'Leitura confortável no celular, onde a maioria dos alunos consulta o portal.'],
   },
   {
-    group: 'cliente',
-    context: 'Cliente 1',
     kind: 'lobby',
     name: 'Lobby de jogos',
     tag: 'Cassino',
@@ -70,8 +60,6 @@ export const cases: { group: (typeof caseGroups)[number]['id']; context: string;
     points: ['Busca e filtros por tipo de mesa.', 'Saldo separado de bônus.', 'Limites de jogo acessíveis em todas as telas.'],
   },
   {
-    group: 'experiencia',
-    context: 'Cargo na Empresa, ano a ano',
     kind: 'matricula',
     name: 'Matrícula on-line',
     tag: 'Universidade',
@@ -79,8 +67,6 @@ export const cases: { group: (typeof caseGroups)[number]['id']; context: string;
     points: ['Uma decisão por etapa.', 'Erros explicados ao lado do campo.', 'Retomada do ponto em que a pessoa parou.'],
   },
   {
-    group: 'cliente',
-    context: 'Cliente 2',
     kind: 'limites',
     name: 'Carteira e limites',
     tag: 'Cassino',
@@ -88,8 +74,6 @@ export const cases: { group: (typeof caseGroups)[number]['id']; context: string;
     points: ['Custos e prazos antes da confirmação.', 'Limite diário fácil de editar.', 'Pausa de conta sem labirinto.'],
   },
   {
-    group: 'experiencia',
-    context: 'Cargo na Empresa, ano a ano',
     kind: 'sistema',
     name: 'Design system',
     tag: 'Sistema',
@@ -97,8 +81,6 @@ export const cases: { group: (typeof caseGroups)[number]['id']; context: string;
     points: ['Um tema para cada marca.', 'Estados documentados.', 'Contraste conferido em cada par de cores.'],
   },
   {
-    group: 'cliente',
-    context: 'Cliente 3',
     kind: 'boletim',
     name: 'App de notas',
     tag: 'Universidade',
