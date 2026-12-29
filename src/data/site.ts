@@ -40,18 +40,33 @@ export const nav = [
   { label: 'Processo', href: '#processo' },
 ];
 
+/** Comentário de estratégia ligado à seção do site com data-nota igual a `id`. */
+export type SiteNote = { id: string; title: string; text: string; criterion?: string };
+
 export type ScreenKind = 'campus' | 'lobby' | 'matricula' | 'limites' | 'sistema' | 'boletim';
 
 // PROVISÓRIO: projetos de exemplo, com telas desenhadas em código.
 // Para usar uma imagem sua, salve em public/ e preencha `image` com '/arquivo.jpg'.
+// No celular e no tablet, no lugar do botão aparecem as capturas de `shots`.
 // Para o botão "Navegar no site", preencha `site` com o endereço do site ou com uma pasta de public/.
-export const cases: { kind: ScreenKind; name: string; tag: string; summary: string; points: string[]; image?: string; site?: string }[] = [
+export const cases: { kind: ScreenKind; name: string; tag: string; summary: string; points: string[]; image?: string; site?: string; notes?: SiteNote[]; shots?: { src: string; alt: string }[] }[] = [
   {
     kind: 'campus',
     name: 'Portal do aluno',
     tag: 'Universidade',
     summary: 'Projeto de exemplo. Um painel que mostra primeiro o que vence hoje e deixa o restante do semestre a um toque de distância.',
     site: '/exemplos/portal/index.html',
+    shots: [
+      { src: '/exemplos/portal/tela-hoje.webp', alt: 'Tela Hoje: entrega do relatório de Estatística em destaque e a próxima aula.' },
+      { src: '/exemplos/portal/tela-prazos.webp', alt: 'Tela Prazos: lista de entregas com caixas para marcar o que foi feito.' },
+      { src: '/exemplos/portal/tela-disciplinas.webp', alt: 'Tela Disciplinas: média atual de cada matéria.' },
+    ],
+    notes: [
+      { id: 'hoje', title: 'Hoje', text: 'Vem primeiro porque responde à pergunta que traz o aluno ao portal: o que eu preciso fazer agora? O prazo do dia ocupa mais espaço do que qualquer outra informação.', criterion: 'Uma ação principal por tela.' },
+      { id: 'prazos', title: 'Prazos', text: 'Fica logo abaixo para quem já resolveu o dia e quer planejar a semana. Marcar uma entrega como feita acontece na própria lista, sem abrir outra tela.', criterion: 'Área de toque de 56 px em cada item.' },
+      { id: 'disciplinas', title: 'Disciplinas', text: 'Aparece depois dos prazos porque a média muda pouco durante a semana. Os três cartões têm o mesmo formato, para o aluno comparar sem reler.' },
+      { id: 'ajuda', title: 'Ajuda', text: 'Fecha a página para quem não achou o que procurava. Oferece um único caminho, a secretaria, em vez de uma lista de setores.' },
+    ],
     points: ['Aulas, prazos e notas reunidos na mesma tela.', 'Hierarquia definida pela urgência de cada tarefa.', 'Leitura confortável no celular, onde a maioria dos alunos consulta o portal.'],
   },
   {

@@ -36,7 +36,8 @@ export function Projects() {
                 <h3>{c.name}</h3>
                 <p>{c.summary}</p>
                 <ul className="bullets">{c.points.map((p) => <li key={p}>{p}</li>)}</ul>
-                {c.site && <SiteViewer name={c.name} src={c.site} />}
+                {c.shots && <ul className="shots" tabIndex={0} aria-label={`Telas do projeto ${c.name}, role para o lado`}>{c.shots.map((s) => <li key={s.src}><img src={s.src} alt={s.alt} width={390} height={640} loading="lazy" /></li>)}</ul>}
+                {c.site && <SiteViewer id={c.kind} name={c.name} src={c.site} notes={c.notes} />}
               </div>
             ))}
           </div>

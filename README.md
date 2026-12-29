@@ -36,4 +36,8 @@ Manrope e Geist Pixel, ambas sob a SIL Open Font License. Ícones do Lucide (ISC
 
 ## Navegar no site
 
-Em `src/data/site.ts`, preencha `site` no projeto para mostrar o botão "Navegar no site". Aceita o endereço de um site no ar ou de uma pasta em `public/`, como `/exemplos/portal/index.html`. O site só carrega depois do clique. Alguns sites externos bloqueiam a exibição dentro de outros: teste antes de publicar.
+Em `src/data/site.ts`, preencha `site` no projeto para mostrar o botão "Navegar no site". Aceita um site no ar ou uma pasta em `public/`, como `/exemplos/portal/index.html`. O site só carrega depois do clique, e o endereço `/#projeto-campus` abre a tela direto.
+
+Para os comentários à direita, preencha `notes`. No site, marque cada seção com `data-nota="id"`, usando o mesmo `id` do comentário, e inclua `public/exemplos/notas.js`. A navegação e os comentários existem a partir de 1024 px. Em telas menores, o projeto mostra as capturas de `shots`.
+
+Alguns sites externos bloqueiam a exibição dentro de outros: teste antes de publicar.

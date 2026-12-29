@@ -1,54 +1,108 @@
 'use client';
 
-import { ArrowLeft, ExternalLink, Monitor, Smartphone, X } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { ArrowLeft, ExternalLink, MessageSquareText, Monitor, X } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import type { SiteNote } from '@/data/site';
+import { prefersCalm } from '@/lib/hooks';
 import { cx } from './ui';
 
-/** Janela para navegar em um site sem sair do portfólio. O site só carrega depois do clique. */
-export function SiteViewer({ name, src }: { name: string; src: string }) {
+/**
+ * Site do projeto à esquerda e comentários de estratégia à direita.
+ * Só existe a partir de 1024 px. Em telas menores, o projeto mostra capturas de tela.
+ * O site avisa qual seção está visível por meio de public/exemplos/notas.js.
+ */
+export function SiteViewer({ id, name, src, notes = [] }: { id: string; name: string; src: string; notes?: SiteNote[] }) {
+  const hash = `#projeto-${id}`;
   const dialog = useRef<HTMLDialogElement>(null);
+  const frame = useRef<HTMLIFrameElement>(null);
+  const list = useRef<HTMLOListElement>(null);
+  const target = useRef<{ id: string; until: number } | null>(null);
   const [open, setOpen] = useState(false);
-  const [phone, setPhone] = useState(false);
   const [ready, setReady] = useState(false);
+  const [panel, setPanel] = useState(true);
+  const [active, setActive] = useState(notes[0]?.id);
+
+  const close = useCallback(() => dialog.current?.close(), []);
+
+  // O endereço muda para #projeto-…, então a tela pode ser compartilhada e o Voltar do navegador a fecha.
+  useEffect(() => {
+    const wide = matchMedia('(min-width: 1024px)');
+    const sync = () => {
+      if (location.hash !== hash || !wide.matches) return dialog.current?.close();
+      setOpen(true);
+    };
+    sync();
+    addEventListener('popstate', sync);
+    wide.addEventListener('change', sync);
+    return () => { removeEventListener('popstate', sync); wide.removeEventListener('change', sync); };
+  }, [hash]);
 
   useEffect(() => {
     if (!open) return;
     dialog.current!.showModal();
-    // O botão Voltar do navegador fecha a janela em vez de sair do portfólio.
-    history.pushState({ viewer: true }, '');
-    const back = () => dialog.current?.close();
-    addEventListener('popstate', back);
-    return () => removeEventListener('popstate', back);
-  }, [open]);
+    const listen = (e: MessageEvent) => {
+      if (e.source !== frame.current?.contentWindow) return;
+      if (e.data?.tipo === 'fechar') close();
+      if (e.data?.tipo !== 'secao') return;
+      // Durante a rolagem pedida por um clique, ignora as seções do caminho.
+      if (target.current && target.current.id !== e.data.id && Date.now() < target.current.until) return;
+      target.current = null;
+      setActive(e.data.id);
+    };
+    addEventListener('message', listen);
+    return () => removeEventListener('message', listen);
+  }, [open, close]);
 
-  const close = () => dialog.current!.close();
-  const closed = () => { setOpen(false); setReady(false); setPhone(false); if (history.state?.viewer) history.back(); };
-  const loaded = (e: React.SyntheticEvent<HTMLIFrameElement>) => {
-    setReady(true);
-    // Esc também funciona com o foco dentro do site, quando ele está no mesmo domínio.
-    try { e.currentTarget.contentWindow!.addEventListener('keydown', (k) => k.key === 'Escape' && close()); } catch { /* outro domínio */ }
+  useEffect(() => {
+    const el = list.current?.querySelector<HTMLElement>('[aria-current]');
+    if (el) list.current!.scrollTo({ top: el.offsetTop - 24, behavior: prefersCalm() ? 'instant' : 'smooth' });
+  }, [active, open, panel]);
+
+  const show = () => { history.pushState({ viewer: true }, '', hash); setOpen(true); };
+  const closed = () => {
+    setOpen(false); setReady(false); setActive(notes[0]?.id);
+    if (location.hash !== hash) return;
+    if (history.state?.viewer) history.back(); else history.replaceState(null, '', location.pathname);
+  };
+  const goTo = (note: string) => {
+    target.current = { id: note, until: Date.now() + 1500 };
+    setActive(note);
+    frame.current?.contentWindow?.postMessage({ tipo: 'ir', id: note }, '*');
   };
 
   return (
     <>
-      <button type="button" className="btn viewer__open" aria-haspopup="dialog" onClick={() => setOpen(true)}>
+      <button type="button" className="btn viewer__open" aria-haspopup="dialog" onClick={show}>
         <Monitor size={16} aria-hidden="true" />Navegar no site<span className="sr"> {name}</span>
       </button>
       {open && (
         <dialog ref={dialog} className="viewer" aria-label={`Site do projeto ${name}`} onClose={closed}>
           <div className="viewer__bar">
-            <button type="button" className="viewer__back" onClick={close}><ArrowLeft size={20} aria-hidden="true" />Voltar</button>
+            <button type="button" className="viewer__back" onClick={close}><ArrowLeft size={20} aria-hidden="true" />Voltar ao portfólio</button>
             <p>{name}</p>
-            <div className="viewer__sizes" role="group" aria-label="Tamanho da tela">
-              <button type="button" aria-pressed={!phone} onClick={() => setPhone(false)}><Monitor size={16} aria-hidden="true" />Desktop</button>
-              <button type="button" aria-pressed={phone} onClick={() => setPhone(true)}><Smartphone size={16} aria-hidden="true" />Celular</button>
+            <div>
+              {notes.length > 0 && <button type="button" className="viewer__toggle" aria-pressed={panel} onClick={() => setPanel(!panel)}><MessageSquareText size={16} aria-hidden="true" />Comentários</button>}
+              <a href={src} target="_blank" rel="noreferrer" aria-label="Abrir em nova aba" title="Abrir em nova aba"><ExternalLink size={16} aria-hidden="true" /></a>
+              <button type="button" className="viewer__close" aria-label="Fechar" onClick={close}><X size={20} aria-hidden="true" /></button>
             </div>
-            <a href={src} target="_blank" rel="noreferrer" aria-label="Abrir em nova aba"><ExternalLink size={16} aria-hidden="true" /><span>Abrir em nova aba</span></a>
-            <button type="button" className="viewer__close" aria-label="Fechar" onClick={close}><X size={20} aria-hidden="true" /></button>
           </div>
-          <div className={cx('viewer__stage', phone && 'is-phone')}>
-            {!ready && <p role="status">Carregando o site…</p>}
-            <iframe src={src} title={`Site do projeto ${name}`} onLoad={loaded} className={cx(ready && 'is-ready')} />
+          <div className={cx('viewer__body', panel && notes.length > 0 && 'has-notes')}>
+            <div className="viewer__stage">
+              {!ready && <p role="status">Carregando o site…</p>}
+              <iframe ref={frame} src={src} title={`Site do projeto ${name}`} onLoad={() => setReady(true)} className={cx(ready && 'is-ready')} />
+            </div>
+            <aside className="viewer__notes" aria-label="Comentários de estratégia">
+              <h2>Por que cada seção está aqui</h2>
+              <ol ref={list}>
+                {notes.map((n) => (
+                  <li key={n.id}>
+                    <button type="button" aria-current={n.id === active || undefined} onClick={() => goTo(n.id)}>
+                      <strong>{n.title}</strong><span>{n.text}</span>{n.criterion && <small>{n.criterion}</small>}
+                    </button>
+                  </li>
+                ))}
+              </ol>
+            </aside>
           </div>
         </dialog>
       )}
