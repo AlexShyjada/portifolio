@@ -23,9 +23,9 @@ export function Projects() {
         <ul className="carousel__track" ref={track} tabIndex={0} aria-label="Projetos, role para o lado"
           onScroll={(e) => setAt(Math.min(cases.length - 1, Math.round(e.currentTarget.scrollLeft / step())))}>
           {cases.map((c, i) => (
-            <li key={c.name} className={cx(`case--${c.kind}`, i === at && 'is-active')} aria-label={c.name}>
+            <li key={c.name} style={{ background: c.bg }} className={cx(c.kind && `case--${c.kind}`, i === at && 'is-active')} aria-label={c.name}>
               <span className="tag">{c.tag}</span>
-              {c.image ? <img src={c.image} alt={`Tela do projeto ${c.name}`} loading="lazy" /> : <div className="case__screen"><Screen kind={c.kind} /></div>}
+              <div className="case__screen">{c.image ? <img src={c.image} alt={`Tela do projeto ${c.name}`} loading="lazy" /> : c.kind && <Screen kind={c.kind} />}</div>
             </li>
           ))}
         </ul>
@@ -37,7 +37,7 @@ export function Projects() {
                 <p>{c.summary}</p>
                 <ul className="bullets">{c.points.map((p) => <li key={p}>{p}</li>)}</ul>
                 {c.shots && <ul className="shots" tabIndex={0} aria-label={`Telas do projeto ${c.name}, role para o lado`}>{c.shots.map((s) => <li key={s.src}><img src={s.src} alt={s.alt} width={390} height={640} loading="lazy" /></li>)}</ul>}
-                {c.site && <SiteViewer id={c.kind} name={c.name} src={c.site} notes={c.notes} />}
+                {c.site && <SiteViewer id={c.id} name={c.name} src={c.site} notes={c.notes} />}
               </div>
             ))}
           </div>

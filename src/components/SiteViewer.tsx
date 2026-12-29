@@ -9,18 +9,20 @@ import { cx } from './ui';
 /**
  * Site do projeto à esquerda e comentários de estratégia à direita.
  * Só existe a partir de 1024 px. Em telas menores, o projeto mostra capturas de tela.
- * O site avisa qual seção está visível por meio de public/exemplos/notas.js.
+ * O site avisa qual seção está visível por meio de public/projetos/notas.js.
  */
 export function SiteViewer({ id, name, src, notes = [] }: { id: string; name: string; src: string; notes?: SiteNote[] }) {
   const hash = `#projeto-${id}`;
   const dialog = useRef<HTMLDialogElement>(null);
   const frame = useRef<HTMLIFrameElement>(null);
-  const list = useRef<HTMLOListElement>(null);
+  const list = useRef<HTMLDivElement>(null);
   const target = useRef<{ id: string; until: number } | null>(null);
   const [open, setOpen] = useState(false);
   const [ready, setReady] = useState(false);
   const [panel, setPanel] = useState(true);
   const [active, setActive] = useState(notes[0]?.id);
+
+  const pages = [...new Set(notes.map((n) => n.pagina))];
 
   const close = useCallback(() => dialog.current?.close(), []);
 
@@ -55,14 +57,14 @@ export function SiteViewer({ id, name, src, notes = [] }: { id: string; name: st
 
   useEffect(() => {
     const el = list.current?.querySelector<HTMLElement>('[aria-current]');
-    if (el) list.current!.scrollTo({ top: el.offsetTop - 24, behavior: prefersCalm() ? 'instant' : 'smooth' });
+    if (el) list.current!.scrollTo({ top: el.offsetTop - 48, behavior: prefersCalm() ? 'instant' : 'smooth' });
   }, [active, open, panel]);
 
-  const show = () => { history.pushState({ viewer: true }, '', hash); setOpen(true); };
+  const show = () => { history.pushState(null, '', hash); setOpen(true); };
   const closed = () => {
     setOpen(false); setReady(false); setActive(notes[0]?.id);
-    if (location.hash !== hash) return;
-    if (history.state?.viewer) history.back(); else history.replaceState(null, '', location.pathname);
+    // Sem history.back(): as páginas abertas dentro do site também entram no histórico.
+    if (location.hash === hash) history.replaceState(null, '', location.pathname);
   };
   const goTo = (note: string) => {
     target.current = { id: note, until: Date.now() + 1500 };
@@ -93,15 +95,22 @@ export function SiteViewer({ id, name, src, notes = [] }: { id: string; name: st
             </div>
             <aside className="viewer__notes" aria-label="Comentários de estratégia">
               <h2>Por que cada seção está aqui</h2>
-              <ol ref={list}>
-                {notes.map((n) => (
-                  <li key={n.id}>
-                    <button type="button" aria-current={n.id === active || undefined} onClick={() => goTo(n.id)}>
-                      <strong>{n.title}</strong><span>{n.text}</span>{n.criterion && <small>{n.criterion}</small>}
-                    </button>
-                  </li>
+              <div className="viewer__list" ref={list}>
+                {pages.map((page) => (
+                  <section key={page} aria-label={page}>
+                    <h3>{page}</h3>
+                    <ol>
+                      {notes.filter((n) => n.pagina === page).map((n) => (
+                        <li key={n.id}>
+                          <button type="button" aria-current={n.id === active || undefined} onClick={() => goTo(n.id)}>
+                            <strong>{n.titulo}</strong><span>{n.texto}</span>{n.criterio && <small>{n.criterio}</small>}
+                          </button>
+                        </li>
+                      ))}
+                    </ol>
+                  </section>
                 ))}
-              </ol>
+              </div>
             </aside>
           </div>
         </dialog>

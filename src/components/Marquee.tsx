@@ -19,7 +19,7 @@ export function Marquee({ reverse }: { reverse?: boolean }) {
       <button type="button" className="motion-toggle" onClick={() => root.current!.classList.toggle('is-paused')}>Pausar ou retomar a faixa de telas</button>
       <a className="marquee__link" href="#projetos" aria-label="Ver projetos">
         <span className="marquee__track">
-          {[...cases, ...cases].map((c, i) => <span className="marquee__item" key={i}>{c.image ? <img src={c.image} alt="" /> : <Screen kind={c.kind} />}</span>)}
+          {[...cases, ...cases].map((c, i) => <span className="marquee__item" key={i}>{c.kind ? <Screen kind={c.kind} /> : <img src={c.shots?.[0].src ?? c.image} alt="" />}</span>)}
         </span>
       </a>
       <span className="marquee__cursor" ref={pill} aria-hidden="true">Ver projetos</span>

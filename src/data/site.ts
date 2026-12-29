@@ -1,4 +1,5 @@
 import type { BrandName } from '@/lib/brand-icons';
+import alfa from './alfa.json';
 
 /**
  * Todo o conteúdo do site fica aqui.
@@ -41,35 +42,43 @@ export const nav = [
 ];
 
 /** Comentário de estratégia ligado à seção do site com data-nota igual a `id`. */
-export type SiteNote = { id: string; title: string; text: string; criterion?: string };
+export type SiteNote = { id: string; pagina: string; titulo: string; texto: string; criterio?: string };
 
 export type ScreenKind = 'campus' | 'lobby' | 'matricula' | 'limites' | 'sistema' | 'boletim';
 
-// PROVISÓRIO: projetos de exemplo, com telas desenhadas em código.
+// PROVISÓRIO: a partir do segundo, são projetos de exemplo, com telas desenhadas em código.
 // Para usar uma imagem sua, salve em public/ e preencha `image` com '/arquivo.jpg'.
 // No celular e no tablet, no lugar do botão aparecem as capturas de `shots`.
-// Para o botão "Navegar no site", preencha `site` com o endereço do site ou com uma pasta de public/.
-export const cases: { kind: ScreenKind; name: string; tag: string; summary: string; points: string[]; image?: string; site?: string; notes?: SiteNote[]; shots?: { src: string; alt: string }[] }[] = [
+// Para o botão "Navegar no site", preencha `site` com o endereço do site ou com uma pasta de public/projetos/.
+export const cases: { id: string; kind?: ScreenKind; bg?: string; name: string; tag: string; summary: string; points: string[]; image?: string; site?: string; notes?: SiteNote[]; shots?: { src: string; alt: string }[] }[] = [
   {
+    id: 'alfa',
+    bg: '#e9d9d6',
+    name: 'Alfa Consultoria Jurídica',
+    tag: 'Site institucional',
+    summary: 'Empresa júnior de Direito que atende empreendedores em todo o Brasil. O site é de 2020 e aparece aqui em um redesenho feito como estudo.',
+    points: ['18 serviços organizados em seis situações do dia a dia.', 'Uma ação principal por tela, com contraste suficiente para ser vista.', 'Pedido de orçamento com três campos obrigatórios.'],
+    image: '/projetos/alfa/capa.webp',
+    site: '/projetos/alfa/index.html',
+    notes: alfa.notas,
+    shots: [
+      { src: '/projetos/alfa/tela-1-inicio.webp', alt: 'Início: a promessa da Alfa e o botão de orçamento em branco sobre vinho.' },
+      { src: '/projetos/alfa/tela-2-servicos.webp', alt: 'Serviços agrupados pela situação de quem procura ajuda, um grupo aberto por vez.' },
+      { src: '/projetos/alfa/tela-3-registro.webp', alt: 'Detalhe do Registro de marca, com o que costuma entrar no serviço.' },
+      { src: '/projetos/alfa/tela-4-blog.webp', alt: 'Blog com o artigo principal em destaque.' },
+      { src: '/projetos/alfa/tela-5-contato.webp', alt: 'Pedido de orçamento com rótulos sempre visíveis.' },
+    ],
+  },
+  {
+    id: 'campus',
     kind: 'campus',
     name: 'Portal do aluno',
     tag: 'Universidade',
     summary: 'Projeto de exemplo. Um painel que mostra primeiro o que vence hoje e deixa o restante do semestre a um toque de distância.',
-    site: '/exemplos/portal/index.html',
-    shots: [
-      { src: '/exemplos/portal/tela-hoje.webp', alt: 'Tela Hoje: entrega do relatório de Estatística em destaque e a próxima aula.' },
-      { src: '/exemplos/portal/tela-prazos.webp', alt: 'Tela Prazos: lista de entregas com caixas para marcar o que foi feito.' },
-      { src: '/exemplos/portal/tela-disciplinas.webp', alt: 'Tela Disciplinas: média atual de cada matéria.' },
-    ],
-    notes: [
-      { id: 'hoje', title: 'Hoje', text: 'Vem primeiro porque responde à pergunta que traz o aluno ao portal: o que eu preciso fazer agora? O prazo do dia ocupa mais espaço do que qualquer outra informação.', criterion: 'Uma ação principal por tela.' },
-      { id: 'prazos', title: 'Prazos', text: 'Fica logo abaixo para quem já resolveu o dia e quer planejar a semana. Marcar uma entrega como feita acontece na própria lista, sem abrir outra tela.', criterion: 'Área de toque de 56 px em cada item.' },
-      { id: 'disciplinas', title: 'Disciplinas', text: 'Aparece depois dos prazos porque a média muda pouco durante a semana. Os três cartões têm o mesmo formato, para o aluno comparar sem reler.' },
-      { id: 'ajuda', title: 'Ajuda', text: 'Fecha a página para quem não achou o que procurava. Oferece um único caminho, a secretaria, em vez de uma lista de setores.' },
-    ],
     points: ['Aulas, prazos e notas reunidos na mesma tela.', 'Hierarquia definida pela urgência de cada tarefa.', 'Leitura confortável no celular, onde a maioria dos alunos consulta o portal.'],
   },
   {
+    id: 'lobby',
     kind: 'lobby',
     name: 'Lobby de jogos',
     tag: 'Cassino',
@@ -77,6 +86,7 @@ export const cases: { kind: ScreenKind; name: string; tag: string; summary: stri
     points: ['Busca e filtros por tipo de mesa.', 'Saldo separado de bônus.', 'Limites de jogo acessíveis em todas as telas.'],
   },
   {
+    id: 'matricula',
     kind: 'matricula',
     name: 'Matrícula on-line',
     tag: 'Universidade',
@@ -84,6 +94,7 @@ export const cases: { kind: ScreenKind; name: string; tag: string; summary: stri
     points: ['Uma decisão por etapa.', 'Erros explicados ao lado do campo.', 'Retomada do ponto em que a pessoa parou.'],
   },
   {
+    id: 'limites',
     kind: 'limites',
     name: 'Carteira e limites',
     tag: 'Cassino',
@@ -91,6 +102,7 @@ export const cases: { kind: ScreenKind; name: string; tag: string; summary: stri
     points: ['Custos e prazos antes da confirmação.', 'Limite diário fácil de editar.', 'Pausa de conta sem labirinto.'],
   },
   {
+    id: 'sistema',
     kind: 'sistema',
     name: 'Design system',
     tag: 'Sistema',
@@ -98,6 +110,7 @@ export const cases: { kind: ScreenKind; name: string; tag: string; summary: stri
     points: ['Um tema para cada marca.', 'Estados documentados.', 'Contraste conferido em cada par de cores.'],
   },
   {
+    id: 'boletim',
     kind: 'boletim',
     name: 'App de notas',
     tag: 'Universidade',
