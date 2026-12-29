@@ -1,3 +1,5 @@
+import type { BrandName } from '@/lib/brand-icons';
+
 /**
  * Todo o conteúdo do site fica aqui.
  * Itens marcados com PROVISÓRIO precisam ser trocados pelos seus dados reais.
@@ -5,22 +7,30 @@
 
 export const person = {
   name: 'Alex Shyjada',
-  role: 'Designer de UI e UX',
-  // PROVISÓRIO: coloque 'https://wa.me/55DDDNUMERO' e seu e-mail.
-  whatsapp: '',
-  email: '',
-  social: [
-    { label: 'GitHub', note: 'Código', href: 'https://github.com/AlexShyjada' },
-    // PROVISÓRIO: preencha os endereços.
-    { label: 'LinkedIn', note: 'Trajetória', href: '' },
-    { label: 'Behance', note: 'Projetos', href: '' },
-    { label: 'Dribbble', note: 'Telas', href: '' },
-  ],
+  // PROVISÓRIO: preencha `href` com 'https://wa.me/55DDDNUMERO' e 'mailto:voce@dominio.com'.
+  whatsapp: { label: '(00) 00000-0000', href: '' },
+  email: { label: 'contato@seudominio.com.br', href: '' },
 };
 
+// PROVISÓRIO: sem `href`, o item aparece, mas não vira link.
+export const social: { icon: BrandName; label: string; href: string }[] = [
+  { icon: 'linkedin', label: 'LinkedIn', href: '' },
+  { icon: 'instagram', label: 'Instagram', href: '' },
+  { icon: 'behance', label: 'Behance', href: '' },
+  { icon: 'dribbble', label: 'Dribbble', href: '' },
+  { icon: 'x', label: 'X', href: '' },
+  { icon: 'github', label: 'GitHub', href: 'https://github.com/AlexShyjada' },
+];
+
+// PROVISÓRIO: páginas ainda não escritas.
+export const legal = [
+  { label: 'Política de privacidade', href: '' },
+  { label: 'Termos de uso', href: '' },
+  { label: 'Política de cookies', href: '' },
+];
+
 /** Para onde vão os botões de contato: WhatsApp, depois e-mail, depois o rodapé. */
-export const contactHref =
-  person.whatsapp || (person.email ? `mailto:${person.email}` : '#contato');
+export const contactHref = person.whatsapp.href || person.email.href || '#contato';
 
 export const nav = [
   { label: 'Projetos', href: '#projetos' },
@@ -34,82 +44,61 @@ export type ScreenKind = 'campus' | 'lobby' | 'matricula' | 'limites' | 'sistema
 
 // PROVISÓRIO: projetos de exemplo, com telas desenhadas em código.
 // Para usar uma imagem sua, salve em public/ e preencha `image` com '/arquivo.jpg'.
-export const cases: {
-  kind: ScreenKind;
-  name: string;
-  tag: string;
-  summary: string;
-  points: string[];
-  image?: string;
-}[] = [
+export const cases: { kind: ScreenKind; name: string; tag: string; summary: string; points: string[]; image?: string }[] = [
   {
     kind: 'campus',
     name: 'Portal do aluno',
     tag: 'Universidade',
-    summary: 'Projeto de exemplo. Um painel que mostra primeiro o que vence hoje e deixa o restante a um toque.',
-    points: ['Aulas, prazos e notas na mesma tela.', 'Hierarquia por urgência.', 'Leitura confortável no celular.'],
+    summary: 'Projeto de exemplo. Um painel que mostra primeiro o que vence hoje e deixa o restante do semestre a um toque de distância.',
+    points: ['Aulas, prazos e notas reunidos na mesma tela.', 'Hierarquia definida pela urgência de cada tarefa.', 'Leitura confortável no celular, onde a maioria dos alunos consulta o portal.'],
   },
   {
     kind: 'lobby',
     name: 'Lobby de jogos',
     tag: 'Cassino',
-    summary: 'Projeto de exemplo. Um catálogo grande que continua fácil de percorrer, com regras e saldo sempre à vista.',
-    points: ['Busca e filtros por tipo de mesa.', 'Saldo separado de bônus.', 'Limites de jogo acessíveis em toda tela.'],
+    summary: 'Projeto de exemplo. Um catálogo grande que continua fácil de percorrer.',
+    points: ['Busca e filtros por tipo de mesa.', 'Saldo separado de bônus.', 'Limites de jogo acessíveis em todas as telas.'],
   },
   {
     kind: 'matricula',
     name: 'Matrícula on-line',
     tag: 'Universidade',
-    summary: 'Projeto de exemplo. Um formulário longo dividido em etapas curtas, que salva o que já foi preenchido.',
-    points: ['Uma decisão por etapa.', 'Erros explicados ao lado do campo.', 'Retomada de onde a pessoa parou.'],
+    summary: 'Projeto de exemplo. Um formulário longo dividido em etapas curtas, que guarda o que a pessoa já preencheu.',
+    points: ['Uma decisão por etapa.', 'Erros explicados ao lado do campo.', 'Retomada do ponto em que a pessoa parou.'],
   },
   {
     kind: 'limites',
     name: 'Carteira e limites',
     tag: 'Cassino',
     summary: 'Projeto de exemplo. Depósitos, saques e limites pessoais explicados em linguagem direta.',
-    points: ['Custos e prazos antes da confirmação.', 'Limite diário editável.', 'Pausa de conta sem labirinto.'],
+    points: ['Custos e prazos antes da confirmação.', 'Limite diário fácil de editar.', 'Pausa de conta sem labirinto.'],
   },
   {
     kind: 'sistema',
     name: 'Design system',
     tag: 'Sistema',
     summary: 'Projeto de exemplo. Componentes e tokens compartilhados entre produtos com marcas diferentes.',
-    points: ['Temas por marca.', 'Estados documentados.', 'Contraste conferido em cada par de cores.'],
+    points: ['Um tema para cada marca.', 'Estados documentados.', 'Contraste conferido em cada par de cores.'],
   },
   {
     kind: 'boletim',
     name: 'App de notas',
     tag: 'Universidade',
-    summary: 'Projeto de exemplo. O semestre inteiro em um gráfico simples, com a média necessária para passar.',
+    summary: 'Projeto de exemplo. O semestre inteiro em um gráfico simples, com a nota necessária para passar.',
     points: ['Resposta direta para “quanto eu preciso tirar?”.', 'Avisos configuráveis.', 'Funciona com texto ampliado.'],
   },
 ];
 
 export const benefits = [
-  { icon: 'route', text: 'Fluxos longos divididos em passos que cabem na cabeça.' },
-  { icon: 'components', text: 'Componentes prontos para o time de desenvolvimento.' },
-  { icon: 'accessibility', text: 'Acessibilidade tratada desde o primeiro rascunho.' },
+  { icon: 'route', text: 'Fluxos longos divididos em passos curtos.' },
+  { icon: 'palette', text: 'Interfaces desenhadas sob medida para a sua marca.' },
+  { icon: 'edit', text: 'Componentes prontos para o time de desenvolvimento.' },
 ] as const;
 
-export const audiences = ['universidades', 'alunos', 'professores', 'cassinos on-line', 'jogadores', 'times de produto'];
+export const audiences = ['universidades', 'cassinos on-line', 'alunos', 'jogadores', 'professores', 'edtechs', 'times de produto'];
 
-// PROVISÓRIO: troque pelos nomes dos seus clientes, ou por logos em public/.
-export const clients = Array.from({ length: 8 }, (_, i) => `Cliente ${i + 1}`);
-
-export const manifesto = [
-  'Ninguém abre um sistema para admirar a tela.',
-  'O aluno quer saber a nota.',
-  'O jogador quer saber o saldo.',
-  'Os dois têm pressa.',
-  'Os dois merecem uma resposta clara.',
-  'O seu produto responde na primeira visita?',
-];
-
-export const manifestoReply = [
-  'Trabalho com dois mundos que parecem distantes. Uma plataforma universitária e um cassino on-line lidam com regras densas, dinheiro, prazos e gente com pouco tempo.',
-  'Nos dois, o meu trabalho é o mesmo: colocar a informação certa na frente, explicar a regra antes da decisão e não esconder a saída.',
-];
+// PROVISÓRIO: troque pelos nomes dos seus clientes. Os 8 primeiros aparecem antes, os 8 seguintes entram ao girar.
+export const clients = Array.from({ length: 16 }, (_, i) => `Cliente ${i + 1}`);
 
 export const standards = [
   {
@@ -117,24 +106,24 @@ export const standards = [
     value: 44,
     decimals: 0,
     unit: 'pt',
-    text: 'É a área de toque que a Apple recomenda para um botão. Vale para o botão de saque e para o de entregar a prova.',
-    source: 'Apple, Human Interface Guidelines.',
+    text: 'É a área de toque que a Apple recomenda para um botão. Vale para o botão de saque do cassino e para o que entrega a prova na plataforma da faculdade.',
+    source: 'Fonte: Apple, Human Interface Guidelines.',
   },
   {
     label: 'Toque no Android',
     value: 48,
     decimals: 0,
     unit: 'dp',
-    text: 'É o alvo de toque recomendado, mesmo quando o ícone desenhado é menor do que isso.',
-    source: 'Google, Material Design.',
+    text: 'É o alvo de toque recomendado no Android, mesmo quando o ícone desenhado na tela é bem menor do que isso.',
+    source: 'Fonte: Google, Material Design.',
   },
   {
     label: 'Contraste',
     value: 4.5,
     decimals: 1,
     unit: ':1',
-    text: 'É o contraste mínimo entre texto comum e fundo para a leitura funcionar também com baixa visão.',
-    source: 'W3C, WCAG 2.2, critério 1.4.3.',
+    text: 'É o contraste mínimo entre um texto comum e o fundo dele.',
+    source: 'Fonte: W3C, WCAG 2.2, critério 1.4.3.',
   },
 ];
 
@@ -147,101 +136,91 @@ export const problems = [
 
 export const comparison = {
   before: [
-    'O suporte responde sempre as mesmas perguntas.',
+    'O suporte responde às mesmas perguntas.',
     'Cada tela nova começa do zero.',
     'O time discute gosto, sem critério.',
     'A acessibilidade fica para depois.',
+    'As decisões dependem de quem fala mais alto na reunião.',
   ],
   after: [
-    'A interface responde antes de o suporte ser chamado.',
-    'Telas novas saem de peças que já existem.',
-    'As decisões partem de teste e de diretriz.',
-    'Contraste, foco e toque já entram resolvidos.',
+    'A interface responde antes do suporte.',
+    'Telas novas usam componentes prontos.',
+    'As decisões partem de testes e diretrizes.',
+    'Contraste, foco e área de toque já chegam resolvidos ao código.',
+    'O time inteiro sabe por que cada tela ficou do jeito que está.',
   ],
 };
 
 // PROVISÓRIO: não publique antes de trocar por depoimentos reais e autorizados.
-export const testimonials = Array.from({ length: 4 }, (_, i) => ({
-  company: `Cliente ${i + 1}`,
-  person: 'Nome da pessoa',
-  role: 'Cargo, empresa',
-  quote:
-    'Espaço para um depoimento real. Os melhores contam qual era o problema, o que mudou no produto e como foi trabalhar com você.',
-}));
+const sampleQuote =
+  'Espaço para um depoimento real. Os melhores contam qual era o problema antes do projeto, o que mudou no produto depois da entrega e como foi trabalhar com você no dia a dia.';
+export const testimonials = [
+  {
+    company: 'Cliente 1',
+    person: 'Nome da pessoa',
+    role: 'Empresa',
+    quote: `${sampleQuote} Peça exemplos concretos, como uma dúvida que parou de chegar ao suporte ou uma tarefa que ficou mais rápida. Um texto com cerca de sete linhas preenche bem este espaço e ainda se lê em poucos segundos, sem cansar quem está conhecendo o seu trabalho.`,
+  },
+  { company: 'Cliente 2', person: 'Nome da pessoa', role: 'Empresa', quote: sampleQuote },
+  { company: 'Cliente 3', person: 'Nome da pessoa', role: 'Empresa', quote: sampleQuote },
+  { company: 'Cliente 4', person: 'Nome da pessoa', role: 'Empresa', quote: sampleQuote },
+];
 
-export const services: { title: string; text: string; kind: ScreenKind; path: string; note: string; items: string[] }[] = [
-  {
-    title: 'Entender',
-    text: 'Pesquisa e testes de usabilidade para descobrir onde as pessoas travam e por quê.',
-    kind: 'boletim',
-    path: 'pesquisa',
-    note: 'O que você recebe',
-    items: ['Roteiro', 'Entrevistas', 'Achados'],
-  },
-  {
-    title: 'Organizar',
-    text: 'Fluxos e arquitetura de informação para produtos com muitas regras e muitos perfis.',
-    kind: 'matricula',
-    path: 'fluxos',
-    note: 'O que você recebe',
-    items: ['Mapa', 'Fluxos', 'Protótipo'],
-  },
-  {
-    title: 'Desenhar',
-    text: 'Interfaces completas para web, iOS e Android, seguindo as convenções de cada plataforma.',
-    kind: 'lobby',
-    path: 'interface',
-    note: 'O que você recebe',
-    items: ['Telas', 'Estados', 'Entrega'],
-  },
-  {
-    title: 'Sistematizar',
-    text: 'Design systems com tokens, componentes e documentação que o time consegue manter.',
-    kind: 'sistema',
-    path: 'design-system',
-    note: 'O que você recebe',
-    items: ['Tokens', 'Biblioteca', 'Guia'],
-  },
+export const services = [
+  { title: 'Entender', text: 'Pesquisa e testes de usabilidade para descobrir onde as pessoas travam no produto.' },
+  { title: 'Organizar', text: 'Fluxos e arquitetura de informação para produtos com muitas regras e muitos perfis.' },
+  { title: 'Desenhar', text: 'Interfaces para web, iOS e Android que seguem as convenções de cada plataforma.' },
+  { title: 'Sistematizar', text: 'Design systems com tokens, componentes e documentação que o time consegue manter.' },
 ];
 
 export const about = {
-  // PROVISÓRIO: salve suas fotos em public/ e liste em `photos`, por exemplo ['/alex-1.jpg'].
-  photos: [] as string[],
+  // PROVISÓRIO: salve suas fotos em public/ e preencha `src`, por exemplo '/alex-1.jpg'.
+  photos: Array.from({ length: 8 }, (_, i) => ({ src: '', caption: `Legenda da foto ${i + 1}` })),
   intro:
-    'Desenho produtos digitais para universidades e para cassinos on-line. São áreas em que uma tela confusa custa caro, então cuido tanto da regra de negócio quanto do espaçamento.',
+    'Desenho produtos digitais para universidades e para cassinos on-line. São duas áreas em que uma tela confusa custa caro: o aluno perde um prazo e o jogador perde dinheiro. Por isso cuido tanto da regra de negócio quanto do espaçamento, e só dou uma tela por pronta quando quem vai usar entende o que cada botão faz.',
   facts: [
-    { title: 'Educação', text: 'portais, matrícula, notas e ambientes de aula para quem estuda e para quem ensina.' },
-    { title: 'Cassino', text: 'lobby, carteira e jogo responsável, com regras visíveis antes da aposta.' },
-    { title: 'Referências', text: 'Apple Human Interface Guidelines, Material Design e Atlassian Design System.' },
+    { title: 'Educação:', text: 'portais do aluno, matrícula, notas e ambientes de aula, pensados para quem estuda, para quem ensina e para quem cuida da secretaria.' },
+    { title: 'Cassino:', text: 'lobby, carteira e jogo responsável, com as regras visíveis antes de cada aposta.' },
+    { title: 'Referências:', text: 'Apple Human Interface Guidelines, Material Design e Atlassian Design System, usadas como critério e adaptadas ao contexto de cada produto.' },
   ],
   // PROVISÓRIO: preencha com seus números reais.
   numbers: [
-    { value: '00', label: 'anos de\nexperiência' },
-    { value: '00', label: 'projetos\nentregues' },
-    { value: '00', label: 'produtos\nno ar' },
+    { value: 0, label: ['anos na', 'área criativa'] },
+    { value: 0, label: ['projetos', 'entregues'] },
+    { value: 0, label: ['produtos', 'no ar'] },
   ],
 };
 
 export const strengths = [
-  { icon: 'messages', title: 'Conversa direta', text: 'Você fala com quem desenha, do primeiro contato até a entrega.' },
+  { icon: 'messages', title: 'Conversa direta', text: 'Você fala com quem desenha, do primeiro contato até a entrega, sem passar por intermediários nem repetir o contexto.' },
   { icon: 'list', title: 'Decisão explicada', text: 'Cada escolha chega com o motivo, para o time poder discordar com base.' },
-  { icon: 'components', title: 'Entrega que vira código', text: 'Medidas, estados e tokens com os nomes que o desenvolvimento usa.' },
-  { icon: 'accessibility', title: 'Acesso para todos', text: 'Teclado, leitor de tela e texto ampliado fazem parte do escopo.' },
+  { icon: 'key', title: 'Entrega que vira código', text: 'Medidas, estados e tokens com os nomes que o desenvolvimento usa.' },
+  { icon: 'support', title: 'Apoio na implementação', text: 'Acompanho o desenvolvimento e reviso as telas antes de irem ao ar.' },
 ] as const;
 
 export const steps = [
-  { title: 'Entender o problema', text: 'Conversamos sobre o produto, quem usa e o que precisa mudar. Saio com perguntas e hipóteses.' },
-  { title: 'Desenhar o caminho', text: 'Organizo o fluxo em baixa fidelidade para errar rápido e barato.' },
-  { title: 'Construir a interface', text: 'Transformo o fluxo aprovado em telas, estados e componentes.' },
-  { title: 'Testar e entregar', text: 'Testo com pessoas, corrijo o que travou e acompanho o desenvolvimento.' },
+  { title: 'Entender o problema', text: 'Converso com você e com quem usa o produto para saber o que precisa mudar.' },
+  { title: 'Conteúdo e estrutura', text: 'Organizo as informações, a hierarquia das telas e o caminho entre elas.' },
+  { title: 'Interface e protótipo', text: 'Transformo o fluxo aprovado em telas, estados e componentes.' },
+  { title: 'Teste e acompanhamento', text: 'Testo com pessoas, corrijo e acompanho a entrega.' },
 ];
 
 // PROVISÓRIO: confira se as respostas combinam com a forma como você trabalha.
 export const faq = [
-  { q: 'Quanto custa um projeto?', a: 'Depende do número de fluxos, das plataformas e do que já existe. Depois da primeira conversa você recebe uma proposta com escopo, prazo e valor.' },
-  { q: 'Quanto tempo leva?', a: 'O prazo acompanha o escopo. A proposta traz um calendário por etapa, para você saber quando cada parte chega.' },
-  { q: 'Você trabalha com um design system que já existe?', a: 'Sim. Começo pelo que o time já usa e só crio peças novas quando nenhuma resolve o caso.' },
-  { q: 'Você também escreve o código?', a: 'A entrega principal é o design, com especificação e tokens. Se o projeto precisar de código, combinamos isso no escopo.' },
+  { q: 'Quanto custa um projeto?', a: 'O valor depende da quantidade de fluxos, das plataformas e do que já existe pronto. Depois de uma conversa rápida sobre o seu objetivo, envio uma proposta com escopo, prazo e investimento definidos. Se o orçamento for menor do que o escopo, sugiro por onde começar para resolver primeiro o que mais atrapalha.' },
+  { q: 'Quanto tempo leva para desenhar um produto?', a: 'O prazo acompanha o escopo. A proposta traz um calendário por etapa, para você saber quando cada parte chega e quando preciso da sua resposta.' },
+  { q: 'Preciso ter os textos prontos?', a: 'Não. Escrevo os textos da interface junto com o desenho, porque os dois se resolvem ao mesmo tempo. Depois você revisa os termos do seu negócio.' },
+  { q: 'O projeto vai funcionar no celular?', a: 'Sim. Começo pela tela menor e confiro toque, leitura e texto ampliado antes de passar para as telas maiores.' },
+  { q: 'Você trabalha com um design system existente?', a: 'Sim. Começo pelo que o time já usa e só crio componentes novos quando nenhum resolve o caso.' },
   { q: 'Como você trata jogo responsável?', a: 'Como requisito do produto. Limites, histórico e pausa de conta ficam fáceis de achar, com o mesmo cuidado visual do restante.' },
   { q: 'O que acontece depois da entrega?', a: 'Acompanho a implementação, tiro dúvidas do time e reviso o que foi ao ar.' },
+  { q: 'Posso contratar apenas uma etapa?', a: 'Pode. Pesquisa, revisão de um fluxo ou um design system podem ser contratados separadamente.' },
+];
+
+export const aiPrompt = `Quem é ${person.name}, designer de UI e UX? Em que tipo de produto essa pessoa trabalha?`;
+export const aiLinks: { icon: BrandName; label: string; href: string; copy?: boolean }[] = [
+  { icon: 'perplexity', label: 'Perplexity', href: `https://www.perplexity.ai/search?q=${encodeURIComponent(aiPrompt)}` },
+  { icon: 'claude', label: 'Claude', href: `https://claude.ai/new?q=${encodeURIComponent(aiPrompt)}` },
+  { icon: 'gemini', label: 'Gemini', href: 'https://gemini.google.com/app', copy: true },
+  { icon: 'google', label: 'Google', href: `https://www.google.com/search?q=${encodeURIComponent(aiPrompt)}` },
 ];

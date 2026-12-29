@@ -1,31 +1,32 @@
 # Portifólio
 
-Site de uma página, feito com [Astro](https://astro.build). O layout é inspirado em [jonasmilan.cc](https://jonasmilan.cc/); código, textos e ilustrações são próprios.
+Site de uma página, feito com [Next.js](https://nextjs.org) e exportado como site estático. O design segue as medidas de [jonasmilan.cc](https://jonasmilan.cc/); código, textos e ilustrações são próprios.
 
 ## Rodar
 
 ```sh
 npm install
-npm run dev      # http://localhost:4321
-npm run build    # gera dist/
-npm run check    # confere os tipos
+npm run dev      # http://localhost:3000
+npm run build    # gera out/
+npm run check    # confere os tipos (rode dev ou build antes, na primeira vez)
 ```
 
 ## Trocar as cores da marca
 
-Edite `--brand-1` e `--brand-2` em `src/styles/tokens.css`. Os degradês e os tons de título são calculados a partir delas.
+Edite `--brand-1` e `--brand-2` em `src/app/styles/tokens.css`. Os degradês e os tons de título são calculados a partir delas. Os valores atuais são os do site de referência.
 
 ## Trocar o conteúdo
 
-Todos os textos ficam em `src/data/site.ts`, menos os títulos das seções, que ficam em `src/components/`.
+Os textos das listas ficam em `src/data/site.ts`. Os títulos das seções ficam em `src/components/`.
 O que ainda é de exemplo está marcado com `PROVISÓRIO`:
 
-- contato e redes sociais
+- contato, redes sociais e páginas legais
+- logotipo, em `src/components/Wordmark.tsx`
 - projetos
 - clientes e depoimentos
 - fotos e números
 - respostas das dúvidas frequentes
 
-## Fontes
+## Fontes e ícones
 
-Manrope e Geist Pixel, ambas sob a SIL Open Font License.
+Manrope e Geist Pixel, ambas sob a SIL Open Font License. Ícones do Lucide (ISC) e do Simple Icons (CC0).
