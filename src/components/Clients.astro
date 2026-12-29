@@ -1,0 +1,17 @@
+---
+import { audiences, clients } from '../data/site';
+import Eyebrow from './Eyebrow.astro';
+import PillCta from './PillCta.astro';
+import Section from './Section.astro';
+---
+<Section class="clients" labelledby="clientes-t">
+  <Eyebrow>Clientes</Eyebrow>
+  <h2 id="clientes-t">Design que funciona<br />para <span class="sr-only">{audiences.join(', ')}</span><span class="soft typer" aria-hidden="true" data-typer={JSON.stringify(audiences)}>{audiences[0]}</span></h2>
+  <div class="tray clients__grid" data-reveal>
+    <ul>{clients.map((c) => <li class="tile">{c}</li>)}</ul>
+    <div class="clients__cta grad-1 grain is-dark">
+      <p><span class="tint">O próximo projeto desta lista</span> pode ser o seu.</p>
+      <PillCta text="Vamos conversar" />
+    </div>
+  </div>
+</Section>

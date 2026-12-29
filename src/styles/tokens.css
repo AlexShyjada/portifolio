@@ -1,0 +1,62 @@
+/*
+ * CORES DA MARCA
+ * Quando a sua marca existir, troque apenas --brand-1 e --brand-2.
+ * Os tons escuros dos degradês e os tons claros dos títulos são calculados
+ * a partir delas com luminosidade fixa, para o contraste do texto se manter.
+ */
+:root {
+  --brand-1: oklch(0.6 0.025 265); /* abertura, sobre, processo, rodapé */
+  --brand-2: oklch(0.6 0.02 200); /* manifesto, solução, chamada final */
+
+  /* Derivadas da marca: não precisa editar */
+  --brand-1-deep: oklch(from var(--brand-1) 0.3 calc(c * 0.7) h);
+  --brand-1-tint: oklch(from var(--brand-1) 0.74 min(c, 0.12) h);
+  --brand-2-deep: oklch(from var(--brand-2) 0.32 calc(c * 0.7) h);
+  --brand-2-tint: oklch(from var(--brand-2) 0.78 min(c, 0.12) h);
+
+  /* Neutros */
+  --ink: #0b0b0d;
+  --ink-raised: #18181b;
+  --text: #0b0b0d;
+  --text-muted: #5f5f67;
+  --text-inverse: #fafafa;
+  --text-inverse-muted: #b4b4bd;
+  --surface: #ffffff;
+  --surface-sunken: #f4f4f5;
+  --surface-tray: #e9e9eb;
+  --line: rgb(11 11 13 / 0.14);
+  --line-inverse: rgb(255 255 255 / 0.18);
+
+  /* Ações */
+  --action-bg: var(--ink);
+  --action-text: var(--text-inverse);
+  --action-inverse-bg: #ffffff;
+  --action-inverse-text: var(--ink);
+  --focus: #2563eb;
+  --focus-inverse: #9ec5ff;
+
+  /* Estados */
+  --positive: #4ade80;
+  --negative: #c2410c;
+
+  /* Tipografia */
+  --font-sans: 'Manrope Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-pixel: 'Geist Pixel', ui-monospace, monospace;
+  --type-display: clamp(2.25rem, 1.35rem + 3.6vw, 4rem);
+  --type-title: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+  --type-subtitle: clamp(1.5rem, 1.35rem + 0.6vw, 2rem);
+  --type-lead: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+
+  /* Espaço (base 8), raio e grade */
+  --section-y: clamp(4.5rem, 3rem + 5vw, 7.5rem);
+  --gutter: clamp(1.25rem, 6.95vw, 8.25rem);
+  --inset: clamp(0rem, 3.4vw, 4rem);
+  --gap: 0.5rem;
+  --radius-s: 0.5rem;
+  --radius-m: 1rem;
+  --radius-l: 1.5rem;
+
+  /* Movimento */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --autoplay: 8s;
+}

@@ -1,0 +1,33 @@
+---
+import { cases } from '../data/site';
+import Eyebrow from './Eyebrow.astro';
+import Icon from './Icon.astro';
+import Screen from './Screen.astro';
+import Section from './Section.astro';
+---
+<Section id="projetos" class="cases" labelledby="projetos-t">
+  <Eyebrow>Projetos</Eyebrow>
+  <h2 id="projetos-t">Cada público tem uma pressa. <span class="soft">Cada tela, uma prioridade.</span></h2>
+  <p class="lead">Alguns projetos para universidades, cassinos on-line e times de produto.</p>
+  <div class="carousel" data-carousel role="group" aria-roledescription="carrossel" aria-label="Projetos">
+    <ul class="carousel__track" data-track tabindex="0" aria-label="Projetos, role para o lado">
+      {cases.map((c) => (
+        <li class={`case case--${c.kind}`}>
+          <div class="case__media">
+            <span class="case__tag">{c.tag}</span>
+            {c.image ? <img src={c.image} alt={`Tela do projeto ${c.name}`} loading="lazy" /> : <Screen kind={c.kind} />}
+          </div>
+          <div class="case__text">
+            <h3>{c.name}</h3>
+            <p>{c.summary}</p>
+            <ul class="bullets">{c.points.map((p) => <li>{p}</li>)}</ul>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <div class="carousel__nav">
+      <button type="button" data-prev aria-label="Projeto anterior"><Icon name="left" /></button>
+      <button type="button" data-next aria-label="Próximo projeto"><Icon name="right" /></button>
+    </div>
+  </div>
+</Section>

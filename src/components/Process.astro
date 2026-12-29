@@ -1,0 +1,36 @@
+---
+import { steps } from '../data/site';
+import Eyebrow from './Eyebrow.astro';
+import Icon from './Icon.astro';
+import Screen from './Screen.astro';
+import Section from './Section.astro';
+---
+<Section id="processo" class="process" labelledby="processo-t">
+  <div class="split split--process" data-autoplay>
+    <div>
+      <Eyebrow>Processo em quatro etapas</Eyebrow>
+      <h2 id="processo-t">Você conhece o negócio. <span class="soft">Eu cuido da interface.</span></h2>
+      <ol class="steps">
+        {steps.map((s, i) => (
+          <li class:list={[i === 0 && 'is-active']} data-panel>
+            <h3><button type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`step${i}`} data-tab><i aria-hidden="true"></i><span class="pixel" aria-hidden="true">0{i + 1}</span>{s.title}</button></h3>
+            <div class="steps__body" id={`step${i}`}><p>{s.text}</p></div>
+            <span class="bar"><i data-bar></i></span>
+          </li>
+        ))}
+      </ol>
+      <p class="process__note"><button class="playpause" type="button" data-pause aria-label="Pausar troca automática"><Icon name="pause" size={18} /><Icon name="play" size={18} /></button>Você acompanha cada etapa e aprova antes de seguirmos.</p>
+    </div>
+    <div class="process__visual grad-1 grain" aria-hidden="true">
+      <div class="viz viz--talk is-active" data-slide>
+        <p>Onde as pessoas desistem?</p><p class="me">No terceiro passo do cadastro.</p><p>O que esse passo pede?</p><p class="me">Um documento que quase ninguém tem na hora.</p><p>Então vamos deixar para depois.</p>
+      </div>
+      <div class="viz viz--wire" data-slide>{[0, 1, 2].map((n) => <div><i></i><i></i><i></i><b></b><em>{n + 1}</em></div>)}</div>
+      <div class="viz viz--ui" data-slide><Screen kind="matricula" /></div>
+      <div class="viz viz--test" data-slide>
+        <p class="pixel">Teste com pessoas</p>
+        {['Entendeu a pergunta', 'Achou onde voltar', 'Concluiu sem ajuda', 'Leu com texto ampliado'].map((t) => <span><Icon name="check" size={18} />{t}</span>)}
+      </div>
+    </div>
+  </div>
+</Section>

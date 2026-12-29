@@ -1,0 +1,48 @@
+---
+import '@fontsource-variable/manrope/index.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/sections.css';
+import '../styles/screens.css';
+import About from '../components/About.astro';
+import Cases from '../components/Cases.astro';
+import Clients from '../components/Clients.astro';
+import Faq from '../components/Faq.astro';
+import Final from '../components/Final.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Manifesto from '../components/Manifesto.astro';
+import Problems from '../components/Problems.astro';
+import Process from '../components/Process.astro';
+import Services from '../components/Services.astro';
+import Testimonials from '../components/Testimonials.astro';
+import { person } from '../data/site';
+const title = `${person.name} | ${person.role}`;
+const description = 'Portfólio de design de UI e UX para universidades, cassinos on-line e produtos digitais complexos.';
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#0b0b0d" />
+    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/favicon.svg`} />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+    <Header />
+    <main id="conteudo" tabindex="-1">
+      <Hero /><Clients /><Manifesto /><Problems /><Cases /><Testimonials />
+      <Services /><About /><Process /><Faq /><Final />
+    </main>
+    <Footer />
+    <script>import '../scripts/main';</script>
+  </body>
+</html>

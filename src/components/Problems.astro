@@ -1,0 +1,37 @@
+---
+import { comparison, contactHref, problems } from '../data/site';
+import Eyebrow from './Eyebrow.astro';
+import Icon from './Icon.astro';
+import Section from './Section.astro';
+---
+<Section class="problems" labelledby="problema-t">
+  <Eyebrow>Problema</Eyebrow>
+  <h2 id="problema-t">Um bom produto <span class="soft">não deveria precisar de manual.</span></h2>
+  <ol class="tray problems__grid">
+    {problems.map((p, i) => (
+      <li class="tile" data-reveal>
+        <span class="index pixel" aria-hidden="true">[ {problems.map((_, n) => <span class:list={[n === i && 'on']}>{n + 1} </span>)}]</span>
+        <h3>{p.title}</h3>
+        <p>{p.text}</p>
+      </li>
+    ))}
+  </ol>
+  <div class="tray compare" data-reveal>
+    <div class="compare__intro">
+      <Eyebrow>Solução</Eyebrow>
+      <h2>Menos esforço para entender. <span class="soft">Mais confiança para decidir.</span></h2>
+      <p class="lead">Reviso o fluxo inteiro, defino o que merece destaque e monto um sistema de peças que o seu time consegue usar sem mim.</p>
+      <a class="button" href={contactHref}><Icon name="mail" size={18} />Entrar em contato</a>
+    </div>
+    <div class="compare__side tile">
+      <p class="pixel">[ Antes ]</p>
+      <h3><span class="soft">Sem um</span> design pensado</h3>
+      <ul class="marks marks--no">{comparison.before.map((t) => <li><Icon name="x" size={16} />{t}</li>)}</ul>
+    </div>
+    <div class="compare__side tile grad-2 grain is-dark">
+      <p class="pixel">[ Depois ]</p>
+      <h3><span class="tint">Com um</span> design pensado</h3>
+      <ul class="marks">{comparison.after.map((t) => <li><Icon name="check" size={16} />{t}</li>)}</ul>
+    </div>
+  </div>
+</Section>

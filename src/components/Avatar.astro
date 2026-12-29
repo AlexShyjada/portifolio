@@ -1,0 +1,5 @@
+---
+import { person } from '../data/site';
+const initials = person.name.split(' ').map((n) => n[0]).join('');
+---
+<span class="avatar" aria-hidden="true">{initials}</span>

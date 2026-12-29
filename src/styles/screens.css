@@ -1,0 +1,42 @@
+/* Telas de exemplo. Medidas em cqw: a tela escala junto com o contêiner. */
+.screen { container-type: inline-size; position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--tx); line-height: 1.3; --pad: 6cqw; }
+.screen > * { margin-inline: var(--pad); font-size: 3cqw; }
+.screen :is(em, i, u) { font-style: normal; text-decoration: none; }
+.screen small { font-size: 2.4cqw; opacity: 0.7; }
+.screen b { font-weight: 600; }
+.screen em { display: inline-block; padding: 1.6cqw 3.6cqw; border-radius: 1.4cqw; background: var(--ac); color: var(--on); font-weight: 600; }
+.screen .s-bar { display: flex; align-items: center; gap: 4cqw; margin: 0; padding: 4cqw var(--pad); font-size: 2.6cqw; }
+.s-bar b { margin-right: auto; font-size: 3.8cqw; } .s-bar u { width: 5cqw; height: 5cqw; border-radius: 50%; background: var(--ac); }
+.s-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2cqw; margin-top: 3cqw; }
+.s-rows { margin-top: 3cqw; } .s-rows p { display: flex; justify-content: space-between; padding-block: 2.6cqw; border-top: 1px solid var(--ln); }
+.s-meter { display: block; height: 1.2cqw; margin-top: 2.4cqw; border-radius: 9px; background: linear-gradient(90deg, var(--ac) var(--v), var(--ln) var(--v)); }
+.screen .s-title { display: block; margin-top: 5cqw; font-size: 7.4cqw; line-height: 1.12; letter-spacing: -0.03em; font-weight: 600; }
+
+.screen--campus { --bg: #f6f8fd; --tx: #14213d; --ac: #2746c7; --on: #fff; --ln: #d5dcef; }
+.screen--campus .s-hero { padding: 6cqw; border-radius: 2.4cqw; background: #14213d; color: #fff; }
+.screen--campus .s-hero strong { display: block; max-width: 58cqw; margin: 2cqw 0 6cqw; font-size: 7cqw; line-height: 1.12; letter-spacing: -0.03em; font-weight: 600; } .screen--campus .s-hero em { background: #fff; color: #14213d; }
+.s-card { display: flex; flex-direction: column; min-height: 22cqw; padding: 2.6cqw; border-radius: 1.8cqw; background: #fff; } .s-card .s-meter { margin-top: auto; }
+
+.screen--lobby { --bg: #170a12; --tx: #fff3ea; --ac: #f2b84b; --on: #241005; --ln: #4a2a37; }
+.screen--lobby .s-hero { position: relative; padding: 5cqw 0 7cqw; } .screen--lobby .s-hero strong { display: block; max-width: 52cqw; font-size: 5.6cqw; line-height: 1.18; font-weight: 600; letter-spacing: -0.02em; }
+.s-cards { position: absolute; right: 0; top: 2cqw; display: flex; } .s-cards i { display: flex; flex-direction: column; width: 13cqw; height: 19cqw; margin-left: -5cqw; padding: 1.4cqw; border-radius: 1.2cqw; background: #fff; color: #8d1230; font-size: 6cqw; line-height: 1; box-shadow: 0 1cqw 3cqw rgb(0 0 0 / 0.4); transform: rotate(8deg); } .s-cards i:first-child { transform: rotate(-10deg); color: #1a1a1a; } .s-cards i:nth-child(2) { transform: rotate(-1deg); } .s-cards b { font-size: 4cqw; }
+.s-tile { display: flex; flex-direction: column; justify-content: flex-end; min-height: 27cqw; padding: 2.4cqw; border-radius: 1.8cqw; background: radial-gradient(circle at 70% 22%, oklch(0.78 0.13 var(--h)) 0 5cqw, transparent 5.2cqw), radial-gradient(circle at 58% 34%, oklch(0.62 0.14 var(--h)) 0 6cqw, transparent 6.2cqw), oklch(0.36 0.09 var(--h)); }
+.s-foot { margin-top: 3cqw; color: #d9bfc4; }
+
+.screen--matricula { --bg: #fbf6ee; --tx: #2b2118; --ac: #b4431f; --on: #fff; --ln: #e4d8c5; }
+.s-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4cqw; } .s-steps i { height: 1cqw; border-radius: 9px; background: var(--ln); } .s-steps .on { background: var(--ac); }
+.s-options { display: grid; gap: 2cqw; margin-top: 5cqw; } .s-options p { display: flex; align-items: center; gap: 2.6cqw; padding: 3.4cqw; border: 1px solid var(--ln); border-radius: 2cqw; background: #fff; } .s-options span { margin-left: auto; } .s-options i { width: 3.6cqw; height: 3.6cqw; border: 1px solid #a89882; border-radius: 50%; } .s-options .on { border-color: var(--ac); box-shadow: inset 0 0 0 1px var(--ac); } .s-options .on i { border: 1.1cqw solid var(--ac); }
+.s-actions { display: flex; align-items: center; justify-content: space-between; margin-top: 5cqw; } .s-note { margin-top: 5cqw; color: #6e5d49; }
+
+.screen--limites { --bg: #06241c; --tx: #e9fbf1; --ac: #7ee2a8; --on: #06241c; --ln: #1f4a3d; }
+.s-balance { padding: 6cqw 0; } .s-balance strong { display: block; margin: 1cqw 0 4cqw; font-size: 12cqw; font-weight: 500; letter-spacing: -0.04em; line-height: 1.1; } .s-balance p { display: flex; align-items: center; gap: 4cqw; }
+.s-limit { padding: 4cqw; border-radius: 2cqw; background: #0d3529; } .s-limit p { display: flex; justify-content: space-between; } .s-limit small { display: block; margin-top: 2.4cqw; }
+
+.screen--sistema { --bg: #fff; --tx: #111; --ac: #111; --on: #fff; --ln: #dcdce0; }
+.screen .s-aa { display: block; font-size: 34cqw; line-height: 1; letter-spacing: -0.06em; font-weight: 500; }
+.s-swatches { display: grid; grid-template-columns: repeat(6, 1fr); margin-block: 4cqw; border-radius: 1.6cqw; overflow: hidden; } .s-swatches i { height: 13cqw; background: hsl(258 60% var(--l)); }
+.s-kit { display: flex; align-items: center; gap: 2.4cqw; margin-top: 3.6cqw; } .s-kit > span { padding: 1.6cqw 3.6cqw; border: 1px solid #111; border-radius: 1.4cqw; } .s-kit u { width: 9cqw; height: 5cqw; border-radius: 9px; background: radial-gradient(circle at 2.5cqw, #fff 1.8cqw, transparent 1.9cqw) #a1a1aa; } .s-kit u.on { background: radial-gradient(circle at 6.5cqw, #fff 1.8cqw, transparent 1.9cqw) #5b34d6; } .s-kit b { display: grid; place-items: center; width: 10cqw; height: 8cqw; border-radius: 1cqw; background: #efeaff; color: #4b28bd; }
+.s-field { margin-top: 3.6cqw; } .s-field p { margin-top: 1cqw; padding: 2.6cqw; border: 2px solid #5b34d6; border-radius: 1.4cqw; }
+
+.screen--boletim { --bg: #f7f3ff; --tx: #251747; --ac: #6b3fd4; --on: #fff; --ln: #ddd0f7; }
+.s-chart { display: flex; align-items: flex-end; gap: 3cqw; height: 42cqw; margin-top: 5cqw; padding-bottom: 5cqw; } .s-chart i { position: relative; flex: 1; height: var(--v); border-radius: 1.4cqw 1.4cqw 0 0; background: #cdbcf2; } .s-chart .on { background: var(--ac); } .s-chart small { position: absolute; top: calc(100% + 1cqw); left: 0; right: 0; text-align: center; }

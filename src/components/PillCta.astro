@@ -1,0 +1,9 @@
+---
+import { contactHref } from '../data/site';
+import Avatar from './Avatar.astro';
+import Icon from './Icon.astro';
+import Roll from './Roll.astro';
+interface Props { text: string }
+const { text } = Astro.props;
+---
+<a class="pill" href={contactHref}><Avatar /><Roll text={text} /><Icon name="arrow" size={18} /></a>

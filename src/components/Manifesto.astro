@@ -1,0 +1,33 @@
+---
+import { contactHref, manifesto, manifestoReply, standards } from '../data/site';
+import Avatar from './Avatar.astro';
+import Eyebrow from './Eyebrow.astro';
+import Section from './Section.astro';
+---
+<Section class="manifesto grain" tone="dark" toneEnd="light" labelledby="manifesto-t">
+  <div class="split split--narrow">
+    <Eyebrow>O que as pessoas vieram fazer</Eyebrow>
+    <div>
+      <h2 id="manifesto-t" class="lit" data-lit>
+        {manifesto.map((line) => <span class="lit__line">{line.split(' ').map((w) => <><span class="w">{w}</span>{' '}</>)}</span>)}
+      </h2>
+      <div class="chat" data-reveal data-chat>
+        <Avatar />
+        <div class="bubble">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <div class="bubble__text">{manifestoReply.map((p) => <p>{p}</p>)}<p><a href={contactHref}>Vamos conversar?</a></p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <ul class="standards">
+    {standards.map((s) => (
+      <li data-reveal>
+        <h3 class="pixel">{s.label}</h3>
+        <p class="figure"><span data-count={s.value} data-decimals={s.decimals}>{s.value.toLocaleString('pt-BR', { minimumFractionDigits: s.decimals })}</span>{s.unit}</p>
+        <p>{s.text}</p>
+        <small>Fonte: {s.source}</small>
+      </li>
+    ))}
+  </ul>
+</Section>
