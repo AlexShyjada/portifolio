@@ -44,12 +44,14 @@ export type ScreenKind = 'campus' | 'lobby' | 'matricula' | 'limites' | 'sistema
 
 // PROVISÓRIO: projetos de exemplo, com telas desenhadas em código.
 // Para usar uma imagem sua, salve em public/ e preencha `image` com '/arquivo.jpg'.
-export const cases: { kind: ScreenKind; name: string; tag: string; summary: string; points: string[]; image?: string }[] = [
+// Para o botão "Navegar no site", preencha `site` com o endereço do site ou com uma pasta de public/.
+export const cases: { kind: ScreenKind; name: string; tag: string; summary: string; points: string[]; image?: string; site?: string }[] = [
   {
     kind: 'campus',
     name: 'Portal do aluno',
     tag: 'Universidade',
     summary: 'Projeto de exemplo. Um painel que mostra primeiro o que vence hoje e deixa o restante do semestre a um toque de distância.',
+    site: '/exemplos/portal/index.html',
     points: ['Aulas, prazos e notas reunidos na mesma tela.', 'Hierarquia definida pela urgência de cada tarefa.', 'Leitura confortável no celular, onde a maioria dos alunos consulta o portal.'],
   },
   {

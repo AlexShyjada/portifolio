@@ -7,6 +7,7 @@ import './styles/base.css';
 import './styles/sections.css';
 import './styles/scenes.css';
 import './styles/screens.css';
+import './styles/viewer.css';
 
 const pixel = localFont({ src: '../assets/fonts/GeistPixel-Square.woff2', variable: '--font-pixel', weight: '500', display: 'swap' });
 

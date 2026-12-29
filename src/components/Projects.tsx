@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { cases } from '@/data/site';
 import { Screen } from './Screen';
+import { SiteViewer } from './SiteViewer';
 import { cx, Eyebrow, Section } from './ui';
 
 export function Projects() {
@@ -35,6 +36,7 @@ export function Projects() {
                 <h3>{c.name}</h3>
                 <p>{c.summary}</p>
                 <ul className="bullets">{c.points.map((p) => <li key={p}>{p}</li>)}</ul>
+                {c.site && <SiteViewer name={c.name} src={c.site} />}
               </div>
             ))}
           </div>

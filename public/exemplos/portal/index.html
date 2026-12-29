@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Portal do aluno (exemplo)</title>
+<style>
+*{box-sizing:border-box;margin:0}body{font:16px/24px system-ui,sans-serif;color:#14203f;background:#f3f5fb;min-height:100vh}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid #d5dbea}header>div,main{max-width:1040px;margin:auto;padding:0 20px}header>div{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;padding-block:8px}
+nav{display:flex;gap:4px}nav button,.b{font:inherit;font-weight:600;min-height:44px;padding:0 14px;border:0;border-radius:8px;background:none;color:#3a4a75;cursor:pointer}nav button[aria-current]{background:#e2e9ff;color:#1d3fae}
+:focus-visible{outline:2px solid #1d3fae;outline-offset:2px}main{padding-block:32px 64px}h1{font-size:32px;line-height:40px;margin-bottom:8px}h2{font-size:20px;line-height:28px}section[hidden]{display:none}
+.g{display:grid;gap:16px;margin-top:24px}@media(min-width:760px){.g{grid-template-columns:repeat(3,1fr)}.g .w{grid-column:span 2}}.c{background:#fff;border-radius:16px;padding:20px}.c p{color:#4a5676}.w{background:#1d3fae;color:#fff}.w p{color:#dfe7ff}.b{background:#fff;color:#1d3fae;margin-top:16px}
+ul{list-style:none;padding:0;margin-top:24px;display:grid;gap:8px}li label{display:flex;gap:12px;align-items:center;min-height:56px;padding:8px 20px;background:#fff;border-radius:12px;cursor:pointer}input{width:20px;height:20px;accent-color:#1d3fae}:checked+span{text-decoration:line-through;color:#4a5676}
+</style></head><body>
+<header><div><strong>Portal do aluno</strong><nav aria-label="Principal"><button data-v="inicio" aria-current="page">Início</button><button data-v="disciplinas">Disciplinas</button><button data-v="prazos">Prazos</button></nav></div></header>
+<main>
+<section id="inicio"><h1>Hoje</h1><p>Projeto de exemplo, com dados fictícios.</p><div class="g"><article class="c w"><h2>Entrega do relatório de Estatística</h2><p>Vence hoje, às 23h59.</p><button class="b" data-v="prazos">Ver prazos</button></article><article class="c"><h2>Próxima aula</h2><p>Ergonomia, 19h, sala 204.</p></article></div></section>
+<section id="disciplinas" hidden><h1>Disciplinas</h1><div class="g"><article class="c"><h2>Estatística</h2><p>Média atual: 7,8</p></article><article class="c"><h2>Ergonomia</h2><p>Média atual: 8,5</p></article><article class="c"><h2>História do design</h2><p>Média atual: 9,1</p></article></div></section>
+<section id="prazos" hidden><h1>Prazos</h1><p>Marque o que já entregou.</p><ul><li><label><input type="checkbox"><span>Relatório de Estatística, hoje</span></label></li><li><label><input type="checkbox"><span>Ficha de Ergonomia, sexta-feira</span></label></li><li><label><input type="checkbox"><span>Resenha de História do design, dia 12</span></label></li></ul></section>
+</main>
+<script>document.addEventListener('click',e=>{const v=e.target.closest('[data-v]')?.dataset.v;if(!v)return;document.querySelectorAll('section').forEach(s=>s.hidden=s.id!==v);document.querySelectorAll('nav button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));scrollTo(0,0)})</script>
+</body></html>

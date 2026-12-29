@@ -33,3 +33,7 @@ O logotipo fica em `src/components/Wordmark.tsx` e o ícone da aba em `src/app/i
 ## Fontes e ícones
 
 Manrope e Geist Pixel, ambas sob a SIL Open Font License. Ícones do Lucide (ISC) e do Simple Icons (CC0).
+
+## Navegar no site
+
+Em `src/data/site.ts`, preencha `site` no projeto para mostrar o botão "Navegar no site". Aceita o endereço de um site no ar ou de uma pasta em `public/`, como `/exemplos/portal/index.html`. O site só carrega depois do clique. Alguns sites externos bloqueiam a exibição dentro de outros: teste antes de publicar.
