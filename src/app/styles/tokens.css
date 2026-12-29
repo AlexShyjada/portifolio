@@ -1,0 +1,48 @@
+/*
+ * Marca: troque só --brand-1 e --brand-2.
+ * Os valores atuais são os do site de referência, até a marca ficar pronta.
+ * Matiz e saturação vêm da cor escolhida. A luminosidade é fixa para manter o contraste.
+ */
+:root {
+  --brand-1: rgb(134 137 174);
+  --brand-2: rgb(152 182 171);
+
+  --tint-1: oklch(from var(--brand-1) 0.641 min(c, 0.12) h);
+  --deep-1: oklch(from var(--brand-1) 0.3004 min(c * 0.656, 0.075) h);
+  --tint-2: oklch(from var(--brand-2) 0.7506 min(c, 0.11) h);
+  --deep-2: oklch(from var(--brand-2) 0.3019 min(c * 0.606, 0.06) h);
+
+  --ink: #09090b;
+  --coal: #18181b;
+  --paper: #f4f4f5;
+  --white: #fff;
+  --n-200: #e4e4e7;
+  --n-300: #d4d4d8;
+  --n-400: #a1a1aa;
+  --n-500: #71717a;
+  --n-550: #6c6c75;
+  --n-600: #52525b;
+  --n-700: #3f3f46;
+  --ok: rgb(112 204 141);
+  --tray: rgb(0 0 0 / 0.04);
+  --line-light: rgb(0 0 0 / 0.15);
+  --line-dark: rgb(255 255 255 / 0.2);
+
+  --font: 'Manrope Variable', system-ui, sans-serif;
+  --pixel: var(--font-pixel), ui-monospace, monospace;
+
+  --gutter: 16px;
+  --pad-x: 16px;
+  --pad-y: 80px;
+  --gap: 48px;
+  --head-gap: 12px;
+  --h2: 28px/36px;
+  --ease: cubic-bezier(0.6, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (min-width: 810px) {
+  :root { --gutter: 40px; --pad-x: 40px; --pad-y: 96px; --gap: 64px; --head-gap: 24px; --h2: 40px/48px; }
+}
+@media (min-width: 1200px) {
+  :root { --pad-x: 64px; --pad-y: 120px; }
+}
