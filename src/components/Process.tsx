@@ -60,7 +60,7 @@ export function Process() {
               </li>
             ))}
           </ol>
-          <p className="process__note">Você acompanha cada etapa e aprova a direção antes de avançarmos.</p>
+          <p className="process__note">Você acompanha cada etapa de perto e aprova a direção antes de avançarmos para a próxima.</p>
           <button type="button" className="motion-toggle" onClick={() => auto.setPaused(!auto.paused)}>{auto.paused ? 'Retomar' : 'Pausar'} troca automática</button>
         </div>
         <div className="process__visual" aria-hidden="true">{scenes.map((s, i) => <div key={i} className={cx('process__scene', i === auto.active && 'is-active')}>{s}</div>)}</div>

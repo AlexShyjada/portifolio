@@ -122,7 +122,7 @@ export const standards = [
     value: 4.5,
     decimals: 1,
     unit: ':1',
-    text: 'É o contraste mínimo entre um texto comum e o fundo dele.',
+    text: 'É o contraste mínimo entre um texto comum e o fundo, para que mais gente leia.',
     source: 'Fonte: W3C, WCAG 2.2, critério 1.4.3.',
   },
 ];
@@ -143,11 +143,11 @@ export const comparison = {
     'As decisões dependem de quem fala mais alto na reunião.',
   ],
   after: [
-    'A interface responde antes do suporte.',
-    'Telas novas usam componentes prontos.',
-    'As decisões partem de testes e diretrizes.',
-    'Contraste, foco e área de toque já chegam resolvidos ao código.',
-    'O time inteiro sabe por que cada tela ficou do jeito que está.',
+    'A interface responde antes de a pessoa abrir um chamado.',
+    'Telas novas partem de componentes já aprovados.',
+    'As decisões se apoiam em testes e em diretrizes.',
+    'Contraste, foco e toque chegam resolvidos ao código.',
+    'O time inteiro sabe explicar o porquê de cada tela.',
   ],
 };
 
@@ -161,9 +161,26 @@ export const testimonials = [
     role: 'Empresa',
     quote: `${sampleQuote} Peça exemplos concretos, como uma dúvida que parou de chegar ao suporte ou uma tarefa que ficou mais rápida. Um texto com cerca de sete linhas preenche bem este espaço e ainda se lê em poucos segundos, sem cansar quem está conhecendo o seu trabalho.`,
   },
-  { company: 'Cliente 2', person: 'Nome da pessoa', role: 'Empresa', quote: sampleQuote },
-  { company: 'Cliente 3', person: 'Nome da pessoa', role: 'Empresa', quote: sampleQuote },
-  { company: 'Cliente 4', person: 'Nome da pessoa', role: 'Empresa', quote: sampleQuote },
+  {
+    company: 'Cliente 2',
+    person: 'Nome da pessoa',
+    role: 'Empresa',
+    quote:
+      'Espaço para um depoimento real. Este fala da entrega: o que ficou pronto, como o time recebeu os arquivos e o que mudou para quem usa o produto. Peça para a pessoa citar uma tela ou uma tarefa específica, porque um exemplo convence mais do que um elogio.',
+  },
+  {
+    company: 'Cliente 3',
+    person: 'Nome da pessoa',
+    role: 'Empresa',
+    quote:
+      'Espaço para um depoimento real. Este fala do processo: como foram as conversas, se os prazos ficaram claros e como as mudanças de rumo foram resolvidas. É o texto que ajuda quem ainda não sabe como é contratar um trabalho de design.',
+  },
+  {
+    company: 'Cliente 4',
+    person: 'Nome da pessoa',
+    role: 'Empresa',
+    quote: 'Espaço para um depoimento real. Este pode ser curto, com uma frase que resuma por que a pessoa indicaria o seu trabalho.',
+  },
 ];
 
 export const services = [
@@ -177,10 +194,10 @@ export const about = {
   // PROVISÓRIO: salve suas fotos em public/ e preencha `src`, por exemplo '/alex-1.jpg'.
   photos: Array.from({ length: 8 }, (_, i) => ({ src: '', caption: `Legenda da foto ${i + 1}` })),
   intro:
-    'Desenho produtos digitais para universidades e para cassinos on-line. São duas áreas em que uma tela confusa custa caro: o aluno perde um prazo e o jogador perde dinheiro. Por isso cuido tanto da regra de negócio quanto do espaçamento, e só dou uma tela por pronta quando quem vai usar entende o que cada botão faz.',
+    'Desenho produtos digitais para universidades e para cassinos on-line. São duas áreas em que uma tela confusa custa caro: o aluno perde um prazo e o jogador perde dinheiro. Por isso cuido tanto da regra de negócio quanto do espaçamento, e só dou uma tela por pronta quando quem vai usar entende o que cada botão faz. Trabalho perto de produto e de desenvolvimento, do rascunho ao que vai ao ar.',
   facts: [
     { title: 'Educação:', text: 'portais do aluno, matrícula, notas e ambientes de aula, pensados para quem estuda, para quem ensina e para quem cuida da secretaria.' },
-    { title: 'Cassino:', text: 'lobby, carteira e jogo responsável, com as regras visíveis antes de cada aposta.' },
+    { title: 'Cassino:', text: 'lobby, carteira e jogo responsável, com regras e limites visíveis antes de cada aposta.' },
     { title: 'Referências:', text: 'Apple Human Interface Guidelines, Material Design e Atlassian Design System, usadas como critério e adaptadas ao contexto de cada produto.' },
   ],
   // PROVISÓRIO: preencha com seus números reais.
@@ -193,9 +210,9 @@ export const about = {
 
 export const strengths = [
   { icon: 'messages', title: 'Conversa direta', text: 'Você fala com quem desenha, do primeiro contato até a entrega, sem passar por intermediários nem repetir o contexto.' },
-  { icon: 'list', title: 'Decisão explicada', text: 'Cada escolha chega com o motivo, para o time poder discordar com base.' },
-  { icon: 'key', title: 'Entrega que vira código', text: 'Medidas, estados e tokens com os nomes que o desenvolvimento usa.' },
-  { icon: 'support', title: 'Apoio na implementação', text: 'Acompanho o desenvolvimento e reviso as telas antes de irem ao ar.' },
+  { icon: 'list', title: 'Decisão explicada', text: 'Cada escolha chega com o motivo por trás dela, para o time poder discordar com base.' },
+  { icon: 'key', title: 'Entrega que vira código', text: 'Medidas, estados e tokens chegam com os mesmos nomes que o desenvolvimento já usa.' },
+  { icon: 'support', title: 'Apoio na implementação', text: 'Acompanho o desenvolvimento, tiro dúvidas e reviso as telas antes de irem ao ar.' },
 ] as const;
 
 export const steps = [
@@ -207,14 +224,14 @@ export const steps = [
 
 // PROVISÓRIO: confira se as respostas combinam com a forma como você trabalha.
 export const faq = [
-  { q: 'Quanto custa um projeto?', a: 'O valor depende da quantidade de fluxos, das plataformas e do que já existe pronto. Depois de uma conversa rápida sobre o seu objetivo, envio uma proposta com escopo, prazo e investimento definidos. Se o orçamento for menor do que o escopo, sugiro por onde começar para resolver primeiro o que mais atrapalha.' },
-  { q: 'Quanto tempo leva para desenhar um produto?', a: 'O prazo acompanha o escopo. A proposta traz um calendário por etapa, para você saber quando cada parte chega e quando preciso da sua resposta.' },
-  { q: 'Preciso ter os textos prontos?', a: 'Não. Escrevo os textos da interface junto com o desenho, porque os dois se resolvem ao mesmo tempo. Depois você revisa os termos do seu negócio.' },
-  { q: 'O projeto vai funcionar no celular?', a: 'Sim. Começo pela tela menor e confiro toque, leitura e texto ampliado antes de passar para as telas maiores.' },
-  { q: 'Você trabalha com um design system existente?', a: 'Sim. Começo pelo que o time já usa e só crio componentes novos quando nenhum resolve o caso.' },
-  { q: 'Como você trata jogo responsável?', a: 'Como requisito do produto. Limites, histórico e pausa de conta ficam fáceis de achar, com o mesmo cuidado visual do restante.' },
-  { q: 'O que acontece depois da entrega?', a: 'Acompanho a implementação, tiro dúvidas do time e reviso o que foi ao ar.' },
-  { q: 'Posso contratar apenas uma etapa?', a: 'Pode. Pesquisa, revisão de um fluxo ou um design system podem ser contratados separadamente.' },
+  { q: 'Quanto custa um projeto?', a: 'O valor depende da quantidade de fluxos, das plataformas e do que já existe pronto. Depois de uma conversa sobre o seu objetivo, envio uma proposta com escopo, prazo e investimento definidos. Se o orçamento for menor do que o escopo, sugiro começar pelo que mais atrapalha hoje.' },
+  { q: 'Quanto tempo leva para desenhar um produto?', a: 'O prazo acompanha o escopo e o número de pessoas que precisam aprovar cada etapa. A proposta traz um calendário completo, para você saber quando cada parte chega e quando preciso da sua resposta para seguir.' },
+  { q: 'Preciso ter os textos da interface prontos?', a: 'Não. Escrevo os textos junto com o desenho, porque os dois se resolvem ao mesmo tempo. Depois você revisa os termos que são próprios do seu negócio.' },
+  { q: 'O projeto vai funcionar no celular?', a: 'Sim. Começo pela tela menor e confiro toque e leitura antes de ampliar.' },
+  { q: 'Você trabalha com um design system pronto?', a: 'Sim. Começo pelo que o time já usa e só crio um componente novo quando nenhum dos existentes resolve o caso.' },
+  { q: 'Como você trata jogo responsável em produtos de cassino?', a: 'Como requisito do produto, e não como rodapé. Limites, histórico e pausa de conta ficam fáceis de achar, com o mesmo cuidado visual de todo o restante.' },
+  { q: 'O que acontece depois que o design é entregue?', a: 'Acompanho a implementação, tiro dúvidas do time e reviso o que foi ao ar. Se algo mudar no caminho, ajustamos os componentes juntos.' },
+  { q: 'Posso contratar apenas uma das etapas?', a: 'Pode. Pesquisa, revisão de um fluxo ou criação de um design system podem ser contratados separadamente, com proposta própria.' },
 ];
 
 export const aiPrompt = `Quem é ${person.name}, designer de UI e UX? Em que tipo de produto essa pessoa trabalha?`;

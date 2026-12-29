@@ -7,7 +7,7 @@ export function Problems() {
     <Section className="problems" labelledby="problema-t">
       <div className="head">
         <Eyebrow>Problema</Eyebrow>
-        <h2 id="problema-t">Um bom produto pode afastar pessoas.<br /><span className="soft">Quando ninguém entende como usar.</span></h2>
+        <h2 id="problema-t">Um produto confuso afasta <span className="soft">quem precisa dele.</span></h2>
       </div>
       <div className="problems__body">
         <ol className="tray problems__grid">
@@ -23,7 +23,7 @@ export function Problems() {
             <div>
               <Eyebrow>Solução</Eyebrow>
               <h2>Mais do que deixar a tela bonita. <span className="soft">Faça ela ser entendida.</span></h2>
-              <p className="lead">Reviso o fluxo inteiro, defino o que merece destaque e monto um sistema de componentes que o seu time consegue usar e ampliar sem depender de mim.</p>
+              <p className="lead">Reviso o fluxo inteiro, defino o que merece destaque em cada etapa e monto um sistema de componentes que o seu time consegue usar, manter e ampliar depois da entrega, sem depender de mim.</p>
             </div>
             <WhatsButton text="Entrar em contato" />
           </div>

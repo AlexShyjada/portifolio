@@ -13,7 +13,7 @@ export function About() {
         <Gallery />
         <div className="head">
           <Eyebrow>Sobre mim</Eyebrow>
-          <h2 id="sobre-t">Prazer, {person.name}. <span className="tint">Designer de UI e UX em produtos de educação e de cassino.</span></h2>
+          <h2 id="sobre-t">Prazer, {person.name}. <span className="tint">Designer de UI e UX em educação e cassino.</span></h2>
         </div>
         <div className="about__text">
           <p>{about.intro}</p>
@@ -30,7 +30,7 @@ export function About() {
           <div className="perks__wide grad-1 on-dark">
             <span className="chip"><BadgeCheck size={24} strokeWidth={1.75} aria-hidden="true" /></span>
             <div>
-              <div><h3><span className="tint">Combinado</span> é combinado</h3><p>Escopo, prazo e número de revisões ficam por escrito antes de começar. Se algo mudar no caminho, conversamos antes de mexer.</p></div>
+              <div><h3><span className="tint">Combinado</span> é combinado</h3><p>Escopo, prazo e número de revisões ficam por escrito antes de começar. Se algo mudar no caminho, conversamos sobre o impacto antes de mexer, e você decide com todas as informações na mão.</p></div>
               <PillCta text="Iniciar projeto" />
             </div>
           </div>
