@@ -10,6 +10,7 @@ import semcomp from './semcomp.json';
 export const person = {
   name: 'Alex Shyjada',
   linkedin: 'https://www.linkedin.com/in/alexshyjada/',
+  instagram: 'https://www.instagram.com/alexshyjada/',
   behance: 'https://www.behance.net/alexshyjada',
   dribbble: 'https://dribbble.com/alexandre-shyjada',
   github: 'https://github.com/AlexShyjada',
@@ -23,6 +24,7 @@ export const contacts: { icon: BrandName | 'mail'; label: string; href: string }
   ...(person.whatsapp ? [{ icon: 'whatsapp' as const, label: 'WhatsApp', href: person.whatsapp }] : []),
   ...(person.email ? [{ icon: 'mail' as const, label: person.email, href: `mailto:${person.email}` }] : []),
   { icon: 'linkedin', label: 'LinkedIn', href: person.linkedin },
+  { icon: 'instagram', label: 'Instagram', href: person.instagram },
   { icon: 'behance', label: 'Behance', href: person.behance },
   { icon: 'dribbble', label: 'Dribbble', href: person.dribbble },
   { icon: 'github', label: 'GitHub', href: person.github },

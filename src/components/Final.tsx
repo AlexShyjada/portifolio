@@ -2,7 +2,7 @@ import { Marquee } from './Marquee';
 import { contacts } from '@/data/site';
 import { ContactButton, ContactIcon, Eyebrow, link, Roll, Section } from './ui';
 
-const profiles = ['linkedin', 'behance', 'dribbble'];
+const profiles = ['linkedin', 'instagram', 'behance', 'dribbble'];
 
 export function Final() {
   return (
