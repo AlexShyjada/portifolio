@@ -1,0 +1,28 @@
+{
+ "notas": [
+  {
+   "id": "hero",
+   "titulo": "Abertura",
+   "texto": "Quem chega vem das redes sociais, do Google ou das páginas do partido, e quer primeiro ver quem é o candidato. Como Rafa é jovem, o tom é sério, direto e com energia: fundo preto e foto séria. O mapa da Bahia vem da marca e aparece atrás do retrato porque o estado é o foco de um deputado estadual. O amarelo fica reservado para a Bahia e para o botão das propostas. Embaixo, a faixa mostra propostas reais e pode ser pausada.",
+   "criterio": "Apple HIG: cor com função e movimento que a pessoa pode parar"
+  },
+  {
+   "id": "propostas",
+   "titulo": "Propostas",
+   "texto": "Fazer as pessoas conhecerem as propostas é a função principal do site, então elas vêm logo depois da abertura. Quem chega costuma já ter a intenção de votar nele e busca uma confirmação. Cada card tem a mesma ordem: ícone, tema, exemplos, quantidade e botão. Assim, a pessoa compara os temas e sabe o tamanho de cada um antes de abrir. No celular, os cards viram um carrossel.",
+   "criterio": "Material: cards com estrutura constante e uma ação clara"
+  },
+  {
+   "id": "participe",
+   "titulo": "Participação",
+   "texto": "Depois das propostas, a página mostra o que a pessoa pode fazer pela campanha. Dois pedidos diferentes, lado a lado: entrar nos grupos ou receber material. Cada cadastro pede só o que usa, como a cidade para os grupos e o CEP para a entrega. O botão só fica ativo quando os dados estão completos.",
+   "criterio": "Atlassian: formulários curtos, só com os campos necessários"
+  },
+  {
+   "id": "doacao",
+   "titulo": "Doação",
+   "texto": "O argumento fica à esquerda e a ação, no único cartão branco da página, que por isso chama o olhar. As formas de pagamento, o recibo e o limite da lei aparecem junto do botão.",
+   "criterio": "Apple HIG: uma ação principal evidente por área"
+  }
+ ]
+}

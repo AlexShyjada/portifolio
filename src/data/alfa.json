@@ -1,0 +1,133 @@
+{
+  "projeto": "Alfa Consultoria Jurídica",
+  "ano": 2020,
+  "periodo": "2020, com atualização posterior",
+  "notas": [
+    {
+      "id": "hero",
+      "pagina": "Home",
+      "titulo": "A solução antes da empresa",
+      "texto": "A abertura mostra o serviço acontecendo: um consultor explica um contrato a uma cliente. O texto tem área própria, sem escurecer a foto. A luz da janela se move devagar, e as pessoas ganham profundidade em relação à parede.",
+      "criterio": "HIG: um botão principal por tela"
+    },
+    {
+      "id": "numeros",
+      "pagina": "Home",
+      "titulo": "Números que se explicam",
+      "texto": "Uma empresa formada por estudantes desperta uma dúvida natural sobre experiência. Cada resultado ganhou o espaço que merece: o maior número abre o conjunto, a nota vira uma régua de dez pontos, e cada foto mostra o resultado: contratos prontos e uma marca em uso."
+    },
+    {
+      "id": "servicos",
+      "pagina": "Home",
+      "titulo": "Da situação ao serviço",
+      "texto": "Quem empreende sabe o problema que tem, mas nem sempre o nome jurídico da solução. Os 18 serviços foram agrupados em seis situações, em cartões que passam um por cima do outro. Cada cartão para inteiro na tela por um trecho de rolagem, com tempo para ler o nome, para quem serve e os serviços.",
+      "criterio": "Material: revelar as opções aos poucos"
+    },
+    {
+      "id": "depoimentos",
+      "pagina": "Home",
+      "titulo": "Confiança na voz de clientes",
+      "texto": "Depois de encontrar o serviço, a pergunta passa a ser se dá para confiar. Um depoimento abre a seção em destaque, sobre a mesma parede da abertura. O trecho curto permite leitura rápida, e o texto completo fica a um clique."
+    },
+    {
+      "id": "brasil",
+      "pagina": "Home",
+      "titulo": "A distância deixa de ser barreira",
+      "texto": "A Alfa atende todos os estados, online. As linhas saem de Salvador e chegam aos estados dos clientes que já contrataram. Escolher uma região acende os seus estados, e a lista traz a mesma informação em texto.",
+      "criterio": "WCAG 1.4.1: a cor não é o único sinal"
+    },
+    {
+      "id": "sobre",
+      "pagina": "Home",
+      "titulo": "Um convite para conhecer a equipe",
+      "texto": "Na página inicial, a equipe aparece no fim, para quem já considera contratar. A história completa ganhou uma página própria, com endereço no menu."
+    },
+    {
+      "id": "quem-somos",
+      "pagina": "Quem somos",
+      "titulo": "Estudantes como motivo de confiança",
+      "texto": "A página abre com as pessoas, em uma foto real da equipe de 2020, ano em que o projeto começou. O apoio da faculdade, o Movimento Empresa Júnior e as turmas anteriores mostram que existe uma estrutura por trás do atendimento."
+    },
+    {
+      "id": "imprensa",
+      "pagina": "Quem somos",
+      "titulo": "A imprensa conta a história",
+      "texto": "Cinco matérias reais de portais da Bahia, com título, veículo e data, montadas como recortes de jornal. Cada recorte abre a matéria original."
+    },
+    {
+      "id": "servicos-abertura",
+      "pagina": "Serviços",
+      "titulo": "A rua de quem empreende",
+      "texto": "A loja com a placa ainda em branco representa o negócio que está começando. O cartão atende quem chega sem saber qual serviço procurar."
+    },
+    {
+      "id": "servicos-lista",
+      "pagina": "Serviços",
+      "titulo": "Todos os serviços à vista",
+      "texto": "No celular, a lista original ocupava mais de 6.600 px, com um serviço por vez. Agora os serviços ficam agrupados por situação, com filtros no topo, e cada nome leva à sua própria página."
+    },
+    {
+      "id": "marca",
+      "pagina": "Serviços",
+      "titulo": "Um processo longo, explicado",
+      "texto": "O registro de marca leva várias etapas e depende do INPI. Mostrar o caminho antes do orçamento reduz a ansiedade e alinha expectativas. A numeração existe porque a ordem importa."
+    },
+    {
+      "id": "lgpd",
+      "pagina": "Serviços",
+      "titulo": "Tornar a lei visível",
+      "texto": "LGPD é um tema abstrato, então a seção mostra como ela aparece para o cliente. No aviso de cookies, recusar e aceitar têm o mesmo peso visual, como uma escolha de verdade deve ter."
+    },
+    {
+      "id": "assessoria",
+      "pagina": "Serviços",
+      "titulo": "Uma pergunta que separa os planos",
+      "texto": "Os dois serviços tinham a mesma descrição, e não dava para saber qual escolher. O título agora faz a pergunta que os diferencia: é uma dúvida pontual ou a empresa precisa de apoio constante?"
+    },
+    {
+      "id": "servico-detalhe",
+      "pagina": "Detalhe do serviço",
+      "titulo": "Uma página no lugar da janela",
+      "texto": "O detalhe abria em uma janela sobre a página. Com endereço próprio, ele pode ser compartilhado e encontrado em buscas. O botão leva ao formulário com o serviço já selecionado.",
+      "criterio": "Atlassian: janela só para tarefas curtas"
+    },
+    {
+      "id": "blog",
+      "pagina": "Blog",
+      "titulo": "Conteúdo que atrai antes da venda",
+      "texto": "Muita gente descobre que precisa de ajuda ao pesquisar uma dúvida. A foto genérica do topo saiu, e o artigo principal ocupa o espaço. Os tamanhos diferentes criam ordem de leitura entre os textos."
+    },
+    {
+      "id": "artigo",
+      "pagina": "Artigo",
+      "titulo": "Leitura confortável, próximo passo claro",
+      "texto": "As linhas do original tinham 1.080 px de largura, o que cansa a leitura. A coluna agora tem 680 px. No fim, o artigo leva ao serviço ligado ao tema, sem interromper quem está lendo.",
+      "criterio": "WCAG 1.4.8: linhas de até 80 caracteres"
+    },
+    {
+      "id": "contato",
+      "pagina": "Contato",
+      "titulo": "Começar pela situação",
+      "texto": "O pedido começa com uma escolha por imagem, e os serviços daquela situação aparecem em seguida. Só nome e e-mail precisam ser digitados. O erro aparece junto do campo e diz como corrigir.",
+      "criterio": "Material e Atlassian: rótulo sempre visível"
+    },
+    {
+      "id": "login",
+      "pagina": "Área do cliente",
+      "titulo": "Uma entrada só para quem registra marca",
+      "texto": "O registro de marca é um dos principais serviços da Alfa e pode levar meses. Por isso, o acesso do cliente foi pensado só para ele. Ao lado do formulário, um exemplo mostra o que a pessoa encontra depois de entrar."
+    },
+    {
+      "id": "area-cliente",
+      "pagina": "Área do cliente",
+      "titulo": "O pedido explicado sem juridiquês",
+      "texto": "O cliente vê primeiro a etapa atual e se precisa fazer algo. Depois vêm o andamento no INPI com os retornos da equipe, o contrato, a nota fiscal e um espaço para pedir ajuda, sem precisar cobrar notícias por mensagem."
+    },
+    {
+      "id": "erro",
+      "pagina": "Páginas de aviso",
+      "titulo": "Erro com saída",
+      "texto": "As ilustrações originais continuam, porque dão leveza ao momento. O texto agora explica o que aconteceu, e há sempre dois caminhos para seguir, em vez de um botão de baixo contraste."
+    }
+  ]
+}

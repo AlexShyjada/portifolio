@@ -1,6 +1,6 @@
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Mail } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { contactHref, person } from '@/data/site';
+import { contacts } from '@/data/site';
 import { brandPaths, type BrandName } from '@/lib/brand-icons';
 
 export const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(' ');
@@ -8,6 +8,10 @@ export const cx = (...c: (string | false | null | undefined)[]) => c.filter(Bool
 export function Brand({ name, size = 16, color = false }: { name: BrandName; size?: number; color?: boolean }) {
   const [hex, d] = brandPaths[name];
   return <svg viewBox="0 0 24 24" width={size} height={size} fill={color ? hex : 'currentColor'} aria-hidden="true"><path d={d} /></svg>;
+}
+
+export function ContactIcon({ icon, size = 16 }: { icon: BrandName | 'mail'; size?: number }) {
+  return icon === 'mail' ? <Mail size={size} strokeWidth={1.75} aria-hidden="true" /> : <Brand name={icon} size={size} />;
 }
 
 export function Roll({ text }: { text: ReactNode }) {
@@ -19,21 +23,18 @@ export function Eyebrow({ children, small }: { children: ReactNode; small?: bool
 }
 
 export function Avatar({ size = 48 }: { size?: number }) {
-  const initials = person.name.split(' ').map((n) => n[0]).join('');
-  return <span className="avatar" style={{ width: size, height: size }} aria-hidden="true">{initials}</span>;
+  return <img className="avatar" src="/fotos/alex-avatar.webp" alt="" width={size} height={size} style={{ width: size, height: size }} />;
 }
 
-export function PillCta({ text }: { text: string }) {
-  return <a className="pill" href={contactHref}><Avatar /><Roll text={text} /><ArrowRight size={16} aria-hidden="true" /></a>;
+/** Endereços de fora abrem em outra aba. */
+export const link = (href: string) => (href.startsWith('http') ? { href, target: '_blank', rel: 'noreferrer' } : { href });
+
+export function PillCta({ text, href = contacts[0].href }: { text: string; href?: string }) {
+  return <a className="pill" {...link(href)}><Avatar /><Roll text={text} /><ArrowRight size={16} aria-hidden="true" /></a>;
 }
 
-export function WhatsButton({ text, light }: { text: string; light?: boolean }) {
-  return <a className={cx('btn', light && 'btn--light')} href={contactHref}><Brand name="whatsapp" /><Roll text={text} /></a>;
-}
-
-/** Link quando há endereço, texto quando ainda não há. */
-export function MaybeLink({ href, className, label, children }: { href: string; className?: string; label?: string; children: ReactNode }) {
-  return href ? <a className={className} href={href} aria-label={label}>{children}</a> : <span className={className}>{label && <span className="sr">{label}</span>}{children}</span>;
+export function ContactButton({ text, light }: { text: string; light?: boolean }) {
+  return <a className={cx('btn', light && 'btn--light')} {...link(contacts[0].href)}><ContactIcon icon={contacts[0].icon} /><Roll text={text} /></a>;
 }
 
 type SectionProps = {

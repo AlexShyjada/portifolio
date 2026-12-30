@@ -1,0 +1,8 @@
+/* Só o que o portfólio acrescenta: aviso e linha de reprodução. */
+.A8yFgW_bannerStack{display:none!important}
+.pf-aviso{position:fixed;z-index:99;left:50%;bottom:32px;translate:-50% 24px;max-width:min(440px,calc(100% - 32px));padding:14px 20px;border:1px solid #ffffff40;border-radius:14px;background:#0c224d;color:#fff;font:500 15px/1.45 "Plus Jakarta Sans",system-ui,sans-serif;opacity:0;visibility:hidden;transition:.25s}
+.pf-aviso.on{opacity:1;visibility:visible;translate:-50% 0}
+.pf-linha{margin:0;padding:12px 20px;background:#0c224d;color:#fff;text-align:center;font:500 13px/1.5 "Plus Jakarta Sans",system-ui,sans-serif}
+/* Ajuste pedido por Alex: no desktop, o texto da abertura fica no meio entre a logo e as fitas.
+   Em cima desconta até a base da logo; embaixo, até o topo das fitas; os dois lados têm 2.5rem de folga mínima. */
+@media (min-width:64rem){section.flHjUa_homeHero.flHjUa_homeHero{justify-content:center;padding-block:calc(var(--header-height)/2 + 1.0625rem + 2.5rem) 7.25rem}}

@@ -1,0 +1,167 @@
+{
+  "notas": [
+    {
+      "id": "hero",
+      "pagina": "Início",
+      "titulo": "A primeira tela já mostra o hortifruti",
+      "texto": "A foto mostra a equipe levando hortifruti até o navio, porque ele está entre os itens que a tripulação mais deseja. As faixas com os serviços têm forma de ondas e também lembram a corda que prende o navio no porto. O botão vinho leva direto à cotação.",
+      "criterio": "Material: uma ação de maior destaque por tela"
+    },
+    {
+      "id": "onde-fornecemos",
+      "pagina": "Início",
+      "titulo": "O porto é atendido?",
+      "texto": "A primeira dúvida de quem está em rota é se a empresa atende aquele porto. Por isso a cobertura vem antes dos produtos. A lista serve a quem já sabe o nome do terminal, e o mapa serve a quem se orienta pela baía.",
+      "criterio": "A mesma informação em lista e em mapa"
+    },
+    {
+      "id": "hortifruti",
+      "pagina": "Início",
+      "titulo": "O hortifruti tem uma seção só dele",
+      "texto": "É o principal diferencial da empresa, que busca os melhores produtos direto do produtor rural, no interior do estado. A bordo, o que conta é quanto o alimento dura, e a etiqueta \"Mais vida a bordo\" resume isso.",
+      "criterio": "HIG e WCAG: movimento com opção de pausa"
+    },
+    {
+      "id": "o-que-fornecemos",
+      "pagina": "Início",
+      "titulo": "Cada serviço abre a sua página",
+      "texto": "Seis cartões com a mesma estrutura permitem comparar as frentes de fornecimento rapidamente. O rancho, pedido de rotina, abre a lista, e os serviços mais específicos vêm depois. Cada cartão leva a uma página própria, com o que inclui, para quem é e dúvidas.",
+      "criterio": "Do resumo ao detalhe, só quando a pessoa pede"
+    },
+    {
+      "id": "por-que-nos",
+      "pagina": "Início",
+      "titulo": "Os motivos respondem aos riscos da escala",
+      "texto": "Depois de saber onde e o quê, a pessoa precisa de um motivo para escolher. Os quatro argumentos respondem a riscos reais da escala: atraso, mudança de última hora, sobra de estoque e tripulação mal atendida. A foto da equipe dá rosto à promessa.",
+      "criterio": "O cartão azul destaca o argumento principal"
+    },
+    {
+      "id": "como-atuamos",
+      "pagina": "Início",
+      "titulo": "Nada é comprado sem aprovação",
+      "texto": "Comprar à distância exige confiança no processo. Quatro etapas, com verbos na primeira pessoa, mostram o que acontece depois do contato e deixam claro que nada é comprado sem aprovação. O bloco vinho marca a passagem da apresentação para a decisão.",
+      "criterio": "Etapas em ordem, ligadas por uma linha"
+    },
+    {
+      "id": "depoimentos",
+      "pagina": "Início",
+      "titulo": "A palavra de quem recebeu",
+      "texto": "A prova vem logo após o processo e confirma, na voz de quem recebeu, o ponto mais sensível: o prazo. O depoimento do site fica em destaque, no cartão azul. Os outros são fictícios e mostram a seção com mais relatos."
+    },
+    {
+      "id": "duvidas",
+      "pagina": "Início",
+      "titulo": "Dúvidas que travariam o pedido",
+      "texto": "As perguntas tratam do que pode travar o pedido: antecedência, entrega a bordo, horário e quantidade mínima. Elas ficam perto do fim para resolver as últimas objeções. Quem não encontra a resposta tem o WhatsApp ao lado.",
+      "criterio": "Conteúdo recolhido para facilitar a varredura"
+    },
+    {
+      "id": "contato",
+      "pagina": "Início",
+      "titulo": "O preço vem na cotação",
+      "texto": "O site não mostra preços porque o valor muda todos os dias, então a página termina na cotação. O WhatsApp é o caminho principal, e o formulário atende quem precisa anexar a lista. Os campos que não são necessários aparecem como opcionais.",
+      "criterio": "Atlassian: sinalizar o que é opcional"
+    },
+    {
+      "id": "porto-abertura",
+      "pagina": "Porto ou terminal",
+      "titulo": "Uma página para cada porto",
+      "texto": "Quem pesquisa \"ship chandler\" e o nome do porto precisa encontrar aquele porto. Por isso cada um dos 13 locais tem a sua página. O nome vem no título, e a abertura já responde ao mais urgente: entrega a bordo, acesso com documentação e atendimento 24 horas.",
+      "criterio": "A busca pelo porto é uma das duas frentes do site"
+    },
+    {
+      "id": "porto-servicos",
+      "pagina": "Porto ou terminal",
+      "titulo": "O que chega a este porto",
+      "texto": "Quem entrou pelo porto talvez não conheça a empresa. Os seis serviços aparecem logo em seguida, com os mesmos cartões da página inicial, para a pessoa ver que resolve tudo em um só pedido.",
+      "criterio": "Material e Atlassian: o mesmo componente, com a mesma função"
+    },
+    {
+      "id": "porto-hortifruti",
+      "pagina": "Porto ou terminal",
+      "titulo": "O diferencial também aparece aqui",
+      "texto": "Muita gente chega direto a esta página e não passa pela inicial. O hortifruti se repete porque é um dos itens que a tripulação mais deseja e o principal diferencial da empresa."
+    },
+    {
+      "id": "porto-processo",
+      "pagina": "Porto ou terminal",
+      "titulo": "Do contato à entrega, em etapas",
+      "texto": "Quem compra à distância quer saber o que acontece depois de enviar a lista. As etapas mostram o caminho e deixam claro que o cliente aprova a cotação antes da compra.",
+      "criterio": "Etapas em ordem, ligadas por uma linha"
+    },
+    {
+      "id": "porto-duvidas",
+      "pagina": "Porto ou terminal",
+      "titulo": "Dúvidas com o nome do porto",
+      "texto": "As perguntas citam o local, como \"Vocês entregam no Porto de Salvador?\". A pessoa tem a confirmação que procurava, e o texto usa as palavras de quem pesquisa.",
+      "criterio": "Conteúdo recolhido para facilitar a leitura"
+    },
+    {
+      "id": "porto-contato",
+      "pagina": "Porto ou terminal",
+      "titulo": "O mesmo fim em todas as páginas",
+      "texto": "Seja qual for a entrada, a página termina na cotação pelo WhatsApp. O formulário fica ao lado, para quem precisa anexar a lista.",
+      "criterio": "Um caminho principal e uma alternativa"
+    },
+    {
+      "id": "servico-abertura",
+      "pagina": "Serviço",
+      "titulo": "Uma página para cada serviço",
+      "texto": "Quem já sabe o que precisa pesquisa pelo serviço, e não pela empresa. Cada um dos seis tem a sua página, com o nome no título, um resumo do que é entregue e o botão de cotação à vista.",
+      "criterio": "A busca pelo serviço é uma das duas frentes do site"
+    },
+    {
+      "id": "servico-sobre",
+      "pagina": "Serviço",
+      "titulo": "O serviço explicado em texto",
+      "texto": "Outros fornecedores costumam citar o serviço em uma linha. Aqui a pessoa lê o que ele resolve, o que inclui e para quem é. O texto ajuda a decidir e também ajuda a página a ser encontrada nas buscas.",
+      "criterio": "Do resumo ao detalhe"
+    },
+    {
+      "id": "servico-processo",
+      "pagina": "Serviço",
+      "titulo": "Como o pedido anda",
+      "texto": "As etapas mostram o que acontece entre o contato e a entrega. A cotação ou o orçamento vem antes da compra ou do serviço, e isso dá segurança a quem compra à distância.",
+      "criterio": "Etapas em ordem, ligadas por uma linha"
+    },
+    {
+      "id": "servico-duvidas",
+      "pagina": "Serviço",
+      "titulo": "Perguntas próprias de cada serviço",
+      "texto": "As dúvidas mudam conforme o serviço, porque quem compra rancho e quem conserta um motor se preocupam com coisas diferentes. Quem não encontra a resposta tem o WhatsApp ao lado.",
+      "criterio": "Conteúdo recolhido para facilitar a leitura"
+    },
+    {
+      "id": "servico-contato",
+      "pagina": "Serviço",
+      "titulo": "Do serviço direto à cotação",
+      "texto": "Os preços não aparecem porque o valor muda todos os dias. A página termina no pedido de cotação, sem fazer a pessoa voltar ao início.",
+      "criterio": "Um caminho principal e uma alternativa"
+    },
+    {
+      "id": "quem-abertura",
+      "pagina": "Quem somos",
+      "titulo": "A empresa como parte da equipe",
+      "texto": "O título apresenta a Bahia Vessel como uma extensão da equipe de quem compra. Para um cliente que está longe, isso diz mais do que uma descrição institucional."
+    },
+    {
+      "id": "quem-historia",
+      "pagina": "Quem somos",
+      "titulo": "Experiência antes de promessa",
+      "texto": "Em um mercado com empresas de muitas décadas, a pessoa precisa saber com quem está falando. O texto reúne a experiência da equipe e o conhecimento local, que inclui fornecedores, acessos dos terminais e feriados."
+    },
+    {
+      "id": "quem-valores",
+      "pagina": "Quem somos",
+      "titulo": "Valores que viram atitude",
+      "texto": "Cada valor vem com uma frase que diz o que ele muda no pedido, como cumprir o prazo ou avisar sobre um limite. Assim, a seção deixa de ser uma lista de palavras."
+    },
+    {
+      "id": "quem-contato",
+      "pagina": "Quem somos",
+      "titulo": "Conhecer e já poder pedir",
+      "texto": "Quem leu a página inteira está interessado. O contato vem em seguida, sem outro passo.",
+      "criterio": "Um caminho principal e uma alternativa"
+    }
+  ]
+}
