@@ -8,7 +8,7 @@ export const semcomp: Study = {
   name: 'Semcomp SSA 2021',
   tag: 'Site de evento',
   lead: 'Em 2021, a semana de computação da UFBA foi on-line, ganhou um novo nome e abriu as portas para Salvador inteira. O site apresenta essa mudança com um visual retrofuturista e ajuda cada pessoa a montar a própria semana.',
-  facts: [{ label: 'Meu papel', value: 'Design do site e parte do código' }, { label: 'Ilustração', value: 'Danverdura' }, { label: 'Ano', value: '2021' }],
+  facts: [{ label: 'Meu papel', value: 'Design do site e parte do código' }, { label: 'Ilustração', value: 'Danverdura' }, { label: 'Ano', value: '2021' }, { label: 'Telas', value: 'São de um redesign feito em 2026, com o mesmo conceito e a programação daquele ano' }],
   cover: { src: `${img}/capa.webp`, video: { src: `${img}/motion/capa.mp4`, small: `${img}/motion/capa-web.mp4` }, w: 2400, h: 1350, alt: 'Monitor retrô de cor creme com o site da Semcomp SSA na tela, diante de anéis roxo, rosa e laranja, e um celular com a programação.' },
   highlight: { src: `${img}/pecas.webp`, motion: `${img}/motion/pecas.html`, w: 1800, h: 1800, alt: 'Mosaico com a personagem, o logotipo, círculos coloridos, uma palestrante e as etiquetas das áreas.' },
   sections: [

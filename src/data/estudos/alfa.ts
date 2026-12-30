@@ -8,7 +8,7 @@ export const alfa: Study = {
   name: 'Alfa Consultoria Jurídica',
   tag: 'Site institucional',
   lead: 'A Alfa é a empresa júnior da Faculdade Baiana de Direito. O site apresenta os serviços com palavras do dia a dia, mostra quem está por trás deles e leva a pessoa até o pedido de orçamento.',
-  facts: [{ label: 'Meu papel', value: 'Design do site' }, { label: 'Desenvolvimento', value: 'InfoJr UFBA' }, { label: 'Período', value: 'Oito meses, a partir de dezembro de 2020' }],
+  facts: [{ label: 'Meu papel', value: 'Design do site' }, { label: 'Desenvolvimento', value: 'InfoJr UFBA' }, { label: 'Período', value: 'Oito meses, a partir de dezembro de 2020' }, { label: 'Telas', value: 'São de um redesign feito em 2026. O resultado contado aqui é o do site original' }],
   cover: { src: `${img}/capa.webp`, w: 2400, h: 1350, alt: 'Site da Alfa em um tablet e em um celular, sobre uma mesa vermelha com contratos, caneta e carimbo.' },
   highlight: { src: `${img}/pecas.webp`, w: 1800, h: 1740, alt: 'Peças do site: números, depoimento, andamento do pedido, mapa e documentos.' },
   sections: [
@@ -85,7 +85,7 @@ export const alfa: Study = {
       id: 'resultado',
       title: 'O que mudou para a Alfa',
       blocks: [
-        { t: 'p', text: 'O resultado foi imediato. A Alfa passou a receber contatos vindos do Google, onde o site ficou bem posicionado, e os clientes passaram a acompanhar os pedidos pelo próprio sistema da empresa.' },
+        { t: 'p', text: 'O resultado do site original foi imediato. A Alfa passou a receber contatos vindos do Google, onde o site ficou bem posicionado, e os clientes passaram a acompanhar os pedidos pelo próprio sistema da empresa.' },
         { t: 'p', text: 'A equipe também passou a conseguir fazer campanhas e a medir o desempenho delas.' },
         { t: 'p', text: 'O site passou a refletir a importância que a Alfa tem entre as empresas juniores de Salvador.' },
       ],
