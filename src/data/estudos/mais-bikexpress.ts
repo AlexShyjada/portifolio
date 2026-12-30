@@ -5,8 +5,8 @@ const img = '/projetos/mais-bikexpress/estudo';
 export const maisBikexpress: Study = {
   id: 'mais-bikexpress',
   name: 'Mais Bikexpress',
-  tag: 'Sistema de pedidos',
-  lead: 'A Mais Bikexpress é uma oficina de bicicletas em Salvador que busca a bike na casa do cliente e devolve pronta. O projeto reúne o site com o pedido on-line, a página em que o cliente acompanha o serviço e o sistema em que a equipe organiza tudo.',
+  tag: 'Site e sistema de pedidos',
+  lead: 'A Mais Bikexpress é uma oficina de bicicletas em Salvador que busca a bike na casa do cliente e devolve pronta. O projeto é o site e o sistema, juntos: o site apresenta a oficina e recebe o pedido, a página do cliente mostra o andamento, e o painel organiza o trabalho da equipe.',
   // Alex, 2026-12-30: ainda não está no ar. Sem data de lançamento.
   facts: [{ label: 'Meu papel', value: 'Design e desenvolvimento do site e do sistema de gestão de pedidos' }, { label: 'Situação', value: 'Em desenvolvimento, ainda não está no ar' }, { label: 'Sobre as telas', value: 'A estrutura está pronta, e os dados são exemplos: serviços, preços, clientes e equipe são fictícios. A oficina vai cadastrar os próprios serviços' }],
   cover: { src: `${img}/capa.webp`, w: 2400, h: 1350, alt: 'Notebook com o quadro de pedidos e celular com a escolha de horário, sobre uma mesa clara diante de uma parede verde-limão.' },
@@ -16,16 +16,20 @@ export const maisBikexpress: Study = {
       id: 'problema',
       title: 'O problema',
       blocks: [
-        { t: 'p', text: '**Para a equipe:** os pedidos chegam pelo WhatsApp e se perdem no meio das conversas. O sistema antigo cobrava mensalidade e limitava o número de ordens de serviço.' },
-        { t: 'p', text: '**Para o cliente:** quem compra uma bicicleta pela internet costuma recebê-la desmontada. Levar a bike até uma oficina pede tempo e, muitas vezes, um carro. E é difícil encontrar uma oficina que busque em casa.' },
-        { t: 'p', text: '**Para os dois:** sem loja física, o cliente precisa confiar para entregar a bike.' },
+        { t: 'p', text: '**Reposicionar a empresa:** a Mais Bike era uma bicicletaria com assistência técnica. A loja fechou, e o negócio reabriu só como oficina de conserto e montagem. A maior dificuldade passou a ser mostrar o novo serviço e ser encontrada.' },
+        { t: 'p', text: '**No Instagram:** quem procura uma oficina encontra muitas lojas de bicicleta e precisa abrir uma por uma. A assistência dessas lojas costuma ter muita demanda, e a pessoa pode ficar sem atendimento.' },
+        { t: 'p', text: '**No Google:** aparecia um post da Mais Bikexpress no Instagram, fácil de passar despercebido. Ele não dizia o principal: a oficina busca a bike e devolve pronta em casa.' },
+        { t: 'p', text: '**Quem precisa:** quem está com a bike quebrada longe de uma oficina, ou comprou uma bike pela internet, recebeu desmontada e não tem carro. Essas pessoas não sabem que existe uma empresa especializada nisso.' },
+        { t: 'p', text: '**A confiança:** sem loja física, o cliente precisa confiar para entregar a bike. Só com posts no Instagram, é difícil mostrar que existe uma empresa séria por trás do serviço.' },
+        { t: 'p', text: '**A equipe:** os pedidos chegam pelo WhatsApp e se perdem no meio das conversas. O sistema antigo cobrava mensalidade e limitava o número de ordens de serviço.' },
       ],
     },
     {
       id: 'ideia',
-      title: 'A ideia: uma ordem de serviço que o cliente acompanha',
+      title: 'A ideia: um site para ser encontrada, um sistema para atender',
       blocks: [
-        { t: 'p', text: 'Toda oficina trabalha com uma ordem de serviço. Aqui, ela nasce no celular do cliente, com número e etapa sempre à vista, e o mesmo cartão segue com ele até a entrega. A equipe trabalha sobre a mesma ordem, no painel, sem copiar nada das conversas.' },
+        { t: 'p', text: 'Quem precisa de uma oficina agora procura no Google. Por isso, o site diz o que a oficina faz com as palavras de quem busca, e leva direto ao pedido. O sistema organiza o que vem depois, e o cliente acompanha tudo.' },
+        { t: 'p', text: 'O que une os dois é a ordem de serviço, que toda oficina já usa. Aqui, ela nasce no celular do cliente, com número e etapa sempre à vista, e o mesmo cartão segue com ele até a entrega. A equipe trabalha sobre a mesma ordem, no painel, sem copiar nada das conversas.' },
       ],
     },
     {
@@ -40,6 +44,14 @@ export const maisBikexpress: Study = {
       id: 'produto',
       title: 'O produto por dentro',
       blocks: [
+        { t: 'h3', text: 'A home diz logo o que a oficina faz' },
+        { t: 'imagem', src: `${img}/0a-home.webp`, w: 1800, h: 1125, alt: 'Home do site no computador e no celular, com o título “Cuidamos da sua bike sem você sair de casa”.' },
+        { t: 'p', text: '“Cuidamos da sua bike sem você sair de casa”: quem chega entende o serviço antes de rolar a página. O pedido está a um toque, e o WhatsApp fica ao lado para quem prefere conversar.' },
+        { t: 'p', text: 'O site também existe para dar confiança. A página mostra os serviços, explica cada passo do pedido e da coleta, avisa que nada é feito sem orçamento aprovado e responde às dúvidas mais comuns.' },
+        { t: 'h3', text: 'Cada problema da bike leva a uma página' },
+        { t: 'imagem', src: `${img}/0b-servicos.webp`, w: 1800, h: 1125, alt: 'Páginas dos serviços de coleta e de montagem de bike nova.' },
+        { t: 'p', text: 'Quem precisa de ajuda procura pelo problema, como “montagem de bicicleta” ou “conserto de câmbio de bike em Salvador”. Por isso, cada serviço tem uma página própria, com título para a busca, explicação e dois caminhos: pedir pelo site ou chamar no WhatsApp, com o nome do serviço já na mensagem.' },
+        { t: 'p', text: 'Também mostrei à oficina como cadastrar os serviços. Cada serviço novo ganha a sua página, e a equipe pode ajustar, no painel, o título e a descrição que aparecem no Google.' },
         { t: 'h3', text: 'O pedido começa em etapas curtas' },
         { t: 'imagem', src: `${img}/1-pedido.webp`, w: 1800, h: 1125, alt: 'Três celulares com as etapas de dados do cliente, escolha dos serviços e dados da bike.' },
         { t: 'p', text: 'Cada tela trata de um assunto, e a barra no alto mostra quanto falta. O cliente pode marcar mais de um serviço, da montagem de uma bike nova à troca de um pneu, e recebe um orçamento só.' },

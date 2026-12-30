@@ -152,9 +152,9 @@ export const cases: { id: string; bg: string; name: string; tag: string; summary
     id: 'mais-bikexpress',
     bg: '#e3f2a6',
     name: 'Mais Bikexpress',
-    tag: 'Sistema de pedidos',
-    summary: 'Sistema em desenvolvimento para uma oficina de Salvador que busca a bike em casa. O cliente faz o pedido on-line e acompanha o serviço em uma página só dele. Os dados das telas são fictícios.',
-    points: ['Só aparecem horários com alguém livre para a coleta.', 'O cliente aprova o orçamento e acompanha cada etapa.', 'A equipe vê todos os pedidos em um único quadro.'],
+    tag: 'Site e sistema de pedidos',
+    summary: 'Site e sistema, em desenvolvimento, para uma oficina de Salvador que busca a bike em casa. O site apresenta o serviço e recebe o pedido, e o cliente acompanha tudo em uma página só dele. Os dados das telas são fictícios.',
+    points: ['Cada serviço tem uma página própria, para ser encontrado nas buscas.', 'O cliente aprova o orçamento e acompanha cada etapa.', 'A equipe vê todos os pedidos em um único quadro.'],
     image: '/projetos/mais-bikexpress/capa.webp',
     // Sem site navegável: é um sistema com login.
     study: '/estudos/mais-bikexpress/',
