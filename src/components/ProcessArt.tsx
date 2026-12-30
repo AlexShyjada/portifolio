@@ -55,7 +55,7 @@ function Call({ on }: { on: boolean }) {
     <div className="call" role="img" aria-label={`Chamada de vídeo entre Alex e um cliente. Alex pergunta: ${firstTalk[0].ask} O cliente responde: ${firstTalk[0].answer}`}>
       <div className="call__tiles" aria-hidden="true">
         <div className="call__tile"><img src="/fotos/chamada-alex.webp" alt="" width={560} height={700} loading="lazy" decoding="async" /><span>Alex</span><p key={`a${n}`}>{ask}</p></div>
-        <div className="call__tile call__tile--you"><img src="/fotos/chamada-cliente.webp" alt="" width={640} height={800} loading="lazy" decoding="async" /><span>Cliente</span><p key={`c${n}`}>{answer}</p></div>
+        <div className="call__tile call__tile--you"><img src="/fotos/chamada-cliente-borrada.webp" alt="" width={640} height={800} loading="lazy" decoding="async" /><span>Cliente</span><p key={`c${n}`}>{answer}</p></div>
       </div>
       <p className="call__bar" aria-hidden="true"><i><Mic size={18} /></i><i><Video size={18} /></i><i><MessageCircle size={18} /></i><i className="off"><PhoneOff size={18} /></i></p>
     </div>
@@ -67,22 +67,26 @@ const Page = ({ alt = '' }) => <img className="art__page" {...sized('/projetos/b
 /** Da conversa ao site no ar: chamada, estrutura, design e página pronta. */
 export function ProcessArt({ step }: { step: number }) {
   const ref = useRef<HTMLDivElement>(null);
+  const [near, setNear] = useState(false);
   const [seen, setSeen] = useState(false);
   useEffect(() => {
-    const o = new IntersectionObserver(([e]) => { if (e.intersectionRatio > 0.45) setSeen(true); else if (!e.isIntersecting) setSeen(false); }, { threshold: [0, 0.5] });
+    // A cena começa quando o cartão já chegou ao lugar, e uma vez só: nada anima junto com a rolagem nem volta ao contrário.
+    const o = new IntersectionObserver(([e]) => {
+      setNear(e.isIntersecting);
+      if (e.intersectionRatio > 0.94 || e.intersectionRect.height > innerHeight * 0.7) setSeen(true);
+    }, { threshold: [0, 0.25, 0.5, 0.75, 0.95, 1] });
     o.observe(ref.current!);
     return () => o.disconnect();
   }, []);
   return (
     <div className={cx('art', `art--${step}`, seen && 'is-seen')} ref={ref}>
-      {step === 1 ? <Call on={seen} /> : <span className="tag">Bahia Vessel</span>}
+      {step === 1 ? <Call on={seen && near} /> : <span className="tag">Bahia Vessel</span>}
       {step > 1 && <div className="art__sheet">
         {step === 2 && <div role="img" aria-label="Estrutura da página em cinza, na ordem: o que a empresa faz, se o porto é atendido e o que ela entrega." className="art__view"><Wire /></div>}
         {step === 3 && (
           <div className="art__view">
             <Wire hero />
-            <div className="art__paint"><Page alt="A mesma página com metade do design aplicado: foto, cores e textos entram sobre os blocos da estrutura." /></div>
-            <span className="art__edge" aria-hidden="true" />
+            <div className="art__paint"><div><Page alt="A mesma página com metade do design aplicado: foto, cores e textos entram sobre os blocos da estrutura." /></div></div>
             <p className="art__pin"><MessageCircle size={18} aria-hidden="true" />Você comenta aqui</p>
           </div>
         )}
