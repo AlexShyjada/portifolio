@@ -25,6 +25,8 @@ function Typer() {
   return <span className="soft typer" aria-hidden="true" ref={ref}>{text}</span>;
 }
 
+const Mark = ({ c }: { c: (typeof clients)[number] }) => c.logo ? <img src={c.logo} alt={c.name} width={c.w} height={c.h} style={{ '--w': c.w } as React.CSSProperties} /> : <>{c.name}</>;
+
 export function Clients() {
   const half = clients.length / 2;
   const [flipped, setFlipped] = useState(false);
@@ -37,17 +39,17 @@ export function Clients() {
   return (
     <Section className="clients" labelledby="clientes-t">
       <div className="head">
-        <Eyebrow>Clientes</Eyebrow>
-        <h2 id="clientes-t">Interfaces desenhadas<br />para <span className="sr">{audiences.join(', ')}</span><Typer /></h2>
+        <Eyebrow>Empresas e projetos</Eyebrow>
+        <h2 id="clientes-t">Interfaces projetadas<br />para <span className="sr">{audiences.join(', ')}</span><Typer /></h2>
       </div>
       <div className="tray clients__box" ref={ref}>
         <ul className={cx('clients__grid', flipped && 'is-flipped')}>
           {clients.slice(0, half).map((c, i) => (
-            <li key={c} style={{ '--i': i } as React.CSSProperties}><span className="flip"><span>{c}</span><span>{clients[i + half]}</span></span></li>
+            <li key={c.name} style={{ '--i': i } as React.CSSProperties}><span className="flip"><span><Mark c={c} /></span><span><Mark c={clients[i + half]} /></span></span></li>
           ))}
         </ul>
         <div className="clients__cta grad-1 on-dark">
-          <p><span className="tint">O próximo projeto desta lista</span> pode ser o da sua empresa.</p>
+          <p><span className="tint">O próximo nome desta lista pode ser o da sua empresa.</span> Me conte qual produto você quer melhorar, quem usa e o que atrapalha essas pessoas hoje. A nossa conversa começa por aí.</p>
           <PillCta text="Vamos conversar" />
         </div>
       </div>

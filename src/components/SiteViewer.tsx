@@ -20,9 +20,13 @@ export function SiteViewer({ id, name, src, notes = [] }: { id: string; name: st
   const [open, setOpen] = useState(false);
   const [ready, setReady] = useState(false);
   const [panel, setPanel] = useState(true);
-  const [active, setActive] = useState(notes[0]?.id);
+  const [active, setActive] = useState<string>();
 
-  const pages = [...new Set(notes.map((n) => n.pagina))];
+  // Só os comentários da página aberta. O site diz quais são quando carrega.
+  const [here, setHere] = useState<string[]>();
+  const shown = notes.filter((n) => here?.includes(n.id));
+  const hasNotes = notes.length > 0 && (!here || shown.length > 0);
+  const page = shown[0]?.pagina;
 
   const close = useCallback(() => dialog.current?.close(), []);
 
@@ -49,20 +53,24 @@ export function SiteViewer({ id, name, src, notes = [] }: { id: string; name: st
       // Durante a rolagem pedida por um clique, ignora as seções do caminho.
       if (target.current && target.current.id !== e.data.id && Date.now() < target.current.until) return;
       target.current = null;
-      setActive(e.data.id);
+      const ids: string[] = e.data.ids ?? [];
+      setHere(ids);
+      // Seção sem comentário: vale o comentário mais próximo antes dela.
+      const known = ids.slice(0, ids.indexOf(e.data.id) + 1).filter((i) => notes.some((n) => n.id === i));
+      setActive(known.at(-1) ?? ids.find((i) => notes.some((n) => n.id === i)));
     };
     addEventListener('message', listen);
     return () => removeEventListener('message', listen);
-  }, [open, close]);
+  }, [open, close, notes]);
 
   useEffect(() => {
     const el = list.current?.querySelector<HTMLElement>('[aria-current]');
     if (el) list.current!.scrollTo({ top: el.offsetTop - 48, behavior: prefersCalm() ? 'instant' : 'smooth' });
-  }, [active, open, panel]);
+  }, [active, open, panel, page]);
 
   const show = () => { history.pushState(null, '', hash); setOpen(true); };
   const closed = () => {
-    setOpen(false); setReady(false); setActive(notes[0]?.id);
+    setOpen(false); setReady(false); setHere(undefined); setActive(undefined);
     // Sem history.back(): as páginas abertas dentro do site também entram no histórico.
     if (location.hash === hash) history.replaceState(null, '', location.pathname);
   };
@@ -83,12 +91,12 @@ export function SiteViewer({ id, name, src, notes = [] }: { id: string; name: st
             <button type="button" className="viewer__back" onClick={close}><ArrowLeft size={20} aria-hidden="true" />Voltar ao portfólio</button>
             <p>{name}</p>
             <div>
-              {notes.length > 0 && <button type="button" className="viewer__toggle" aria-pressed={panel} onClick={() => setPanel(!panel)}><MessageSquareText size={16} aria-hidden="true" />Comentários</button>}
+              {hasNotes && <button type="button" className="viewer__toggle" aria-pressed={panel} onClick={() => setPanel(!panel)}><MessageSquareText size={16} aria-hidden="true" />Comentários</button>}
               <a href={src} target="_blank" rel="noreferrer" aria-label="Abrir em nova aba" title="Abrir em nova aba"><ExternalLink size={16} aria-hidden="true" /></a>
               <button type="button" className="viewer__close" aria-label="Fechar" onClick={close}><X size={20} aria-hidden="true" /></button>
             </div>
           </div>
-          <div className={cx('viewer__body', panel && notes.length > 0 && 'has-notes')}>
+          <div className={cx('viewer__body', panel && hasNotes && 'has-notes')}>
             <div className="viewer__stage">
               {!ready && <p role="status">Carregando o site…</p>}
               <iframe ref={frame} src={src} title={`Site do projeto ${name}`} onLoad={() => setReady(true)} className={cx(ready && 'is-ready')} />
@@ -96,20 +104,16 @@ export function SiteViewer({ id, name, src, notes = [] }: { id: string; name: st
             <aside className="viewer__notes" aria-label="Comentários de estratégia">
               <h2>Por que cada seção está aqui</h2>
               <div className="viewer__list" ref={list}>
-                {pages.map((page) => (
-                  <section key={page} aria-label={page}>
-                    <h3>{page}</h3>
-                    <ol>
-                      {notes.filter((n) => n.pagina === page).map((n) => (
-                        <li key={n.id}>
-                          <button type="button" aria-current={n.id === active || undefined} onClick={() => goTo(n.id)}>
-                            <strong>{n.titulo}</strong><span>{n.texto}</span>{n.criterio && <small>{n.criterio}</small>}
-                          </button>
-                        </li>
-                      ))}
-                    </ol>
-                  </section>
-                ))}
+                {page && <h3>{page}</h3>}
+                <ol key={page}>
+                  {shown.map((n) => (
+                    <li key={n.id}>
+                      <button type="button" aria-current={n.id === active || undefined} onClick={() => goTo(n.id)}>
+                        <strong>{n.titulo}</strong><span>{n.texto}</span>{n.criterio && <small>{n.criterio}</small>}
+                      </button>
+                    </li>
+                  ))}
+                </ol>
               </div>
             </aside>
           </div>

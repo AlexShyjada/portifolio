@@ -4,7 +4,8 @@
   "version": "0.2.0",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "leves": "node scripts/leves.mjs",
+    "build": "node scripts/leves.mjs && next build --webpack",
     "check": "tsc --noEmit"
   },
   "dependencies": {
@@ -18,6 +19,7 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "sharp": "^0.35.6",
     "typescript": "^7.1.2"
   }
 }

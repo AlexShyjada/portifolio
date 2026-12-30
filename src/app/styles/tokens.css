@@ -1,20 +1,23 @@
 /*
  * Marca: troque só --brand-1 e --brand-2.
- * Os valores atuais são os do site de referência, até a marca ficar pronta.
+ * Provisórias, até a marca ficar pronta: o mar de Salvador (1) e o sol do fim de tarde (2).
  * Matiz e saturação vêm da cor escolhida. A luminosidade é fixa para manter o contraste.
  */
 :root {
-  --brand-1: rgb(134 137 174);
-  --brand-2: rgb(152 182 171);
+  --brand-1: oklch(0.64 0.1 222);
+  --brand-2: oklch(0.8 0.11 72);
 
   --tint-1: oklch(from var(--brand-1) 0.641 min(c, 0.12) h);
   --deep-1: oklch(from var(--brand-1) 0.3004 min(c * 0.656, 0.075) h);
   --tint-2: oklch(from var(--brand-2) 0.7506 min(c, 0.11) h);
-  --deep-2: oklch(from var(--brand-2) 0.3019 min(c * 0.606, 0.06) h);
+  --deep-2: oklch(from var(--brand-1) 0.32 min(c * 0.65, 0.065) calc(h - 22));
+  /* Degradês: a base só passa por cores vizinhas (preto, azul, ciano). O sol é uma luz por cima, nunca uma parada da base. */
+  --sea: oklch(from var(--brand-1) 0.6 min(c, 0.1) calc(h - 12));
+  --sun: oklch(from var(--brand-2) 0.81 min(c * 1.2, 0.135) calc(h - 4)), oklch(from var(--brand-2) 0.82 min(c * 1.15, 0.13) calc(h + 6) / 0.82) 22%, oklch(from var(--brand-2) 0.8 min(c, 0.115) calc(h + 26) / 0.5) 45%, oklch(from var(--brand-2) 0.74 min(c, 0.1) calc(h + 70) / 0.2) 70%, oklch(from var(--sea) l c h / 0);
 
   --ink: #09090b;
   --coal: #18181b;
-  --paper: #f4f4f5;
+  --paper: #f7f4ef;
   --white: #fff;
   --n-200: #e4e4e7;
   --n-300: #d4d4d8;

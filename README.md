@@ -13,18 +13,12 @@ npm run check    # confere os tipos (rode dev ou build antes, na primeira vez)
 
 ## Trocar as cores da marca
 
-Edite `--brand-1` e `--brand-2` em `src/app/styles/tokens.css`. Os degradês e os tons de título são calculados a partir delas. Os valores atuais são os do site de referência.
+Edite `--brand-1` e `--brand-2` em `src/app/styles/tokens.css`. Os degradês e os tons de título são calculados a partir delas.
 
 ## Trocar o conteúdo
 
 Os textos das listas ficam em `src/data/site.ts`. Os títulos das seções ficam em `src/components/`.
-O que ainda é de exemplo está marcado com `PROVISÓRIO`:
-
-- contato, redes sociais e páginas legais
-- projetos
-- clientes e depoimentos
-- fotos e números
-- respostas das dúvidas frequentes
+Só entram informações reais. O que ainda não existe fica vazio e não aparece: fotos em `about.photos`, WhatsApp e e-mail em `person`.
 
 ## Logotipo
 
@@ -41,3 +35,7 @@ Em `src/data/site.ts`, preencha `site` no projeto para mostrar o botão "Navegar
 Para os comentários à direita, preencha `notes`, como em `src/data/alfa.json`. No site, marque cada seção com `data-nota="id"`, usando o mesmo `id` do comentário, e inclua `public/projetos/notas.js`. A navegação e os comentários existem a partir de 1024 px. Em telas menores, o projeto mostra as capturas de `shots`.
 
 Alguns sites externos bloqueiam a exibição dentro de outros: teste antes de publicar.
+
+## Publicar
+
+A Cloudflare Pages publica a ramificação `main` a cada mudança: comando `npm run build`, pasta `out`, Node 24 (`.node-version`). O endereço definitivo fica em `metadataBase` (`src/app/layout.tsx`), em `public/sitemap.xml` e em `public/robots.txt`. O `public/_headers` mantém o endereço provisório e as cópias dos sites fora do Google.

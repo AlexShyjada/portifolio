@@ -5,15 +5,19 @@
   let last;
   const read = () => {
     const all = [...document.querySelectorAll('[data-nota]')].filter((s) => s.getClientRects().length);
-    if (!all.length) return;
+    // Quais comentários existem nesta página. Vazio: a página não tem nenhum.
+    const ids = [...new Set(all.map((s) => s.dataset.nota))];
+    if (!all.length) { if (last !== '') send({ tipo: 'secao', id: (last = ''), ids }); return; }
     const line = innerHeight * 0.4;
     const end = scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
     const now = end ? all.at(-1) : all.filter((s) => s.getBoundingClientRect().top <= line).at(-1) || all[0];
-    if (now.dataset.nota !== last) send({ tipo: 'secao', id: (last = now.dataset.nota) });
+    const key = now.dataset.nota + '|' + ids;
+    if (key !== last) { last = key; send({ tipo: 'secao', id: now.dataset.nota, ids }); }
   };
   addEventListener('scroll', read, { passive: true });
   addEventListener('resize', read);
   addEventListener('click', () => setTimeout(read, 50));
+  addEventListener('hashchange', () => setTimeout(read, 50));
   addEventListener('keydown', (e) => e.key === 'Escape' && !e.defaultPrevented && send({ tipo: 'fechar' }));
   addEventListener('message', (e) => {
     if (e.source !== window.parent || e.data?.tipo !== 'ir') return;

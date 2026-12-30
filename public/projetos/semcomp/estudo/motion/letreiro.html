@@ -1,0 +1,29 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Semcomp SSA: telas e letreiro</title>
+<style>
+@font-face{font-family:"Roboto Flex";src:url(roboto-flex.woff2) format("woff2");font-weight:100 1000;font-stretch:25% 151%}
+body{margin:0;background:#07000b}
+/* Base 1200 x 1200; tudo escala com a largura do quadro. */
+.letreiro{--u:calc(100cqw/1200);container-type:inline-size;position:relative;aspect-ratio:1;overflow:hidden;background:#e03562}
+.letreiro .plano{position:absolute;left:calc(-260*var(--u));top:calc(-190*var(--u));width:calc(1800*var(--u));transform:rotate(-13deg);display:grid;gap:calc(30*var(--u))}
+.letreiro .faixa{height:calc(62*var(--u));overflow:hidden}
+.letreiro .zebra{margin-right:calc(-240*var(--u));background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 62' preserveAspectRatio='none'%3E%3Cpath fill='%2307000b' d='M0 0h60v62H0z'/%3E%3Cpath fill='%238769ff' d='M0 62 33 0H63L30 62zM-60 62-27 0H3L-30 62z'/%3E%3C/svg%3E") 0 0/calc(60*var(--u)) 100%}
+.letreiro .data{background:#ffe86c}
+.letreiro .corre{display:flex;width:max-content;height:100%;align-items:center;font:800 calc(34*var(--u))/1 "Roboto Flex",sans-serif;font-stretch:125%;color:#07000b;white-space:nowrap}
+.letreiro .corre span{width:calc(410*var(--u));text-align:center}
+.letreiro .corre i{clip-path:polygon(calc(16.5*var(--u)) 0,100% 0,calc(100% - 16.5*var(--u)) 100%,0 100%);width:calc(150*var(--u));height:100%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 62' preserveAspectRatio='none'%3E%3Cpath fill='%23ffe86c' d='M0 0h60v62H0z'/%3E%3Cpath fill='%2307000b' d='M0 62 33 0H63L30 62zM-60 62-27 0H3L-30 62z'/%3E%3C/svg%3E") 0 0/calc(60*var(--u)) 100%;background-size:calc(30*var(--u)) 100%}
+.letreiro .fila{height:calc(440*var(--u));margin-left:calc(var(--x)*var(--u))}
+.letreiro .fila>div{display:flex;width:max-content}
+.letreiro .fila img{display:block;width:calc(704*var(--u));height:calc(440*var(--u));margin-right:calc(30*var(--u));box-shadow:0 calc(18*var(--u)) calc(40*var(--u)) rgba(7,0,11,.4)}
+.letreiro .grao{position:absolute;inset:0;background:url(grao.png) 0 0/160px;opacity:.45;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+.letreiro .corre{animation:data 28s linear infinite}
+.letreiro .zebra{animation:zebra 3.5s linear infinite}
+.letreiro .fila>div{animation:fila 28s linear infinite}
+.letreiro .volta>div{animation-direction:reverse}
+/* fora: pausa quando sai da tela */.letreiro.fora *{animation-play-state:paused}
+}
+@keyframes data{to{transform:translateX(calc(-3360*var(--u)))}}
+@keyframes zebra{to{transform:translateX(calc(-240*var(--u)))}}
+@keyframes fila{to{transform:translateX(calc(-2202*var(--u)))}}
+</style>
+<div class="letreiro" role="img" aria-label="Telas de desktop do site da Semcomp SSA em diagonal, com um letreiro com a data, 25 a 31 de outubro, correndo entre elas"><div class="plano"><div class="faixa zebra"></div><div class="fila" style="--x:-420"><div><img src="telas/d-evento.webp" alt=""><img src="telas/d-inicio.webp" alt=""><img src="telas/d-palestrantes.webp" alt=""><img src="telas/d-evento.webp" alt=""><img src="telas/d-inicio.webp" alt=""><img src="telas/d-palestrantes.webp" alt=""><img src="telas/d-evento.webp" alt=""><img src="telas/d-inicio.webp" alt=""><img src="telas/d-palestrantes.webp" alt=""></div></div><div class="faixa data"><div class="corre"><span>25 a 31 de outubro</span><i></i><span>25 a 31 de outubro</span><i></i><span>25 a 31 de outubro</span><i></i><span>25 a 31 de outubro</span><i></i><span>25 a 31 de outubro</span><i></i><span>25 a 31 de outubro</span><i></i><span>25 a 31 de outubro</span><i></i><span>25 a 31 de outubro</span><i></i><span>25 a 31 de outubro</span><i></i><span>25 a 31 de outubro</span><i></i></div></div><div class="fila volta" style="--x:-760"><div><img src="telas/d-inscricao.webp" alt=""><img src="telas/d-filtro.webp" alt=""><img src="telas/d-inicio.webp" alt=""><img src="telas/d-inscricao.webp" alt=""><img src="telas/d-filtro.webp" alt=""><img src="telas/d-inicio.webp" alt=""><img src="telas/d-inscricao.webp" alt=""><img src="telas/d-filtro.webp" alt=""><img src="telas/d-inicio.webp" alt=""></div></div><div class="faixa zebra"></div><div class="fila" style="--x:-300"><div><img src="telas/d-palestrantes.webp" alt=""><img src="telas/d-evento.webp" alt=""><img src="telas/d-programacao.webp" alt=""><img src="telas/d-palestrantes.webp" alt=""><img src="telas/d-evento.webp" alt=""><img src="telas/d-programacao.webp" alt=""><img src="telas/d-palestrantes.webp" alt=""><img src="telas/d-evento.webp" alt=""><img src="telas/d-programacao.webp" alt=""></div></div></div><div class="grao"></div></div><script>(function(){var c=document.querySelector('.letreiro'),p=false,v=true,s=function(){c.classList.toggle('fora',p||!v)};addEventListener('message',function(e){if(e.data&&'pausar' in e.data){p=!!e.data.pausar;s()}});new IntersectionObserver(function(e){v=e[0].isIntersecting;s()}).observe(c)})()</script></html>

@@ -1,29 +1,30 @@
 import { About } from '@/components/About';
 import { Clients } from '@/components/Clients';
-import { Faq } from '@/components/Faq';
 import { Final } from '@/components/Final';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { Hero } from '@/components/Hero';
-import { Manifesto } from '@/components/Manifesto';
-import { Problems } from '@/components/Problems';
+import { ArrivalCover } from '@/components/ArrivalCover';
+import { Minis } from '@/components/Minis';
 import { Process } from '@/components/Process';
 import { Projects } from '@/components/Projects';
-import { Reveals } from '@/components/Reveals';
-import { Solutions } from '@/components/Solutions';
-import { Testimonials } from '@/components/Testimonials';
+import { studies } from '@/data/estudos';
+import { about, cases } from '@/data/site';
+
+/** A abertura de cada estudo, usada na passagem do carrossel para a página dele. */
+const heroes = Object.fromEntries(studies.map(({ id, name, lead, facts, site, cover }) => [id, { name, lead, facts, site, cover }]));
 
 export default function Page() {
   return (
     <>
+      <ArrivalCover />
+      <Minis srcs={[...cases.flatMap((c) => [c.desk, c.image]), ...about.photos.map((p) => p.src)]} />
       <a className="skip" href="#conteudo">Pular para o conteúdo</a>
       <Header />
       <main id="conteudo" tabIndex={-1}>
-        <Hero /><Clients /><Manifesto /><Problems /><Projects /><Testimonials />
-        <Solutions /><About /><Process /><Faq /><Final />
+        <Hero /><Clients /><Projects heroes={heroes} /><Process /><About /><Final />
       </main>
       <Footer />
-      <Reveals />
     </>
   );
 }

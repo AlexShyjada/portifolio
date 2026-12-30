@@ -31,11 +31,16 @@ html:has(.viewer[open]) { overflow: hidden; }
   .viewer__notes h2 { padding: 16px 16px 12px; font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: 0; }
   .viewer__list { position: relative; flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--n-600) transparent; }
   .viewer__notes h3 { position: sticky; top: 0; z-index: 1; padding: 12px 16px; background: var(--ink); color: var(--n-300); font-size: 13px; line-height: 20px; font-weight: 500; letter-spacing: 0; }
-  .viewer__notes section { padding-bottom: 16px; }
+  .viewer__list ol { padding-bottom: 16px; }
   .viewer__notes button { display: grid; gap: 8px; width: 100%; padding: 16px; border-radius: 12px; text-align: left; color: var(--n-400); font-size: 14px; line-height: 22px; outline-offset: -2px; transition: background 0.3s, color 0.3s; }
   .viewer__notes li { padding: 0; } .viewer__notes li::before { content: none; }
   .viewer__notes strong { font-size: 16px; line-height: 24px; font-weight: 600; } .viewer__notes small { color: inherit; font-size: 13px; line-height: 20px; }
   .viewer__notes button:hover { background: rgb(255 255 255 / 0.05); } .viewer__notes button[aria-current] { background: var(--coal); color: var(--n-200); } .viewer__notes button[aria-current] strong { color: var(--white); }
 }
+/* Comentários só no desktop: em tablet na horizontal, o site ocupa toda a área. */
+@media (min-width: 1024px) and (pointer: coarse) {
+  .viewer__body.has-notes { grid-template-columns: minmax(0, 1fr); }
+  .has-notes .viewer__notes, .viewer__bar .viewer__toggle { display: none; }
+}
 @media (prefers-reduced-motion: reduce) { .viewer[open] { animation: none; } .viewer iframe { transition: none; } }
-.case__screen img, .marquee__item img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.case__screen img, .marquee__item img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left top; background-position: left top; }
