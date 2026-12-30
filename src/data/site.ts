@@ -56,7 +56,7 @@ export const cases: { id: string; kind?: ScreenKind; bg?: string; name: string; 
     bg: '#e9d9d6',
     name: 'Alfa Consultoria Jurídica',
     tag: 'Site institucional',
-    summary: 'Empresa júnior de Direito que atende empreendedores em todo o Brasil. O site é de 2020 e aparece aqui em um redesenho feito como estudo.',
+    summary: 'Empresa júnior de Direito que atende empreendedores em todo o Brasil. O site é de 2020, foi atualizado depois e aparece aqui em um redesenho feito como estudo.',
     points: ['18 serviços organizados em seis situações do dia a dia.', 'Uma ação principal por tela, com contraste suficiente para ser vista.', 'Pedido de orçamento com três campos obrigatórios.'],
     image: '/projetos/alfa/capa.webp',
     site: '/projetos/alfa/index.html',
