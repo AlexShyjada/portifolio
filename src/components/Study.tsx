@@ -11,6 +11,7 @@ import { StudyExit } from './StudyExit';
 import { StudyEntry } from './StudyEntry';
 import { Toc } from './Toc';
 import { cx, link, Section } from './ui';
+import { Zoom } from './Zoom';
 
 /** **negrito** e [link](endereço). */
 const rich = (text: string): ReactNode[] => text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/).map((s, i) => {
@@ -26,7 +27,8 @@ const cell = (text: string) => {
 
 function Picture({ p, className }: { p: Pic; className?: string }) {
   const img = <img className={cx('study__image', className)} {...sized(p.src, p.w, '(min-width: 1000px) calc(100vw - 500px), 92vw')} alt={p.alt} width={p.w} height={p.h} loading="lazy" decoding="async" />;
-  return p.motion ? <Motion src={p.motion}>{img}</Motion> : img;
+  const zoom = <Zoom shots={[{ src: p.src, w: p.w, h: p.h, alt: p.alt }]} />;
+  return p.motion ? <Motion src={p.motion}>{img}{zoom}</Motion> : <div className="motion">{img}{zoom}</div>;
 }
 
 const pictures = (s: Data) => [s.cover.src, s.highlight?.src, ...s.sections.flatMap((x) => x.blocks.flatMap((b) => (b.t === 'mural' ? b.shots.map((i) => i.src) : 'src' in b ? [b.src] : [])))];
@@ -60,6 +62,7 @@ export function Study({ study: s, navigable }: { study: Data; navigable: boolean
       <StudyHero study={s}>
         <StudyEntry />
         {s.cover.video && <CoverVideo {...s.cover.video} />}
+        <Zoom shots={[{ src: s.cover.src, w: s.cover.w, h: s.cover.h, alt: s.cover.alt }]} />
       </StudyHero>
       <Section className="study">
         <div className="study__grid">

@@ -4,6 +4,7 @@ import { Pause, Play } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { sized } from '@/lib/imagem';
 import { cx } from './ui';
+import { Zoom } from './Zoom';
 
 type Shot = { src: string; w: number; h: number };
 
@@ -28,6 +29,7 @@ export function Mural({ shots, bg, alt }: { shots: Shot[]; bg: string; alt: stri
           </div>
         ))}
       </div>
+      <Zoom label="Ampliar as telas" shots={shots.map((s, i) => ({ ...s, alt: `Tela ${i + 1} de ${shots.length}. ${alt}` }))} />
       <button type="button" className="mural__toggle" onClick={() => setPaused(!paused)} aria-label={paused ? 'Retomar o movimento das telas' : 'Pausar o movimento das telas'}>
         {paused ? <Play size={20} aria-hidden="true" /> : <Pause size={20} aria-hidden="true" />}
       </button>
