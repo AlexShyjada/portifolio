@@ -126,6 +126,7 @@ h1 { font-size: clamp(30px, calc(10.7vw - 9px), 72px); line-height: 1.15; letter
 .footer__copy { order: 2; color: var(--n-400); font-size: 14px; line-height: 20px; }
 @media (min-width: 810px) {
   .footer .content { grid-template-columns: 1fr auto; gap: 40px; align-items: start; }
-  .footer__contact, .footer__nav { grid-column: auto; } .footer__contact ul, .footer__nav ul { display: flex; flex-wrap: wrap; gap: 0 32px; }
+  .footer__contact, .footer__nav { grid-column: auto; } .footer__contact ul, .footer__nav ul { display: flex; flex-wrap: wrap; gap: 0 24px; }
+  @media (max-width: 1199px) { .footer__contact, .footer__nav { grid-column: 1 / -1; } }
   .footer__mark { order: 0; padding-top: 40px; border-top: 1px solid var(--line-dark); } .footer__copy, .footer__top { order: 2; grid-column: auto; align-self: center; margin: 0; } .footer__top { justify-self: end; }
 }
