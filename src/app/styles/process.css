@@ -23,7 +23,8 @@
 @media (max-width: 809px) and (min-width: 360px) and (min-height: 720px) { .step { --step-h: min(100svh - 96px, 620px); height: var(--step-h); } }
 @media (min-width: 1200px) { .step { --step-h: clamp(480px, 100svh - 160px, 600px); } }
 @media (prefers-reduced-motion: no-preference) {
-  .step__in { transform: scale(calc(1 - var(--covered, 0) * 0.06)); transform-origin: 50% 0; filter: brightness(calc(1 - var(--covered, 0) * 0.25)); }
+  /* Só opacidade: filtro e escala no cartão inteiro redesenham tudo a cada quadro e travam a rolagem. */
+  .step__in { position: relative; } .step__in::after { content: ''; position: absolute; z-index: 4; inset: 0; background: #000; opacity: calc(var(--covered, 0) * 0.3); pointer-events: none; will-change: opacity; }
 }
 @media (prefers-reduced-motion: reduce) { .step.step { position: static; } .stages.stages { gap: 24px; } }
 .step__line { display: flex; gap: 6px; margin-bottom: 4px; } .step__line i { flex: 1; height: 4px; border-radius: 2px; background: var(--line-light); } .step__line .on { background: var(--brand-1); }
@@ -35,7 +36,8 @@
 .art__sheet { position: absolute; inset: 60px 7% 0; overflow: hidden; border-radius: 12px 12px 0 0; background: var(--white); box-shadow: 0 16px 48px rgb(6 24 48 / 0.24); }
 .art__view { position: relative; height: 100%; overflow: hidden; }
 .art__page { display: block; width: 100%; height: auto; }
-.art__paint { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--cut)) 0 0); --cut: 62%; } .art__edge { position: absolute; inset-block: 0; left: 62%; width: 3px; margin-left: -1px; background: var(--brand-1); }
+/* O design entra como uma cortina: a caixa anda para a direita e a página, dentro dela, anda o mesmo tanto para a esquerda. */
+.art__paint { position: absolute; inset: 0 auto 0 0; width: 62%; overflow: hidden; } .art__paint > div { width: 100%; } .art__paint .art__page { width: calc(100% / 0.62); max-width: none; } .art__paint::after { content: ''; position: absolute; inset: 0 0 0 auto; width: 3px; background: var(--brand-1); }
 .art__pin { position: absolute; top: 46%; left: 66%; display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 4px 20px 20px 20px; background: var(--ink); color: var(--white); font-size: 14px; line-height: 20px; font-weight: 500; white-space: nowrap; box-shadow: 0 8px 24px rgb(0 0 0 / 0.24); }
 .art__bar { display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; background: #e8ebee; } .art__bar i { width: 8px; height: 8px; border-radius: 50%; background: #b9c1c7; } .art__bar span { margin-left: 8px; padding: 2px 14px; border-radius: 99px; background: var(--white); color: var(--n-600); font-size: 13px; line-height: 20px; }
 .art__phone { position: absolute; z-index: 2; right: 4%; bottom: 6%; width: auto; height: 62%; border: 4px solid #10151c; border-radius: 18px; box-shadow: 0 16px 40px rgb(0 0 0 / 0.4); }
@@ -45,8 +47,9 @@
 .step__in:has(.art--4) .tag { background: var(--white); color: var(--ink); }
 @media (prefers-reduced-motion: no-preference) {
   .art .wire__row, .art__pin { opacity: 0; translate: 0 16px; transition: opacity 0.5s var(--ease-out), translate 0.5s var(--ease-out); transition-delay: calc(var(--i, 3) * 0.4s + 0.3s); } .is-seen :is(.wire__row, .art__pin) { opacity: 1; translate: 0 0; }
-  .art__paint { transition: clip-path 2s 0.3s var(--ease-out); } .art__edge { transition: left 2s 0.3s var(--ease-out); } .art:not(.is-seen) .art__paint { clip-path: inset(0 100% 0 0); } .art:not(.is-seen) .art__edge { left: 0; }
-  .art--4.is-seen .art__page { animation: passear 9s 1.2s var(--ease-in-out, ease-in-out) both; } .art__phone { translate: 0 120%; transition: translate 0.9s 0.4s var(--ease-out); } .is-seen .art__phone { translate: 0 0; }
+  .art .wire__row:first-of-type { opacity: 1; translate: none; }
+  .art__paint, .art__paint > div { will-change: transform; transition: transform 1.8s 0.15s cubic-bezier(0.45, 0, 0.15, 1); } .art:not(.is-seen) .art__paint { transform: translate3d(-100%, 0, 0); } .art:not(.is-seen) .art__paint > div { transform: translate3d(100%, 0, 0); } .art--3 .art__pin { transition-delay: 1.8s; }
+  .art--4 .art__page, .art__phone { will-change: transform, translate; } .art--4.is-seen .art__page { animation: passear 9s 1.2s var(--ease-in-out, ease-in-out) both; } .art__phone { translate: 0 120%; transition: translate 0.9s 0.4s var(--ease-out); } .is-seen .art__phone { translate: 0 0; }
 }
 @keyframes passear { 0%, 100% { transform: none; } 45%, 60% { transform: translateY(-28%); } }
 
