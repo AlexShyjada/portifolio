@@ -30,7 +30,7 @@ export const bahiaVessel: Study = {
       id: 'problema',
       title: 'O problema',
       blocks: [
-        { t: 'p', text: 'A Bahia Vessel dependia da indicação de agentes marítimos, dentro dos portos, para ser conhecida pelos clientes. No Google, quase ninguém a encontrava. O site anterior tinha pouco conteúdo e uma estrutura que não ajudava os buscadores. Também não dizia quais portos a empresa atendia nem quais serviços prestava em cada um. Quem pesquisava por um porto não chegava até ela.' },
+        { t: 'p', text: 'A Bahia Vessel dependia da indicação de agentes marítimos, dentro dos portos, para ser conhecida pelos clientes. No Google, quase ninguém a encontrava. O site anterior tinha pouco conteúdo e uma estrutura que não ajudava os buscadores. Os portos ficavam listados em uma única página, e quem pesquisava por um deles não chegava até a empresa.' },
         { t: 'p', text: 'O mercado também é antigo. Em Salvador, há ship chandlers com muitas décadas de atuação. Quem está entrando precisa mostrar logo o que faz de diferente, e o diferencial da Bahia Vessel é o hortifruti buscado direto do produtor rural.' },
         { t: 'p', text: 'Os sites do setor explicam pouco. Nos de quatro fornecedores brasileiros, consultados em dezembro de 2026, os serviços aparecem quase sempre em listas ou frases curtas. O hortifruti, uma das maiores preocupações de quem vive a bordo, é no máximo um item da lista.' },
       ],
