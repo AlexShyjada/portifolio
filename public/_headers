@@ -17,3 +17,7 @@ https://:projeto.pages.dev/*
 
 /logos/*
   Cache-Control: public, max-age=86400
+
+/assinatura/*
+  Cache-Control: public, max-age=86400
+  Cross-Origin-Resource-Policy: cross-origin
