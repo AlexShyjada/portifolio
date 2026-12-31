@@ -128,7 +128,9 @@ export function StudyLink({ href, name, cover, hero }: Props) {
   const home = useRef<number>(undefined);
   // Ao voltar pelo navegador, a página pode reaparecer como estava: tira a passagem.
   useEffect(() => {
-    const clear = () => {
+    const clear = (e: PageTransitionEvent) => {
+      // Na primeira abertura não há o que limpar, e a capa que volta do estudo (StudyExit) já pode estar em movimento.
+      if (!e.persisted) return;
       document.querySelectorAll(`.${OVER}`).forEach((e) => e.remove());
       setOpen(false);
       // Se a pessoa rolou durante a passagem, o início volta para onde estava no clique.
