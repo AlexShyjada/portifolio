@@ -54,14 +54,14 @@
 .study__body .stats:has(> :nth-child(3):last-child) { grid-template-columns: 1fr; } @media (min-width: 810px) { .study__body .stats:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, 1fr); } }
 
 /* Mural de telas de celular em movimento */
-.study__body .mural { --g: 12px; position: relative; max-width: none; height: 520px; margin-block: 32px; border-radius: 12px; overflow: hidden; } .study__body .study__image + .mural { margin-top: 0; }
+.study__body .mural { --g: 12px; position: relative; max-width: none; height: 520px; margin-block: 32px; border-radius: 12px; overflow: hidden; } .study__body .motion + .mural { margin-top: 0; }
 .mural__cols { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--g); padding-inline: var(--g); }
 .mural__col { height: max-content; animation: mural-up 48s linear infinite; will-change: transform; }
 .mural__col:nth-child(2) { animation: mural-down 62s linear infinite; } .mural__col:nth-child(3) { animation-duration: 56s; } .mural__col:nth-child(4) { animation: mural-down 44s linear infinite; }
 .mural__col:nth-child(n + 3) { display: none; }
 .mural__col img { display: block; width: 100%; height: auto; margin-bottom: var(--g); border-radius: 14px; box-shadow: 0 8px 24px rgb(0 0 0 / 0.18); }
 .mural.is-paused .mural__col { animation-play-state: paused; }
-.mural__toggle { position: absolute; right: 12px; bottom: 12px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--white); color: var(--ink); box-shadow: 0 2px 12px rgb(0 0 0 / 0.35); }
+.mural__toggle { position: absolute; z-index: 3; right: 12px; bottom: 12px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--white); color: var(--ink); box-shadow: 0 2px 12px rgb(0 0 0 / 0.35); }
 @keyframes mural-up { to { transform: translateY(-50%); } } @keyframes mural-down { from { transform: translateY(-50%); } }
 @media (min-width: 640px) { .study__body .mural { --g: 16px; height: 640px; } .mural__cols { grid-template-columns: repeat(3, 1fr); } .mural__col:nth-child(3) { display: block; } }
 @media (min-width: 810px) { .study__body .mural { height: 720px; border-radius: 16px; } }
@@ -124,3 +124,17 @@
 @keyframes entry-text { from { opacity: 0; transform: translateY(24px); } }
 @keyframes entry-title { from { opacity: 0; clip-path: inset(0 0 100%); transform: translateY(60%); } to { clip-path: inset(-10% -2% -20%); } }
 @keyframes entry-cover { from { opacity: 0; transform: translateY(120px) scale(0.94); } }
+
+/* Imagem em tela cheia, com zoom (Zoom.tsx): só no celular e em telas de toque. */
+.zoom-open { display: none; position: absolute; inset: 0; z-index: 2; width: 100%; border-radius: inherit; -webkit-tap-highlight-color: transparent; } .zoom-open:focus-visible { outline-offset: -4px; }
+.zoom-open span { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: rgb(9 9 11 / 0.72); color: var(--white); }
+@media (max-width: 809.98px), (pointer: coarse) { .zoom-open { display: block; } }
+html:has(.zoom[open]) { overflow: hidden; }
+.zoom { position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; border: 0; background: var(--ink); color: var(--white); overflow: hidden; overscroll-behavior: none; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; animation: veil 0.2s ease-out; } .zoom::backdrop { background: var(--ink); }
+.zoom__stage { position: absolute; inset: 0; } .zoom__stage img { position: absolute; inset: 80px 0; width: 100%; height: calc(100% - 160px); object-fit: contain; background-size: contain; background-position: center; background-repeat: no-repeat; transition: transform 0.25s var(--ease-out); }
+.zoom__btn { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: rgb(39 39 42 / 0.88); } .zoom__btn[aria-disabled='true'] { opacity: 0.4; }
+.zoom__close { position: absolute; top: calc(12px + env(safe-area-inset-top)); right: 12px; }
+.zoom__bar { position: absolute; inset: auto 0 calc(20px + env(safe-area-inset-bottom)); display: flex; justify-content: center; gap: 12px; pointer-events: none; } .zoom__bar button { pointer-events: auto; }
+.zoom .zoom__hint { position: absolute; color: var(--white); inset: auto 16px calc(80px + env(safe-area-inset-bottom)); width: fit-content; margin-inline: auto; padding: 6px 14px; border-radius: 999px; background: rgb(39 39 42 / 0.88); font-size: 14px; line-height: 20px; text-align: center; pointer-events: none; transition: opacity 0.25s; } .zoom .zoom__hint.is-gone { opacity: 0; }
+@media (max-height: 500px) { .zoom__stage img { inset: 0; height: 100%; } .zoom__bar { inset-inline: auto 12px; flex-direction: row; } .zoom .zoom__hint { bottom: 12px; } }
+@media (prefers-reduced-motion: reduce) { .zoom, .zoom__stage img, .zoom__hint { animation: none; transition: none; } }
