@@ -5,6 +5,7 @@
 
 /projetos/*
   X-Robots-Tag: noindex
+  Cache-Control: public, max-age=600
 
 https://:projeto.pages.dev/*
   X-Robots-Tag: noindex

@@ -12,6 +12,8 @@ export function Process() {
   useEffect(() => {
     if (prefersCalm()) return;
     const cards = [...list.current!.children] as HTMLElement[];
+    // A sombra é um elemento só: mudar a opacidade dela não recalcula o resto do cartão.
+    const shades = cards.map((c) => c.querySelector<HTMLElement>('.step__shade')!);
     let queued = false;
     const read = () => {
       queued = false;
@@ -19,7 +21,7 @@ export function Process() {
       cards.forEach((c, i) => {
         const next = tops[i + 1];
         const covered = next ? Math.min(1, Math.max(0, (tops[i].bottom - next.top) / tops[i].height)) : 0;
-        c.style.setProperty('--covered', covered.toFixed(3));
+        shades[i].style.opacity = (covered * 0.3).toFixed(3);
       });
     };
     const queue = () => { if (!queued) { queued = true; requestAnimationFrame(read); } };
@@ -53,6 +55,7 @@ export function Process() {
                 <p>{s.text}</p>
                 <p className="step__result"><b>O que você recebe</b>{s.result}</p>
               </div>
+              <i className="step__shade" aria-hidden="true" />
             </div>
           </li>
         ))}
