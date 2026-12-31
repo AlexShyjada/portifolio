@@ -96,14 +96,15 @@
 @keyframes rise { from { opacity: 0.2; transform: translateY(40px); } }
 
 /* Passagem do carrossel para o estudo (StudyLink.tsx) */
-.entry-stage { position: fixed; inset: 0 auto 0 0; z-index: 45; overflow: hidden; }
+.entry-stage { position: fixed; inset: 0 auto 0 0; z-index: 45; }
 .entry-stage :is(.entry-stage__world, img) { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; will-change: transform; }
 .entry-stage__world, .entry-stage__world > img:first-child { width: 2400px; height: 1350px; } .entry-stage__world > img:last-child { width: 1920px; height: 1080px; }
 
 /* Abertura do estudo montada por cima do início; o cabeçalho continua à frente. */
-.study-preview { position: fixed; inset: 0; z-index: 40; overflow: hidden; background: var(--ink); --t0: 0.2s; animation: veil 0.35s ease-out both; }
+.study-preview { position: fixed; inset: 0; z-index: 40; overflow: hidden; background: var(--ink); --t0: 0.04s; animation: veil 0.18s ease-out both; }
+.study-preview__rest { height: 100vh; background: var(--white); }
 .study-preview .study__cover.study__cover { visibility: hidden; animation: none; }
-.study-preview .study-hero.study-hero :is(.study__back, .eyebrow, .lead, .study__facts > div) { animation-duration: 0.5s; animation-delay: calc(var(--t0) + var(--n, 0) * 0.04s); } .study-preview .study-hero.study-hero h1 { animation-duration: 0.7s; animation-delay: 0.24s; }
+.study-preview .study-hero.study-hero :is(.study__back, .eyebrow, .lead, .study__facts > div) { animation-duration: 0.3s; animation-delay: calc(var(--t0) + var(--n, 0) * 0.015s); } .study-preview .study-hero.study-hero h1 { animation-duration: 0.38s; animation-delay: 0.06s; }
 @keyframes veil { from { opacity: 0; } }
 
 /* Saída do estudo: a mesma cortina aqui e na chegada ao início (StudyExit.tsx, ArrivalCover.tsx). */

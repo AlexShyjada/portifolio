@@ -29,7 +29,7 @@ export async function arrive(track: HTMLElement, project?: { name: string; cover
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
   await wait(80);
   root.style.scrollBehavior = '';
-  const fade = () => curtain.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, easing: 'ease-out', fill: 'forwards' });
+  const fade = () => curtain.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 320, easing: 'ease-out', fill: 'forwards' });
   const held = curtain.querySelector('img');
   const cards = [...track.children].filter((c) => c.getAttribute('aria-label') === project?.name) as HTMLElement[];
   const card = cards.find((c) => { const r = c.getBoundingClientRect(); return r.left > -r.width / 2 && r.left < innerWidth / 2 && r.top > -r.height / 4 && r.top < innerHeight - r.height / 2; });
@@ -84,7 +84,7 @@ export function StudyExit({ id }: { id: string }) {
       }
       document.body.append(stage);
       if (img) { const top2 = document.createElement('div'); top2.className = `${OVER} arrival arrival--held is-on`; top2.append(img); document.body.append(top2); }
-      await stage.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'ease-out', fill: 'both' }).finished.catch(() => {});
+      await stage.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, easing: 'ease-out', fill: 'both' }).finished.catch(() => {});
       // Garante que o último quadro foi pintado antes de trocar de página.
       await new Promise((ok) => { requestAnimationFrame(() => requestAnimationFrame(ok)); });
       try { sessionStorage.setItem(KEY, JSON.stringify({ id, capa: held ? cover.currentSrc : '', left, top, width, t: Date.now() })); } catch { /* sem armazenamento, o início abre sem a chegada */ }

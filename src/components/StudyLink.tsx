@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, type MouseEvent } from 'react';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { createPortal, flushSync } from 'react-dom';
 import { coverSized } from '@/lib/imagem';
 import { prefersCalm } from '@/lib/hooks';
@@ -10,7 +10,7 @@ type M3 = number[];
 export type StudyCover = { src: string; /** Leva a captura do carrossel (1920 x 1080) até a tela do notebook na capa (2400 x 1350): matriz 3 x 3, por linhas. */ screen: M3 };
 type Props = { href: string; name: string; cover?: StudyCover; hero?: HeroData };
 type Box = { left: number; top: number; width: number };
-const TIME = 950;
+const TIME = 480;
 type P = [number, number];
 export const OVER = 'entry-stage';
 const [CW, CH, SW, SH] = [2400, 1350, 1920, 1080];
@@ -37,8 +37,9 @@ function toQuad([[x0, y0], [x1, y1], [x2, y2], [x3, y3]]: P[]) {
  * A câmera se afasta da captura do carrossel e mostra que ela está na tela do notebook da capa.
  * É um movimento só: do cartão até o lugar da capa na página do estudo (`to`). Com `back`, faz o caminho inverso.
  * As duas imagens têm o mesmo conteúdo, então nada troca de lugar.
+ * A rolagem nunca fica presa: a cena acompanha a página, e `moved` recebe quanto ela já rolou.
  */
-export function pullBack(card: HTMLElement, cover: HTMLImageElement, screen: M3, dest: Box, back = false) {
+export function pullBack(card: HTMLElement, cover: HTMLImageElement, screen: M3, dest: Box, back = false, moved?: (y: number) => void) {
   const box = card.getBoundingClientRect();
   const shot = card.querySelector<HTMLImageElement>('.case__screen img')!;
   const at = shot.getBoundingClientRect();
@@ -47,6 +48,17 @@ export function pullBack(card: HTMLElement, cover: HTMLImageElement, screen: M3,
   const make = (name: string, parent: Element) => { const e = document.createElement('div'); e.className = name; parent.append(e); return e; };
   const stage = make(OVER, document.body);
   stage.setAttribute('aria-hidden', 'true');
+  let [last, rolled] = [scrollY, 0];
+  const follow = () => {
+    if (!stage.isConnected) { removeEventListener('scroll', follow); return; }
+    rolled += scrollY - last;
+    last = scrollY;
+    // O estudo abre no topo: antes dele não há para onde subir.
+    if (!back) rolled = Math.max(0, rolled);
+    stage.style.translate = `0 ${-rolled}px`;
+    moved?.(rolled);
+  };
+  addEventListener('scroll', follow, { passive: true });
   Object.assign(stage.style, { width: `${W}px`, background: card.style.background });
   const world = make('entry-stage__world', stage);
   cover.alt = '';
@@ -113,9 +125,16 @@ export function pullBack(card: HTMLElement, cover: HTMLImageElement, screen: M3,
  */
 export function StudyLink({ href, name, cover, hero }: Props) {
   const [open, setOpen] = useState(false);
+  const home = useRef<number>(undefined);
   // Ao voltar pelo navegador, a página pode reaparecer como estava: tira a passagem.
   useEffect(() => {
-    const clear = () => { document.querySelectorAll(`.${OVER}`).forEach((e) => e.remove()); setOpen(false); };
+    const clear = () => {
+      document.querySelectorAll(`.${OVER}`).forEach((e) => e.remove());
+      setOpen(false);
+      // Se a pessoa rolou durante a passagem, o início volta para onde estava no clique.
+      if (home.current !== undefined) scrollTo({ top: home.current, behavior: 'instant' });
+      home.current = undefined;
+    };
     addEventListener('pageshow', clear);
     return () => removeEventListener('pageshow', clear);
   }, []);
@@ -144,7 +163,11 @@ export function StudyLink({ href, name, cover, hero }: Props) {
       const place = document.querySelector('.study-preview .study__cover')!;
       // A capa parada é medida sem a animação de entrada, que só vale para os textos.
       const { left, top, width } = place.getBoundingClientRect();
-      await Promise.all([pullBack(card, img, cover.screen, { left, top, width }), new Promise((r) => { setTimeout(r, TIME + 150); })]).catch(() => {});
+      const preview = document.querySelector('.study-preview')!;
+      home.current = scrollY;
+      const keep = (y: number) => { preview.scrollTop = y; try { sessionStorage.setItem('rolagem', String(y)); } catch { /* sem armazenamento, o estudo abre no topo */ } };
+      keep(0);
+      await Promise.all([pullBack(card, img, cover.screen, { left, top, width }, false, keep), new Promise((r) => { setTimeout(r, TIME + 20); })]).catch(() => {});
       try { sessionStorage.setItem('entrada', String(Date.now())); } catch { /* sem armazenamento, o estudo usa a entrada do link direto */ }
       setTimeout(() => { document.querySelector(`.${OVER}`)?.remove(); setOpen(false); }, 6000);
     }
@@ -154,7 +177,7 @@ export function StudyLink({ href, name, cover, hero }: Props) {
   return (
     <>
       <a className="btn btn--line" href={href} onClick={enter} onPointerEnter={warmUp} onFocus={warmUp}>Ver estudo de caso<span className="sr"> {name}</span></a>
-      {open && hero && createPortal(<div className="study-preview" inert aria-hidden="true"><StudyHero study={hero} preview /></div>, document.body)}
+      {open && hero && createPortal(<div className="study-preview" inert aria-hidden="true"><StudyHero study={hero} preview /><div className="study-preview__rest" /></div>, document.body)}
     </>
   );
 }
