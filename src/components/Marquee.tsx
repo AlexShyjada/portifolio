@@ -17,7 +17,7 @@ export function Marquee({ reverse }: { reverse?: boolean }) {
     pill.current.style.translate = `${e.clientX - r.left}px ${e.clientY - r.top}px`;
   };
   return (
-    <div className={cx('marquee', reverse && 'marquee--reverse')} ref={root} onPointerMove={move}>
+    <div className={cx('marquee', reverse && 'marquee--reverse')} ref={root} data-in="" data-kind="ticker" onPointerMove={move}>
       <button type="button" className="motion-toggle" onClick={() => root.current!.classList.toggle('is-paused')}>Pausar ou retomar a faixa de telas</button>
       <a className="marquee__link" href="#projetos" aria-label="Ver projetos">
         <span className="marquee__track">

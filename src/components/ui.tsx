@@ -19,7 +19,7 @@ export function Roll({ text }: { text: ReactNode }) {
 }
 
 export function Eyebrow({ children, small }: { children: ReactNode; small?: boolean }) {
-  return <p className={cx('eyebrow', small && 'eyebrow--s')}><i aria-hidden="true" /><span>{children}</span></p>;
+  return <p data-in="" className={cx('eyebrow', small && 'eyebrow--s')}><i aria-hidden="true" /><span>{children}</span></p>;
 }
 
 export function Avatar({ size = 48 }: { size?: number }) {
@@ -33,8 +33,8 @@ export function PillCta({ text, href = contacts[0].href }: { text: string; href?
   return <a className="pill" {...link(href)}><Avatar /><Roll text={text} /><ArrowRight size={16} aria-hidden="true" /></a>;
 }
 
-export function ContactButton({ text, light }: { text: string; light?: boolean }) {
-  return <a className={cx('btn', light && 'btn--light')} {...link(contacts[0].href)}><ContactIcon icon={contacts[0].icon} /><Roll text={text} /></a>;
+export function ContactButton({ text, light, rise }: { text: string; light?: boolean; rise?: boolean }) {
+  return <a data-in={rise ? '' : undefined} className={cx('btn', light && 'btn--light')} {...link(contacts[0].href)}><ContactIcon icon={contacts[0].icon} /><Roll text={text} /></a>;
 }
 
 type SectionProps = {
