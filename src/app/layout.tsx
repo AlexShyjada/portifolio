@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { home, share, SITE } from '@/lib/seo';
+import { Cookies } from '@/components/Cookies';
 import '@fontsource-variable/manrope/index.css';
 import './styles/tokens.css';
 import './styles/base.css';
@@ -26,5 +27,5 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: '#09090b' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return <html lang="pt-BR" data-scroll-behavior="smooth" suppressHydrationWarning><body>{children}</body></html>;
+  return <html lang="pt-BR" data-scroll-behavior="smooth" suppressHydrationWarning><body>{children}<Cookies /></body></html>;
 }
