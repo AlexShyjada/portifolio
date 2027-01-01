@@ -47,7 +47,7 @@ export default function Page() {
               <h2>Sua escolha e seus direitos</h2>
               <p>Você pode mudar de ideia quando quiser. Ao recusar depois de ter aceitado, o site apaga os cookies do Hotjar.</p>
               <CookiesButton />
-              <p>Para saber quais dados seus foram tratados ou pedir a exclusão, como prevê a Lei Geral de Proteção de Dados, escreva para <a href={`mailto:${person.email}`}>{person.email}</a>. Este site é de {person.name}, que responde por esses dados.</p>
+              <p>Para saber quais dados seus foram tratados ou pedir a exclusão, como prevê a Lei Geral de Proteção de Dados, escreva para <a href={`mailto:${person.email}`}>{person.email}</a>. Este site é de {person.name}{person.cnpj && `, CNPJ ${person.cnpj}`}, que responde por esses dados.</p>
             </div>
             <p>Atualizada em 1 de janeiro de 2027.</p>
           </div>

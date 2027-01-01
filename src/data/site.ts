@@ -14,6 +14,7 @@ export const person = {
   behance: 'https://www.behance.net/alexshyjada',
   dribbble: 'https://dribbble.com/alexandre-shyjada',
   github: 'https://github.com/AlexShyjada',
+  cnpj: '', // vazio, não aparece
   // Opcionais: 'https://wa.me/55DDDNUMERO' e 'voce@dominio.com'. Vazios, não aparecem.
   whatsapp: 'https://wa.me/5571993187966',
   email: 'contato.alexshyjada@gmail.com',
