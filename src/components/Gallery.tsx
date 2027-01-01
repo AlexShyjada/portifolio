@@ -22,7 +22,7 @@ export function Gallery() {
       onPointerUp={(e) => { const d = e.clientX - start.current; if (Math.abs(d) > 40) go(at + (d < 0 ? 1 : -1)); }}>
       {photos.map((p, i) => (
         <div key={i} className={cx('gallery__photo', i === at && 'is-active')} aria-hidden={i !== at}>
-          {p.src ? <img {...sized(p.src, 1400, '(min-width: 1200px) 715px, 90vw')} alt={p.caption} loading="lazy" decoding="async" draggable={false} /> : <span className="pixel">[ Foto {i + 1} ]</span>}
+          {p.src ? <img {...sized(p.src, 1400, '(min-width: 1200px) 715px, 90vw')} alt={p.caption} loading="lazy" decoding="async" draggable={false} /> : <span className="label">[ Foto {i + 1} ]</span>}
         </div>
       ))}
       {photos.length > 1 && <><span className="tag" key={at}>{photos[at].caption}</span>

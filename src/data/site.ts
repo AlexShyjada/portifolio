@@ -45,14 +45,13 @@ export type SiteNote = { id: string; pagina?: string; titulo: string; texto: str
 // Cada projeto tem uma imagem no carrossel; as outras ficam no estudo de caso.
 // Sem estudo de caso, `shots` aparece no celular e no tablet, no lugar do botão.
 // Para o botão "Navegar no site", preencha `site` com o endereço do site ou com uma pasta de public/projetos/.
-export const cases: { id: string; bg: string; name: string; tag: string; summary: string; points: string[]; image: string; desk?: string; site?: string; notes?: SiteNote[]; shots?: { src: string; alt: string }[]; study?: string; /** Mesma capa do estudo, para a passagem animada. */ cover?: StudyCover }[] = [
+export const cases: { id: string; bg: string; name: string; tag: string; summary: string; image: string; desk?: string; site?: string; notes?: SiteNote[]; shots?: { src: string; alt: string }[]; study?: string; /** Mesma capa do estudo, para a passagem animada. */ cover?: StudyCover }[] = [
   {
     id: 'alfa',
     bg: '#e9d9d6',
     name: 'Alfa Consultoria Jurídica',
     tag: 'Site institucional',
-    summary: 'Empresa júnior de Direito que atende empreendedores em todo o Brasil. Fiz o design do site, em um projeto que começou em dezembro de 2020. Aqui ele aparece em um redesign feito como estudo.',
-    points: ['18 serviços organizados em seis situações do dia a dia.', 'Uma ação principal por tela, com contraste suficiente para ser vista.', 'Pedido de orçamento que começa pela situação e só pede nome e e-mail.'],
+    summary: 'Site de uma empresa júnior de Direito, em um redesign feito como estudo.',
     image: '/projetos/alfa/capa.webp',
     desk: '/projetos/alfa/desktop.webp',
     cover: { src: '/projetos/alfa/estudo/capa.webp', screen: [0.6693153, -0.01555488, 231.048, -0.04757376, 0.5822864, 264.762, 4.744106e-06, -5.814356e-05, 1.0] },
@@ -73,8 +72,7 @@ export const cases: { id: string; bg: string; name: string; tag: string; summary
     bg: '#cfdbe3',
     name: 'Bahia Vessel Supply',
     tag: 'Site institucional',
-    summary: 'Fornecedora de navios na Baía de Todos-os-Santos. Fiz o design do site, que está no ar, e entreguei ao desenvolvedor uma versão já montada. Aqui você navega em uma reprodução, com as páginas internas.',
-    points: ['Cobertura dos portos antes dos produtos.', 'Seis frentes de fornecimento em cartões fáceis de comparar.', 'Cotação por WhatsApp ou por formulário com a lista anexada.'],
+    summary: 'Site de uma fornecedora de navios na Baía de Todos-os-Santos.',
     image: '/projetos/bahia-vessel/capa.webp',
     desk: '/projetos/bahia-vessel/desktop.webp',
     site: '/projetos/bahia-vessel/index.html',
@@ -93,8 +91,7 @@ export const cases: { id: string; bg: string; name: string; tag: string; summary
     bg: '#d9cde6',
     name: 'Semcomp SSA 2021',
     tag: 'Site de evento',
-    summary: 'Semana de Computação de Salvador. O site é de 2021 e aparece aqui em um redesign feito como estudo, com a programação daquele ano.',
-    points: ['Data, convite e inscrição na primeira tela.', 'Programação em abas por dia, com filtro por área.', 'Abertura animada em estilo de pôster retrofuturista.'],
+    summary: 'Site da Semana de Computação de Salvador, em um redesign feito como estudo.',
     image: '/projetos/semcomp/capa.webp',
     desk: '/projetos/semcomp/desktop.webp',
     study: '/estudos/semcomp/',
@@ -113,8 +110,7 @@ export const cases: { id: string; bg: string; name: string; tag: string; summary
     bg: '#cfe3da',
     name: 'Consultório Psi',
     tag: 'Sistema de gestão',
-    summary: 'Sistema para clínicas de psicologia, com agenda, prontuário e financeiro. Aparece aqui em um redesign feito como estudo, com dados fictícios.',
-    points: ['A próxima sessão em primeiro lugar.', 'Agenda que vira lista por dia no celular.', 'Cadastro com só dois campos obrigatórios.'],
+    summary: 'Sistema para clínicas de psicologia, em um redesign feito como estudo.',
     image: '/projetos/consultorio-psi/capa.webp',
     desk: '/projetos/consultorio-psi/desktop.webp',
     // Sem site navegável: só o estudo de caso.
@@ -133,8 +129,7 @@ export const cases: { id: string; bg: string; name: string; tag: string; summary
     bg: '#f0dda6',
     name: 'Rafa Andrade',
     tag: 'Site de campanha',
-    summary: 'Candidatura a deputado estadual pelo partido Missão, na Bahia. Fiz o design, os textos e o desenvolvimento do site, que é de 2026 e está no ar.',
-    points: ['O mapa da Bahia como a grande forma da abertura.', 'As propostas logo depois da abertura, divididas por tema.', 'Cadastros curtos, cada um só com os dados que usa.'],
+    summary: 'Site de campanha de um candidato a deputado estadual na Bahia.',
     image: '/projetos/rafa-andrade/capa.webp',
     desk: '/projetos/rafa-andrade/desktop.webp',
     site: '/projetos/rafa-andrade/index.html',
@@ -153,8 +148,7 @@ export const cases: { id: string; bg: string; name: string; tag: string; summary
     bg: '#e3f2a6',
     name: 'Mais Bikexpress',
     tag: 'Site e sistema de pedidos',
-    summary: 'Site e sistema, em desenvolvimento, para uma oficina de Salvador que busca a bike em casa. O site apresenta o serviço e recebe o pedido, e o cliente acompanha tudo em uma página só dele. Os dados das telas são fictícios.',
-    points: ['Cada serviço tem uma página própria, para ser encontrado nas buscas.', 'O cliente aprova o orçamento e acompanha cada etapa.', 'A equipe vê todos os pedidos em um único quadro.'],
+    summary: 'Site e sistema, em desenvolvimento, para uma oficina que busca a bike em casa.',
     image: '/projetos/mais-bikexpress/capa.webp',
     // Sem site navegável: é um sistema com login.
     study: '/estudos/mais-bikexpress/',
@@ -164,31 +158,11 @@ export const cases: { id: string; bg: string; name: string; tag: string; summary
 
 /** Etapas de um projeto freelance. A primeira não tem imagem: mostra as perguntas da conversa inicial. */
 /** As quatro imagens mostram o mesmo projeto avançando (src/components/ProcessArt.tsx). */
-export const steps: { label: string; title: string; text: string; result: string }[] = [
-  {
-    label: 'Conversa',
-    title: 'Você me conta o que precisa',
-    text: 'A conversa começa pelo WhatsApp e pode virar uma chamada de vídeo. Quero entender o que a sua empresa faz, quem vai usar o produto e o que atrapalha essas pessoas hoje.',
-    result: 'Uma proposta e um contrato com tudo o que foi combinado.',
-  },
-  {
-    label: 'Estrutura',
-    title: 'Organizo o que vem primeiro',
-    text: 'Na Bahia Vessel, quem abastece o navio precisa saber logo se o porto é atendido. Por isso essa resposta vem na segunda parte da página.',
-    result: 'A estrutura do projeto, com o que vem primeiro em cada tela.',
-  },
-  {
-    label: 'Design',
-    title: 'As telas tomam forma com você por perto',
-    text: 'Crio as telas no Figma, para computador e celular, a partir da identidade da sua marca. Você acompanha, comenta, e eu ajusto antes de seguir.',
-    result: 'As telas aprovadas por você, prontas para virar produto.',
-  },
-  {
-    label: 'Entrega',
-    title: 'O projeto sai do Figma',
-    text: 'Posso entregar o site pronto, como fiz com o do Rafa Andrade, ou uma versão já montada para o seu desenvolvedor, como fiz na Bahia Vessel.',
-    result: 'Um site ou sistema para as pessoas usarem.',
-  },
+export const steps: { label: string; text: string; result: string }[] = [
+  { label: 'Conversa', text: 'Você me conta o que precisa, pelo WhatsApp ou por vídeo.', result: 'proposta e contrato.' },
+  { label: 'Estrutura', text: 'Organizo o que cada tela precisa mostrar primeiro.', result: 'a estrutura das telas.' },
+  { label: 'Design', text: 'Crio as telas no Figma, você comenta e eu ajusto.', result: 'as telas aprovadas por você.' },
+  { label: 'Entrega', text: 'Entrego o site pronto ou uma versão já montada para o seu desenvolvedor.', result: 'um site ou sistema para as pessoas usarem.' },
 ];
 
 /** Exemplo da primeira conversa. O cliente é ilustrativo: não são falas de um cliente real. */
@@ -218,7 +192,7 @@ export const clients: { name: string; logo?: string; w?: number; h?: number }[] 
   { name: 'Ingenium Systems', logo: '/logos/ingenium-systems.webp', w: 108, h: 48 },
   { name: 'Instituto de Letras da UFBA', logo: '/logos/instituto-de-letras-ufba.webp', w: 105, h: 56 },
   { name: 'Klutch Tecnologia', logo: '/logos/klutch.webp', w: 138, h: 25 },
-  { name: 'Edy Bike', logo: '/logos/edy-bike.webp', w: 86, h: 51 },
+  { name: 'Edy Bike', logo: '/logos/edy-bike.webp', w: 90, h: 48 },
   { name: 'Semcomp SSA', logo: '/logos/semcomp.webp', w: 138, h: 26 },
   { name: 'Consultório Psi', logo: '/logos/consultorio-psi.webp', w: 138, h: 24 },
   { name: 'AMAD', logo: '/logos/amad.webp', w: 114, h: 26 },

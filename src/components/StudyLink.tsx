@@ -1,20 +1,25 @@
 'use client';
 
-import { useEffect, useState, type MouseEvent } from 'react';
+import { ArrowRight } from 'lucide-react';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { createPortal, flushSync } from 'react-dom';
 import { coverSized } from '@/lib/imagem';
 import { prefersCalm } from '@/lib/hooks';
+import { Roll } from './ui';
 import { StudyHero, type HeroData } from './StudyHero';
 
 type M3 = number[];
-export type StudyCover = { src: string; /** Leva a captura do carrossel (1920 x 1080) até a tela do notebook na capa (2400 x 1350): matriz 3 x 3, por linhas. */ screen: M3 };
+export type StudyCover = { src: string; /** Leva a captura do carrossel (1920 x 1080) até a tela do notebook na capa (2400 x 1350): matriz 3 x 3, por linhas. */ screen: M3; /** Quanto da captura fica fora da tela do notebook: laterais e base, em px. */ crop?: [number, number] };
 type Props = { href: string; name: string; cover?: StudyCover; hero?: HeroData };
 type Box = { left: number; top: number; width: number };
-const TIME = 950;
+const TIME = 480;
 type P = [number, number];
 export const OVER = 'entry-stage';
 const [CW, CH, SW, SH] = [2400, 1350, 1920, 1080];
 export const load = (src: string) => { const { sizes, srcSet } = coverSized(src); return Object.assign(new Image(), { sizes, srcset: srcSet, src }); };
+/** No celular a capa fica abaixo da dobra e não há aonde levá-la: a página inteira desliza, e volta pelo mesmo lado. */
+export const slides = (top = 0) => innerWidth < 640 || top > innerHeight - 120;
+export const SLIDE = { duration: 340, easing: 'cubic-bezier(0.2, 0, 0, 1)', fill: 'both' } as const;
 const warm = (src?: string) => { if (src && !prefersCalm()) load(src); };
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -33,23 +38,67 @@ function toQuad([[x0, y0], [x1, y1], [x2, y2], [x3, y3]]: P[]) {
   return `matrix3d(${[(x1 - x0 + g * x1) / SW, (y1 - y0 + g * y1) / SW, 0, g / SW, (x3 - x0 + h * x3) / SH, (y3 - y0 + h * y3) / SH, 0, h / SH, 0, 0, 1, 0, x0, y0, 0, 1].map((n) => n.toFixed(9)).join()})`;
 }
 
+/** Nos dois sentidos, sai com calma e pousa devagar. */
+function play(draw: (p: number) => void, back: boolean) {
+  draw(back ? 1 : 0);
+  return new Promise<void>((done) => {
+    let first = 0;
+    const step = (now: number) => {
+      first ||= now;
+      const t = Math.min(1, (now - first) / TIME);
+      draw(back ? 1 - ease(t) : ease(t));
+      if (t < 1) requestAnimationFrame(step); else done();
+    };
+    requestAnimationFrame(step);
+  });
+}
+
 /**
  * A câmera se afasta da captura do carrossel e mostra que ela está na tela do notebook da capa.
  * É um movimento só: do cartão até o lugar da capa na página do estudo (`to`). Com `back`, faz o caminho inverso.
  * As duas imagens têm o mesmo conteúdo, então nada troca de lugar.
+ * A rolagem nunca fica presa: a cena acompanha a página, e `moved` recebe quanto ela já rolou.
  */
-export function pullBack(card: HTMLElement, cover: HTMLImageElement, screen: M3, dest: Box, back = false) {
+export function pullBack(card: HTMLElement, cover: HTMLImageElement, { screen, crop: [side, base] = [240, 180] }: StudyCover, dest: Box, back = false, moved?: (y: number) => void) {
   const box = card.getBoundingClientRect();
-  const shot = card.querySelector<HTMLImageElement>('.case__screen img')!;
-  const at = shot.getBoundingClientRect();
+  const shot = card.querySelector<HTMLImageElement>('.case__screen img');
   const W = document.documentElement.clientWidth;
   const H = innerHeight;
   const make = (name: string, parent: Element) => { const e = document.createElement('div'); e.className = name; parent.append(e); return e; };
   const stage = make(OVER, document.body);
   stage.setAttribute('aria-hidden', 'true');
+  let [last, rolled] = [scrollY, 0];
+  const follow = () => {
+    if (!stage.isConnected) { removeEventListener('scroll', follow); return; }
+    rolled += scrollY - last;
+    last = scrollY;
+    // O estudo abre no topo: antes dele não há para onde subir.
+    if (!back) rolled = Math.max(0, rolled);
+    stage.style.translate = `0 ${-rolled}px`;
+    moved?.(rolled);
+  };
+  addEventListener('scroll', follow, { passive: true });
   Object.assign(stage.style, { width: `${W}px`, background: card.style.background });
   const world = make('entry-stage__world', stage);
   cover.alt = '';
+  // Na grade, o cartão já mostra a capa: ela só cresce do recorte do cartão até o lugar dela.
+  if (!shot) {
+    world.append(cover);
+    Object.assign(cover.style, { width: `${CW}px`, height: `${CH}px`, maxWidth: 'none' });
+    // O cartão fica vazio enquanto a capa dele viaja.
+    const own = card.querySelector('img')!;
+    own.style.opacity = '0';
+    const near = Math.max(box.width / CW, box.height / CH);
+    const full = dest.width / CW;
+    return play((p) => {
+      const k = near * (full / near) ** p;
+      const t = full === near ? p : (k - near) / (full - near);
+      const [x, y] = mix([box.left + (box.width - CW * near) / 2, box.top + (box.height - CH * near) / 2], [dest.left, dest.top], t);
+      world.style.transform = `matrix(${k}, 0, 0, ${k}, ${x}, ${y})`;
+      stage.style.clipPath = `inset(${lerp(box.top, dest.top, t)}px ${W - lerp(box.right, dest.left + dest.width, t)}px ${H - lerp(box.bottom, dest.top + CH * full, t)}px ${lerp(box.left, dest.left, t)}px round ${lerp(16, 12, t)}px)`;
+    }, back).then(() => { if (back) own.style.opacity = ''; });
+  }
+  const at = shot.getBoundingClientRect();
   const copy = new Image(SW, SH);
   copy.src = shot.currentSrc || shot.src;
   copy.alt = '';
@@ -86,25 +135,14 @@ export function pullBack(card: HTMLElement, cover: HTMLImageElement, screen: M3,
     // Perto do fim, a captura já está encaixada: some por cima da mesma imagem.
     copy.style.opacity = `${1 - part(p, 0.92, 0.99)}`;
     const q = part(p, 0, 0.8);
-    copy.style.clipPath = `inset(0 ${240 * q}px ${180 * q}px ${240 * q}px round ${lerp(24, 12, q)}px)`;
+    copy.style.clipPath = `inset(0 ${side * q}px ${base * q}px ${side * q}px round ${lerp(24, 12, q)}px)`;
     if (tag) tag.style.opacity = `${1 - part(p, 0, 0.06)}`;
     // O recorte vai do cartão às bordas da capa, sem passar das bordas da cena.
     const hold = Math.min(1, p / 0.25);
-    const side = (own: number, last: number, scene: number) => { const v = lerp(own, last, p); return v + Math.max(0, scene - v) * hold; };
-    stage.style.clipPath = `inset(${side(box.top, dest.top, top)}px ${side(W - box.right, W - dest.left - dest.width, W - left - CW * k)}px ${side(H - box.bottom, H - dest.top - CH * full, H - top - CH * k)}px ${side(box.left, dest.left, left)}px round ${lerp(8, 12, p)}px)`;
+    const edge = (own: number, last: number, scene: number) => { const v = lerp(own, last, p); return v + Math.max(0, scene - v) * hold; };
+    stage.style.clipPath = `inset(${edge(box.top, dest.top, top)}px ${edge(W - box.right, W - dest.left - dest.width, W - left - CW * k)}px ${edge(H - box.bottom, H - dest.top - CH * full, H - top - CH * k)}px ${edge(box.left, dest.left, left)}px round ${lerp(8, 12, p)}px)`;
   };
-  // Nos dois sentidos, sai com calma e pousa devagar.
-  draw(back ? 1 : 0);
-  return new Promise<void>((done) => {
-    let first = 0;
-    const step = (now: number) => {
-      first ||= now;
-      const t = Math.min(1, (now - first) / TIME);
-      draw(back ? 1 - ease(t) : ease(t));
-      if (t < 1) requestAnimationFrame(step); else done();
-    };
-    requestAnimationFrame(step);
-  });
+  return play(draw, back);
 }
 
 /**
@@ -113,9 +151,19 @@ export function pullBack(card: HTMLElement, cover: HTMLImageElement, screen: M3,
  */
 export function StudyLink({ href, name, cover, hero }: Props) {
   const [open, setOpen] = useState(false);
+  const home = useRef<number>(undefined);
   // Ao voltar pelo navegador, a página pode reaparecer como estava: tira a passagem.
   useEffect(() => {
-    const clear = () => { document.querySelectorAll(`.${OVER}`).forEach((e) => e.remove()); setOpen(false); };
+    const clear = (e: PageTransitionEvent) => {
+      // Na primeira abertura não há o que limpar, e a capa que volta do estudo (StudyExit) já pode estar em movimento.
+      if (!e.persisted) return;
+      document.querySelectorAll(`.${OVER}`).forEach((e) => e.remove());
+      document.querySelectorAll<HTMLElement>('.work__cover img').forEach((i) => { i.style.opacity = ''; });
+      setOpen(false);
+      // Se a pessoa rolou durante a passagem, o início volta para onde estava no clique.
+      if (home.current !== undefined) scrollTo({ top: home.current, behavior: 'instant' });
+      home.current = undefined;
+    };
     addEventListener('pageshow', clear);
     return () => removeEventListener('pageshow', clear);
   }, []);
@@ -128,33 +176,51 @@ export function StudyLink({ href, name, cover, hero }: Props) {
 
   const enter = async (e: MouseEvent<HTMLAnchorElement>) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !cover || !hero || prefersCalm()) return;
-    const cards = [...document.querySelectorAll<HTMLElement>('.carousel__track > li')].filter((c) => c.getAttribute('aria-label') === name);
+    const cards = [...document.querySelectorAll<HTMLElement>(`[data-card="${name}"]`)];
     const seen = (c: HTMLElement) => { const r = c.getBoundingClientRect(); return Math.max(0, Math.min(r.right, innerWidth) - Math.max(r.left, 0)) * Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0)); };
     const card = cards.sort((a, b) => seen(b) - seen(a))[0];
-    if (!card || !seen(card)) return;
+    // Para deslizar, o cartão não precisa estar na tela: em celular baixo, ele já saiu quando o botão aparece.
+    if (!card || (!seen(card) && !slides())) return;
     e.preventDefault();
     if (document.querySelector(`.${OVER}`)) return;
     const url = e.currentTarget.href;
     const img = load(cover.src);
     // Rede lenta: não segura o clique, segue sem a passagem.
-    const ready = await Promise.race([img.decode().then(() => true, () => false), new Promise<boolean>((r) => { setTimeout(r, 400, false); })]);
+    const ready = slides() || await Promise.race([img.decode().then(() => true, () => false), new Promise<boolean>((r) => { setTimeout(r, 400, false); })]);
     if (ready) {
       flushSync(() => setOpen(true));
-      dispatchEvent(new Event('passagem'));
       const place = document.querySelector('.study-preview .study__cover')!;
       // A capa parada é medida sem a animação de entrada, que só vale para os textos.
       const { left, top, width } = place.getBoundingClientRect();
-      await Promise.all([pullBack(card, img, cover.screen, { left, top, width }), new Promise((r) => { setTimeout(r, TIME + 150); })]).catch(() => {});
+      const preview = document.querySelector('.study-preview')!;
+      const slide = slides(top) || !seen(card);
+      // O cabeçalho escurece junto com a passagem; no celular, ele vem com a página que entra.
+      if (!slide) dispatchEvent(new Event('passagem'));
+      home.current = scrollY;
+      const keep = (y: number) => { preview.scrollTop = y; try { sessionStorage.setItem('rolagem', String(y)); } catch { /* sem armazenamento, o estudo abre no topo */ } };
+      keep(0);
+      if (slide) {
+        // A rolagem continua solta: o que a pessoa rolar durante a passagem vale para o estudo.
+        const from = scrollY;
+        const head = document.querySelector('.header')!.cloneNode(true) as HTMLElement;
+        head.querySelector('dialog')?.remove();
+        head.className = 'header on-dark';
+        preview.append(head);
+        const follow = () => { if (preview.isConnected) { const y = Math.max(0, scrollY - from); keep(y); head.style.top = `${y}px`; } else removeEventListener('scroll', follow); };
+        addEventListener('scroll', follow, { passive: true });
+        preview.classList.add('study-preview--slide');
+        await preview.animate([{ transform: 'translateX(100%)' }, { transform: 'none' }], SLIDE).finished.catch(() => {});
+      } else await Promise.all([pullBack(card, img, cover, { left, top, width }, false, keep), new Promise((r) => { setTimeout(r, TIME + 20); })]).catch(() => {});
       try { sessionStorage.setItem('entrada', String(Date.now())); } catch { /* sem armazenamento, o estudo usa a entrada do link direto */ }
-      setTimeout(() => { document.querySelector(`.${OVER}`)?.remove(); setOpen(false); }, 6000);
+      setTimeout(() => { document.querySelector(`.${OVER}`)?.remove(); card.querySelector('img')!.style.opacity = ''; setOpen(false); }, 6000);
     }
     location.assign(url);
   };
 
   return (
     <>
-      <a className="btn btn--line" href={href} onClick={enter} onPointerEnter={warmUp} onFocus={warmUp}>Ver estudo de caso<span className="sr"> {name}</span></a>
-      {open && hero && createPortal(<div className="study-preview" inert aria-hidden="true"><StudyHero study={hero} preview /></div>, document.body)}
+      <a className="btn btn--line" href={href} onClick={enter} onPointerEnter={warmUp} onFocus={warmUp}><Roll text="Ver estudo de caso" /><span className="sr"> {name}</span><ArrowRight size={16} aria-hidden="true" /></a>
+      {open && hero && createPortal(<div className="study-preview" inert aria-hidden="true"><StudyHero study={hero} preview /><div className="study-preview__rest" /></div>, document.body)}
     </>
   );
 }

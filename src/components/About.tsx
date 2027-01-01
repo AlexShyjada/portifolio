@@ -6,7 +6,7 @@ import { Eyebrow, PillCta, Section } from './ui';
 
 export function About() {
   return (
-    <Section id="sobre" className="about" tone="dark" toneEnd="light" labelledby="sobre-t">
+    <Section id="sobre" className="about" tone="dark" labelledby="sobre-t">
       <div className="about__grid">
         {about.photos.length > 0 ? <Gallery /> : <Sea />}
         <div className="head">
@@ -20,13 +20,13 @@ export function About() {
         </div>
       </div>
       <div className="perks" id="experiencia">
-        <h2>Por onde<br /><span className="soft">já passei.</span></h2>
+        <h2>Experiência <span className="soft">profissional</span></h2>
         <div className="perks__side">
           <Slider className="perks__list" label="Experiência" count={jobs.length}>
-            {jobs.map((j) => <li key={j.company}><p className="pixel">{j.period}</p><h3>{j.company}</h3><p><b>{j.role}.</b> {j.text}</p></li>)}
+            {jobs.map((j) => <li key={j.company}><p className="label">{j.period}</p><h3>{j.company}</h3><p><b>{j.role}.</b> {j.text}</p></li>)}
           </Slider>
           <div className="perks__wide grad-1 on-dark">
-            <p className="pixel tint">Voluntariado</p>
+            <p className="label tint">Voluntariado</p>
             <div><p>{volunteering}</p><PillCta text="Ver no LinkedIn" href={person.linkedin} /></div>
           </div>
         </div>

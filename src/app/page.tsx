@@ -18,7 +18,7 @@ export default function Page() {
   return (
     <>
       <ArrivalCover />
-      <Minis srcs={[...cases.flatMap((c) => [c.desk, c.image]), ...about.photos.map((p) => p.src)]} />
+      <Minis srcs={[...cases.flatMap((c) => [c.desk, c.image, c.cover?.src]), ...about.photos.map((p) => p.src)]} />
       <a className="skip" href="#conteudo">Pular para o conteúdo</a>
       <Header />
       <main id="conteudo" tabIndex={-1}>
