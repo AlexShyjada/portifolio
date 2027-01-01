@@ -5,6 +5,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { steps } from '@/data/site';
 import { prefersCalm } from '@/lib/hooks';
 import { ProcessArt } from './ProcessArt';
+import { Words } from './Words';
 import { ContactButton, cx, Eyebrow, Section } from './ui';
 
 /** Como é um projeto freelance: quatro etapas que passam sozinhas, uma aberta por vez. */
@@ -49,15 +50,15 @@ export function Process() {
       <div className="process__grid">
         <div className="head">
           <Eyebrow>Projetos freelance</Eyebrow>
-          <h2 id="processo-t">Como é fazer <span className="soft">um projeto comigo.</span></h2>
+          <h2 id="processo-t" data-in="" data-kind="title"><Words>Como é fazer <span className="soft">um projeto comigo.</span></Words></h2>
         </div>
         <button type="button" className="motion-toggle" aria-pressed={!auto} onClick={() => setAuto(!auto)}>Pausar a passagem das etapas</button>
-        <div className="process__media">
+        <div className="process__media" data-in="" data-kind="pixel">
           {steps.map((s, i) => <ProcessArt key={s.label} step={i + 1} on={i === at} />)}
         </div>
         <ol className={cx('stages', auto && near && 'is-running')} ref={list}>
           {steps.map((s, i) => (
-            <li key={s.label} className={cx('step', i === at && 'is-open')}>
+            <li key={s.label} data-in="" className={cx('step', i === at && 'is-open')}>
               <h3 className="step__head">
                 <button type="button" id={`etapa-${i + 1}`} aria-expanded={i === at} aria-controls={`etapa-${i + 1}-texto`} onClick={() => { setAuto(false); if (i !== at) from.current = at; setAt(i); }}>
                   <b aria-hidden="true">0{i + 1}</b>{s.label}<ChevronDown size={20} aria-hidden="true" />
@@ -65,7 +66,7 @@ export function Process() {
               </h3>
               <div className="step__panel" id={`etapa-${i + 1}-texto`} role="region" aria-labelledby={`etapa-${i + 1}`}>
                 <div className="step__body">
-                  <div className="step__art"><ProcessArt step={i + 1} on={i === at} /></div>
+                  <div className="step__art" data-in={i ? undefined : ''} data-kind="pixel"><ProcessArt step={i + 1} on={i === at} /></div>
                   {steps.map((t) => (
                     <div key={t.label} className="step__text" aria-hidden={t !== s || undefined}>
                       <p>{t.text}</p>
@@ -78,7 +79,7 @@ export function Process() {
             </li>
           ))}
         </ol>
-        <ContactButton text="Falar sobre um projeto" />
+        <ContactButton rise text="Falar sobre um projeto" />
       </div>
     </Section>
   );

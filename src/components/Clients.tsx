@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { audiences, clients } from '@/data/site';
 import { prefersCalm, useSeen } from '@/lib/hooks';
+import { Words } from './Words';
 import { cx, Eyebrow, PillCta, Section } from './ui';
 
 function Typer() {
@@ -41,9 +42,9 @@ export function Clients() {
     <Section className="clients" labelledby="clientes-t">
       <div className="head">
         <Eyebrow>Empresas e projetos</Eyebrow>
-        <h2 id="clientes-t">Interfaces projetadas<br />para <span className="sr">{audiences.join(', ')}</span><Typer /></h2>
+        <h2 id="clientes-t" data-in="" data-kind="title"><Words>Interfaces projetadas<br />para <span className="sr">{audiences.join(', ')}</span><Typer /></Words></h2>
       </div>
-      <div className="tray clients__box" ref={ref}>
+      <div className="tray clients__box" ref={ref} data-in="">
         <div className="clients__flow" ref={flow}>
           <button type="button" className="motion-toggle" onClick={() => flow.current!.classList.toggle('is-paused')}>Pausar ou retomar as logos</button>
           {[clients.slice(0, half), clients.slice(half)].map((row, r) => (

@@ -2,6 +2,7 @@ import { about, jobs, person, volunteering } from '@/data/site';
 import { Gallery } from './Gallery';
 import { Sea } from './Sea';
 import { Slider } from './Slider';
+import { Words } from './Words';
 import { Eyebrow, PillCta, Section } from './ui';
 
 export function About() {
@@ -11,16 +12,16 @@ export function About() {
         {about.photos.length > 0 ? <Gallery /> : <Sea />}
         <div className="head">
           <Eyebrow>Sobre mim</Eyebrow>
-          <h2 id="sobre-t">Prazer, {person.name}. <span className="tint">Product Designer, com foco em design systems e pesquisa com usuários.</span></h2>
+          <h2 id="sobre-t" data-in="" data-kind="title"><Words>Prazer, {person.name}. <span className="tint">Product Designer, com foco em design systems e pesquisa com usuários.</span></Words></h2>
         </div>
         <div className="about__text">
-          <p>{about.intro}</p>
-          <ul className="bullets">{about.facts.map((f) => <li key={f.title}><b>{f.title}</b> {f.text}</li>)}</ul>
-          <p className="about__end">{about.closing}</p>
+          <p data-in="">{about.intro}</p>
+          <ul className="bullets">{about.facts.map((f) => <li key={f.title} data-in=""><b>{f.title}</b> {f.text}</li>)}</ul>
+          <p className="about__end" data-in="">{about.closing}</p>
         </div>
       </div>
-      <div className="perks" id="experiencia">
-        <h2>Experiência <span className="soft">profissional</span></h2>
+      <div className="perks" id="experiencia" data-in="">
+        <h2 data-in="" data-kind="title"><Words>Experiência <span className="soft">profissional</span></Words></h2>
         <div className="perks__side">
           <Slider className="perks__list" label="Experiência" count={jobs.length}>
             {jobs.map((j) => <li key={j.company}><p className="label">{j.period}</p><h3>{j.company}</h3><p><b>{j.role}.</b> {j.text}</p></li>)}

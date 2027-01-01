@@ -9,6 +9,7 @@ import { SiteViewer } from './SiteViewer';
 import { arrive, arriving } from './StudyExit';
 import type { HeroData } from './StudyHero';
 import { StudyLink } from './StudyLink';
+import { Words } from './Words';
 import { cx, Eyebrow, Section } from './ui';
 
 const count = cases.length;
@@ -89,10 +90,10 @@ export function Projects({ heroes }: { heroes: Record<string, HeroData> }) {
     <Section id="projetos" className="projects" labelledby="projetos-t">
       <div className="head">
         <Eyebrow>Projetos</Eyebrow>
-        <h2 id="projetos-t">Projetos que <span className="soft">já desenvolvi</span></h2>
+        <h2 id="projetos-t" data-in="" data-kind="title"><Words>Projetos que <span className="soft">já desenvolvi</span></Words></h2>
       </div>
       <div className="carousel" role="group" aria-roledescription="carrossel" aria-label="Projetos">
-        <ul className="carousel__track" ref={track} tabIndex={0} aria-label="Projetos, role para o lado">
+        <ul className="carousel__track" data-in="" data-kind="pixel" ref={track} tabIndex={0} aria-label="Projetos, role para o lado">
           {[...cases, ...cases, ...cases].map((c, i) => (
             <li key={i} style={{ background: c.bg }} className={cx(i % count === at && 'is-active')} aria-label={c.name} data-card={c.name} aria-hidden={Math.floor(i / count) !== 1 || undefined}>
               <span className="tag">{c.tag}</span>
@@ -100,7 +101,7 @@ export function Projects({ heroes }: { heroes: Record<string, HeroData> }) {
             </li>
           ))}
         </ul>
-        <div className="carousel__foot">
+        <div className="carousel__foot" data-in="">
           <div className="carousel__captions">
             {cases.map((c, i) => (
               <div key={c.name} className={cx('caption', i === at && 'is-active')}>
@@ -130,12 +131,12 @@ function Grid({ heroes }: { heroes: Record<string, HeroData> }) {
     <ul className="work">
       {cases.map((c, i) => (
         <li key={c.id}>
-          <div className="work__cover" data-card={c.name}>
+          <div className="work__cover" data-in="" data-kind="pixel" data-card={c.name}>
             <img {...(c.cover ? sized(c.cover.src, 2400, i ? '(min-width: 1200px) 740px, 50vw' : '(min-width: 1200px) 1510px, 100vw') : sized(c.image, 1920, '(min-width: 1200px) 740px, 50vw'))} alt={`Tela do projeto ${c.name}`} loading="lazy" decoding="async" />
           </div>
-          <div className="work__name"><h3>{c.name}</h3><span>{c.tag}</span></div>
-          <p className="work__text">{c.summary}</p>
-          <div className="work__links">
+          <div className="work__name" data-in=""><h3>{c.name}</h3><span>{c.tag}</span></div>
+          <p className="work__text" data-in="">{c.summary}</p>
+          <div className="work__links" data-in="">
             {c.study && <StudyLink href={c.study} name={c.name} cover={c.cover} hero={heroes[c.id]} />}
             {c.site && <SiteViewer id={c.id} name={c.name} src={c.site} notes={c.notes} />}
           </div>

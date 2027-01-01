@@ -1,3 +1,4 @@
+import { Appear } from '@/components/Appear';
 import { About } from '@/components/About';
 import { Clients } from '@/components/Clients';
 import { Final } from '@/components/Final';
@@ -20,6 +21,7 @@ export default function Page() {
   return (
     <>
       <JsonLd data={homeData} />
+      <Appear />
       <ArrivalCover />
       <Minis srcs={[...cases.flatMap((c) => [c.desk, c.image, c.cover?.src]), ...about.photos.map((p) => p.src)]} />
       <a className="skip" href="#conteudo">Pular para o conteúdo</a>

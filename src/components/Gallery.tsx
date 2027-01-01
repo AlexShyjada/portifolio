@@ -17,7 +17,7 @@ export function Gallery() {
     return () => el?.removeEventListener('keydown', key);
   }, [photos.length]);
   return (
-    <div className="gallery" id="gallery" role="group" aria-label={`Fotos de ${person.name}`}
+    <div className="gallery" id="gallery" data-in="" data-kind="pixel" role="group" aria-label={`Fotos de ${person.name}`}
       onPointerDown={(e) => { start.current = e.clientX; }}
       onPointerUp={(e) => { const d = e.clientX - start.current; if (Math.abs(d) > 40) go(at + (d < 0 ? 1 : -1)); }}>
       {photos.map((p, i) => (
