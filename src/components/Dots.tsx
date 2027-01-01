@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react';
 import { prefersCalm } from '@/lib/hooks';
 
 /** Retícula ordenada 8x8: o limite de cada célula, de 0 a 1. */
-const grid = (() => {
+export const grid = (() => {
   let m = [[0]];
   while (m.length < 8) {
     const n = m.length, old = m;

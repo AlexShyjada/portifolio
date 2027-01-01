@@ -101,6 +101,7 @@
 .entry-stage__world, .entry-stage__world > img:first-child { width: 2400px; height: 1350px; } .entry-stage__world > img:last-child { width: 1920px; height: 1080px; }
 
 /* Abertura do estudo montada por cima do início; o cabeçalho continua à frente. */
+.entry-stage__dust { position: absolute; left: 0; top: 0; image-rendering: pixelated; }
 .study-preview { position: fixed; inset: 0; z-index: 40; overflow: hidden; background: var(--ink); --t0: 0.04s; animation: veil 0.18s ease-out both; }
 .study-preview__rest { height: 100vh; background: var(--white); }
 .study-preview .study__cover.study__cover { visibility: hidden; animation: none; }
