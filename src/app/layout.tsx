@@ -14,7 +14,7 @@ const pixel = localFont({ src: '../assets/fonts/GeistPixel-Square.woff2', variab
 
 const title = `${person.name} | Designer de UI e UX`;
 const description = 'Portfólio de Alex Shyjada, Product Designer: design systems, pesquisa com usuários e interfaces para web e celular.';
-export const metadata: Metadata = { metadataBase: new URL('https://alexshyjada.pages.dev'), title, description, twitter: { card: 'summary_large_image' }, openGraph: { title, description, type: 'website', locale: 'pt_BR', images: [{ url: '/compartilhar.jpg', width: 1200, height: 630 }] } };
+export const metadata: Metadata = { metadataBase: new URL('https://alexshyjada.com'), title, description, twitter: { card: 'summary_large_image' }, openGraph: { title, description, type: 'website', locale: 'pt_BR', images: [{ url: '/compartilhar.jpg', width: 1200, height: 630 }] } };
 export const viewport: Viewport = { themeColor: '#09090b' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
