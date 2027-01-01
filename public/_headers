@@ -15,6 +15,9 @@ https://:projeto.pages.dev/*
 /fotos/*
   Cache-Control: public, max-age=86400
 
+/compartilhar/*
+  Cache-Control: public, max-age=86400
+
 /logos/*
   Cache-Control: public, max-age=86400
 

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { person } from '@/data/site';
+import { home, share, SITE } from '@/lib/seo';
 import '@fontsource-variable/manrope/index.css';
 import './styles/tokens.css';
 import './styles/base.css';
@@ -8,9 +8,21 @@ import './styles/process.css';
 import './styles/viewer.css';
 import './styles/study.css';
 
-const title = `${person.name} | Designer de UI e UX`;
-const description = 'Portfólio de Alex Shyjada, Product Designer: design systems, pesquisa com usuários e interfaces para web e celular.';
-export const metadata: Metadata = { metadataBase: new URL('https://alexshyjada.com'), title, description, twitter: { card: 'summary_large_image' }, openGraph: { title, description, type: 'website', locale: 'pt_BR', images: [{ url: '/compartilhar.jpg', width: 1200, height: 630 }] } };
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE),
+  ...home,
+  ...share('/', home.title, home.description, 'inicio', 'website', 'inicio-quadrada'),
+  manifest: '/site.webmanifest',
+  verification: { google: 'KDEJgwIVBDeilQKyKH7qlOmjBxOjXdXKkUZID4OSCic' },
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: '48x48' },
+      { url: '/icone.svg', type: 'image/svg+xml' },
+      { url: '/icone-96.png', sizes: '96x96', type: 'image/png' },
+    ],
+    apple: '/apple-touch-icon.png',
+  },
+};
 export const viewport: Viewport = { themeColor: '#09090b' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

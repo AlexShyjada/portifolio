@@ -88,7 +88,7 @@ export function Projects({ heroes }: { heroes: Record<string, HeroData> }) {
   return (
     <Section id="projetos" className="projects" labelledby="projetos-t">
       <div className="head">
-        <Eyebrow>Portfólio</Eyebrow>
+        <Eyebrow>Projetos</Eyebrow>
         <h2 id="projetos-t">Projetos que <span className="soft">já desenvolvi</span></h2>
       </div>
       <div className="carousel" role="group" aria-roledescription="carrossel" aria-label="Projetos">

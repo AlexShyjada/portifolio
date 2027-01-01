@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { createPortal, flushSync } from 'react-dom';
 import { coverSized } from '@/lib/imagem';
 import { prefersCalm } from '@/lib/hooks';
+import { grid } from './Dots';
 import { Roll } from './ui';
 import { StudyHero, type HeroData } from './StudyHero';
 
@@ -36,6 +37,25 @@ function toQuad([[x0, y0], [x1, y1], [x2, y2], [x3, y3]]: P[]) {
   const g = (dx3 * dy2 - dx2 * dy3) / d;
   const h = (dx1 * dy3 - dx3 * dy1) / d;
   return `matrix3d(${[(x1 - x0 + g * x1) / SW, (y1 - y0 + g * y1) / SW, 0, g / SW, (x3 - x0 + h * x3) / SH, (y3 - y0 + h * y3) / SH, 0, h / SH, 0, 0, 1, 0, x0, y0, 0, 1].map((n) => n.toFixed(9)).join()})`;
+}
+
+/** Os pontinhos do início por cima da capa: no meio do caminho ela se desfaz em pontos e, ao pousar, se forma de novo. */
+function dust(stage: HTMLElement, W: number, H: number) {
+  const canvas = document.createElement('canvas'), size = 4, pen = canvas.getContext('2d');
+  const [cols, rows] = [Math.ceil(W / size), Math.ceil(H / size)];
+  canvas.width = cols; canvas.height = rows; canvas.className = 'entry-stage__dust';
+  canvas.style.cssText = `width:${cols * size}px;height:${rows * size}px`;
+  stage.append(canvas);
+  if (!pen) return () => {};
+  const image = pen.createImageData(cols, rows), px = new Uint32Array(image.data.buffer);
+  // Uma onda suave, para os pontos não surgirem todos ao mesmo tempo.
+  const wave = new Float32Array(cols * rows);
+  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) wave[j * cols + i] = 0.9 + 0.35 * Math.sin(i * 0.021 + j * 0.013) + 0.2 * Math.sin(j * 0.047 - i * 0.017);
+  return (p: number) => {
+    const much = Math.min(1, Math.sin(Math.PI * p) * 1.15);
+    for (let j = 0, n = 0; j < rows; j++) { const row = grid[j & 7]; for (let i = 0; i < cols; i++, n++) px[n] = much * Math.min(0.94, wave[n]) > row[i & 7] ? 0xff0b0909 : 0; }
+    pen.putImageData(image, 0, 0);
+  };
 }
 
 /** Nos dois sentidos, sai com calma e pousa devagar. */
@@ -89,8 +109,9 @@ export function pullBack(card: HTMLElement, cover: HTMLImageElement, { screen, c
     const own = card.querySelector('img')!;
     own.style.opacity = '0';
     const near = Math.max(box.width / CW, box.height / CH);
-    const full = dest.width / CW;
+    const full = dest.width / CW, points = dust(stage, W, H);
     return play((p) => {
+      points(p);
       const k = near * (full / near) ** p;
       const t = full === near ? p : (k - near) / (full - near);
       const [x, y] = mix([box.left + (box.width - CW * near) / 2, box.top + (box.height - CH * near) / 2], [dest.left, dest.top], t);
