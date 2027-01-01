@@ -21,7 +21,7 @@ export function StudyHero({ study: s, preview, children }: { study: HeroData; pr
         {s.site && <div><dt>Site no ar</dt><dd><a {...link(s.site.href)}>{s.site.label}<ArrowUpRight size={16} aria-hidden="true" /></a></dd></div>}
       </dl>
       <div className="study__stage">
-        <img className="study__cover" {...coverSized(s.cover.src)} alt={s.cover.alt} width={s.cover.w} height={s.cover.h} fetchPriority="high" suppressHydrationWarning />
+        <img className="study__cover" {...coverSized(s.cover.src)} alt={s.cover.alt} width={s.cover.w} height={s.cover.h} fetchPriority="high" decoding="sync" suppressHydrationWarning />
         {children}
       </div>
     </Section>

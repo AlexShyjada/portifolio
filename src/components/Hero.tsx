@@ -1,5 +1,6 @@
 import { CalendarCheck, Palette, SquarePen } from 'lucide-react';
 import { benefits } from '@/data/site';
+import { Dots } from './Dots';
 import { Marquee } from './Marquee';
 import { PillCta, Section } from './ui';
 
@@ -7,12 +8,12 @@ const icons = { time: CalendarCheck, brand: Palette, edit: SquarePen };
 
 export function Hero() {
   return (
-    <Section id="topo" className="hero" tone="dark" toneEnd="light" labelledby="hero-t">
+    <Section id="topo" className="hero" tone="dark" labelledby="hero-t" backdrop={<Dots />}>
       <div className="hero__head">
         <p className="status"><i aria-hidden="true" />Product Designer em Salvador, Bahia</p>
         <h1 id="hero-t"><span className="tint">Transformo regras de negócio complexas</span> em produtos fáceis de usar.</h1>
         <p className="hero__lead">
-          Há seis anos planejo e crio sistemas de atendimento, crédito e iGaming, da pesquisa com usuários ao design system.
+          Há seis anos cuido do produto de ponta a ponta: pesquisa com usuários, interfaces e design system.
         </p>
         <PillCta text="Ver projetos" href="#projetos" />
       </div>

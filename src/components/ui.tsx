@@ -45,11 +45,14 @@ type SectionProps = {
   toneEnd?: 'light' | 'dark';
   labelledby?: string;
   as?: 'section' | 'footer';
+  /** Camada atrás de todo o conteúdo. */
+  backdrop?: ReactNode;
   children: ReactNode;
 };
-export function Section({ id, className, tone = 'light', toneEnd, labelledby, as: Tag = 'section', children }: SectionProps) {
+export function Section({ id, className, tone = 'light', toneEnd, labelledby, as: Tag = 'section', backdrop, children }: SectionProps) {
   return (
     <Tag id={id} className={cx('section', `on-${tone}`, className)} data-tone={tone} data-tone-end={toneEnd} aria-labelledby={labelledby}>
+      {backdrop}
       <div className="container">
         <div className={cx('frame', toneEnd && 'frame--fade')}>
           <i className="joint joint--l" aria-hidden="true" /><i className="joint joint--r" aria-hidden="true" />

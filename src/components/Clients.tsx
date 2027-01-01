@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { audiences, clients } from '@/data/site';
 import { prefersCalm, useSeen } from '@/lib/hooks';
 import { cx, Eyebrow, PillCta, Section } from './ui';
@@ -30,6 +30,7 @@ const Mark = ({ c }: { c: (typeof clients)[number] }) => c.logo ? <img src={c.lo
 export function Clients() {
   const half = clients.length / 2;
   const [flipped, setFlipped] = useState(false);
+  const flow = useRef<HTMLDivElement>(null);
   const { ref, seen } = useSeen<HTMLDivElement>();
   useEffect(() => {
     if (!seen || prefersCalm()) return;
@@ -43,13 +44,21 @@ export function Clients() {
         <h2 id="clientes-t">Interfaces projetadas<br />para <span className="sr">{audiences.join(', ')}</span><Typer /></h2>
       </div>
       <div className="tray clients__box" ref={ref}>
+        <div className="clients__flow" ref={flow}>
+          <button type="button" className="motion-toggle" onClick={() => flow.current!.classList.toggle('is-paused')}>Pausar ou retomar as logos</button>
+          {[clients.slice(0, half), clients.slice(half)].map((row, r) => (
+            <div key={r} className="clients__row">
+              {[0, 1].map((copy) => <ul key={copy} aria-hidden={copy === 1 || undefined}>{row.map((c) => <li key={c.name}><Mark c={c} /></li>)}</ul>)}
+            </div>
+          ))}
+        </div>
         <ul className={cx('clients__grid', flipped && 'is-flipped')}>
           {clients.slice(0, half).map((c, i) => (
             <li key={c.name} style={{ '--i': i } as React.CSSProperties}><span className="flip"><span><Mark c={c} /></span><span><Mark c={clients[i + half]} /></span></span></li>
           ))}
         </ul>
         <div className="clients__cta grad-1 on-dark">
-          <p><span className="tint">O próximo nome desta lista pode ser o da sua empresa.</span> Me conte qual produto você quer melhorar, quem usa e o que atrapalha essas pessoas hoje. A nossa conversa começa por aí.</p>
+          <p><span className="tint">O próximo nome desta lista pode ser o da sua empresa.</span> Me conte qual produto você quer melhorar.</p>
           <PillCta text="Vamos conversar" />
         </div>
       </div>

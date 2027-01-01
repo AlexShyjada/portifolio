@@ -1,19 +1,18 @@
 /*
  * Marca: troque só --brand-1 e --brand-2.
- * Provisórias, até a marca ficar pronta: o mar de Salvador (1) e o sol do fim de tarde (2).
+ * Provisórias, até a marca ficar pronta: um azul só, no tom cheio (1) e no claro (2), sobre preto, com clima de espaço.
  * Matiz e saturação vêm da cor escolhida. A luminosidade é fixa para manter o contraste.
  */
 :root {
   --brand-1: oklch(0.64 0.1 222);
-  --brand-2: oklch(0.8 0.11 72);
+  --brand-2: oklch(0.8 0.08 222);
 
   --tint-1: oklch(from var(--brand-1) 0.641 min(c, 0.12) h);
   --deep-1: oklch(from var(--brand-1) 0.3004 min(c * 0.656, 0.075) h);
   --tint-2: oklch(from var(--brand-2) 0.7506 min(c, 0.11) h);
-  --deep-2: oklch(from var(--brand-1) 0.32 min(c * 0.65, 0.065) calc(h - 22));
-  /* Degradês: a base só passa por cores vizinhas (preto, azul, ciano). O sol é uma luz por cima, nunca uma parada da base. */
-  --sea: oklch(from var(--brand-1) 0.6 min(c, 0.1) calc(h - 12));
-  --sun: oklch(from var(--brand-2) 0.81 min(c * 1.2, 0.135) calc(h - 4)), oklch(from var(--brand-2) 0.82 min(c * 1.15, 0.13) calc(h + 6) / 0.82) 22%, oklch(from var(--brand-2) 0.8 min(c, 0.115) calc(h + 26) / 0.5) 45%, oklch(from var(--brand-2) 0.74 min(c, 0.1) calc(h + 70) / 0.2) 70%, oklch(from var(--sea) l c h / 0);
+  --deep-2: oklch(from var(--brand-1) 0.225 min(c * 0.5, 0.05) calc(h + 4));
+  /* Degradês: sempre do preto ao mesmo azul. --halo é o ponto mais claro, e ainda segura texto branco. */
+  --halo: oklch(from var(--brand-1) 0.36 min(c * 0.78, 0.08) calc(h + 3));
 
   --ink: #09090b;
   --coal: #18181b;
@@ -32,7 +31,8 @@
   --line-dark: rgb(255 255 255 / 0.2);
 
   --font: 'Manrope Variable', system-ui, sans-serif;
-  --pixel: var(--font-pixel), ui-monospace, monospace;
+  /* Rótulos pequenos: acompanham a largura da tela, como os títulos. */
+  --label: clamp(14px, calc(7.2px + 0.75vw), 18px);
 
   --gutter: 16px;
   --pad-x: 16px;

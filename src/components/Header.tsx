@@ -22,6 +22,8 @@ export function Header({ base = '' }: { base?: string }) {
       setCompact(scrollY > 40);
       const y = ref.current!.offsetHeight / 2;
       for (const s of document.querySelectorAll<HTMLElement>('.section')) {
+        // A cópia de outra página, na passagem, não conta.
+        if (s.closest('.arrival, .study-preview')) continue;
         const r = s.getBoundingClientRect();
         if (r.top <= y && r.bottom > y) {
           const end = s.dataset.toneEnd && (y - r.top) / r.height > 0.86;

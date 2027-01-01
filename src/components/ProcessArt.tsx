@@ -47,15 +47,16 @@ function Call({ on }: { on: boolean }) {
   const [n, setN] = useState(0);
   useEffect(() => {
     if (!on || prefersCalm()) return;
-    const t = setInterval(() => setN((x) => (x + 1) % firstTalk.length), 5500);
+    const t = setInterval(() => setN((x) => (x + 1) % firstTalk.length), 6500);
     return () => clearInterval(t);
   }, [on]);
-  const { ask, answer } = firstTalk[n];
+  // Todas as falas já estão na tela: a que sai se apaga enquanto a próxima entra, sem corte.
+  const lines = (key: 'ask' | 'answer') => firstTalk.map((t, i) => <p key={t[key]} className={cx(on && i === n && 'is-now')}>{t[key]}</p>);
   return (
     <div className="call" role="img" aria-label={`Chamada de vídeo entre Alex e um cliente. Alex pergunta: ${firstTalk[0].ask} O cliente responde: ${firstTalk[0].answer}`}>
       <div className="call__tiles" aria-hidden="true">
-        <div className="call__tile"><img src="/fotos/chamada-alex.webp" alt="" width={560} height={700} loading="lazy" decoding="async" /><span>Alex</span><p key={`a${n}`}>{ask}</p></div>
-        <div className="call__tile call__tile--you"><img src="/fotos/chamada-cliente-borrada.webp" alt="" width={640} height={800} loading="lazy" decoding="async" /><span>Cliente</span><p key={`c${n}`}>{answer}</p></div>
+        <div className="call__tile"><img src="/fotos/chamada-alex.webp" alt="" width={560} height={700} loading="lazy" decoding="async" /><span>Alex</span>{lines('ask')}</div>
+        <div className="call__tile call__tile--you"><img src="/fotos/chamada-cliente-borrada.webp" alt="" width={640} height={800} loading="lazy" decoding="async" /><span>Cliente</span>{lines('answer')}</div>
       </div>
       <p className="call__bar" aria-hidden="true"><i><Mic size={18} /></i><i><Video size={18} /></i><i><MessageCircle size={18} /></i><i className="off"><PhoneOff size={18} /></i></p>
     </div>
@@ -65,22 +66,31 @@ function Call({ on }: { on: boolean }) {
 const Page = ({ alt = '' }) => <img className="art__page" {...sized('/projetos/bahia-vessel/estudo/pagina.webp', 1200, '(min-width: 1000px) 600px, 84vw')} alt={alt} width={1200} height={2980} loading="lazy" decoding="async" />;
 
 /** Da conversa ao site no ar: chamada, estrutura, design e página pronta. */
-export function ProcessArt({ step }: { step: number }) {
+export function ProcessArt({ step, on }: { step: number; on: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
+  const [there, setThere] = useState(false);
   const [seen, setSeen] = useState(false);
   useEffect(() => {
-    // A cena começa quando o cartão já chegou ao lugar, e uma vez só: nada anima junto com a rolagem nem volta ao contrário.
     const o = new IntersectionObserver(([e]) => {
       setNear(e.isIntersecting);
-      if (e.intersectionRatio > 0.94 || e.intersectionRect.height > innerHeight * 0.7) setSeen(true);
+      if (e.intersectionRatio > 0.5 || e.intersectionRect.height > innerHeight * 0.7) setThere(true);
     }, { threshold: [0, 0.25, 0.5, 0.75, 0.95, 1] });
     o.observe(ref.current!);
     return () => o.disconnect();
   }, []);
+  useEffect(() => {
+    // A cena começa quando é a vez dela, já no lugar e com as imagens prontas. Ao sair, só volta ao começo depois de sumir.
+    let gone = false;
+    if (!on) { const t = setTimeout(() => setSeen(false), 600); return () => clearTimeout(t); }
+    if (!there) return;
+    const images = [...ref.current!.querySelectorAll('img')].map((i) => { i.loading = 'eager'; return i.decode().catch(() => {}); });
+    Promise.race([Promise.all(images), new Promise((r) => { setTimeout(r, 1500); })]).then(() => { if (!gone) setSeen(true); });
+    return () => { gone = true; };
+  }, [on, there]);
   return (
-    <div className={cx('art', `art--${step}`, seen && 'is-seen')} ref={ref}>
-      {step === 1 ? <Call on={seen && near} /> : <span className="tag">Bahia Vessel</span>}
+    <div className={cx('art', `art--${step}`, on && 'is-on', seen && 'is-seen')} ref={ref}>
+      {step === 1 ? <Call on={seen && near && on} /> : <span className="tag">Bahia Vessel</span>}
       {step > 1 && <div className="art__sheet">
         {step === 2 && <div role="img" aria-label="Estrutura da página em cinza, na ordem: o que a empresa faz, se o porto é atendido e o que ela entrega." className="art__view"><Wire /></div>}
         {step === 3 && (
