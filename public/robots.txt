@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://alexshyjada.pages.dev/sitemap.xml
+Sitemap: https://alexshyjada.com/sitemap.xml
