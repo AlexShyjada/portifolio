@@ -9,6 +9,7 @@ import './styles/process.css';
 import './styles/viewer.css';
 import './styles/study.css';
 import './styles/titulos.css';
+import './styles/espacos.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),

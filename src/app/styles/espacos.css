@@ -1,0 +1,20 @@
+/* Espaços por relação: cada nível dobra o anterior. Escolha o nível pela ligação entre os dois elementos, não pelo olho.
+   4   dentro de um componente (a foto e a borda do botão)
+   8   marcador e o texto dele
+   16  textos do mesmo grupo, ícone grande e texto
+   32  do texto para a ação, e entre itens iguais
+   64  entre blocos da mesma seção
+   128 entre seções; no celular, desce um nível (64)
+   As entrelinhas são múltiplos de 4, para a soma continuar na escala. */
+:root { --e-dentro: 4px; --e-marca: 8px; --e-texto: 16px; --e-acao: 32px; --e-bloco: 64px; --e-secao: 64px; }
+@media (min-width: 810px) { :root { --e-secao: 128px; } }
+
+/* 1. Hero */
+.hero .content { gap: var(--e-bloco); padding-block: var(--e-secao); }
+.hero .status i { margin-right: var(--e-marca); }
+.hero .hero__head { row-gap: 0; column-gap: var(--e-acao); }
+h1 { line-height: round(1.12em, 4px); } .hero h1 { margin-top: var(--e-texto); }
+.hero .hero__lead { margin-top: var(--e-texto); }
+.hero .pill { margin-top: var(--e-acao); gap: var(--e-texto); padding: var(--e-dentro) var(--e-texto) var(--e-dentro) var(--e-dentro); }
+.hero .benefits { gap: var(--e-acao); } .hero .benefits li { gap: var(--e-texto); }
+@media (min-width: 810px) { .hero .pill { margin-top: var(--e-texto); } .hero .marquee__track { gap: var(--e-acao); } }
