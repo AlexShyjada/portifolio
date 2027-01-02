@@ -1,13 +1,14 @@
 /* Espaços por relação: cada nível dobra o anterior. Escolha o nível pela ligação entre os dois elementos, não pelo olho.
    4   dentro de um componente (a foto e a borda do botão)
-   8   marcador e o texto dele
+   8   marcador e o texto dele, e peças do mesmo quadro
    16  textos do mesmo grupo, ícone grande e texto
    32  do texto para a ação, e entre itens iguais
-   64  entre blocos da mesma seção
+   64  entre blocos da mesma seção, e do título da seção para o conteúdo (no celular, 32)
    128 entre seções; no celular, desce um nível (64)
    As entrelinhas são múltiplos de 4, para a soma continuar na escala. */
-:root { --e-dentro: 4px; --e-marca: 8px; --e-texto: 16px; --e-acao: 32px; --e-bloco: 64px; --e-secao: 64px; }
-@media (min-width: 810px) { :root { --e-secao: 128px; } }
+:root { --e-dentro: 4px; --e-marca: 8px; --e-texto: 16px; --e-acao: 32px; --e-bloco: 64px; --e-titulo: 32px; --e-secao: 64px; }
+@media (min-width: 810px) { :root { --e-titulo: 64px; --e-secao: 128px; } }
+@media (min-width: 1200px) { h2 { line-height: round(1.16em, 4px); } }
 
 /* 1. Hero: a navbar e a abertura são blocos da mesma tela, não duas seções. */
 .hero { --e-topo: var(--e-acao); } @media (min-width: 810px) { .hero { --e-topo: var(--e-bloco); } }
@@ -19,3 +20,12 @@ h1 { line-height: round(1.12em, 4px); } .hero h1 { margin-top: var(--e-texto); }
 .hero .pill { margin-top: var(--e-acao); gap: var(--e-texto); padding: var(--e-dentro) var(--e-texto) var(--e-dentro) var(--e-dentro); }
 .hero .benefits { gap: var(--e-acao); } .hero .benefits li { gap: var(--e-texto); }
 @media (min-width: 810px) { .hero .pill { margin-top: var(--e-texto); } .hero .marquee__track { gap: var(--e-acao); } }
+
+/* 2. Empresas e projetos */
+.clients .content { gap: var(--e-titulo); padding-block: var(--e-secao); }
+.clients .head { gap: var(--e-texto); } .clients .eyebrow { gap: var(--e-marca); }
+.clients .clients__box, .clients .clients__grid, .clients .clients__flow { gap: var(--e-marca); }
+.clients .clients__cta { gap: var(--e-acao); padding: var(--e-texto); } .clients .clients__cta .pill { gap: var(--e-texto); padding-right: var(--e-texto); }
+@media (min-width: 810px) { .clients .clients__cta { padding: var(--e-acao); } }
+/* O botão cabe inteiro dentro da margem do cartão. */
+@media (min-width: 1200px) { .clients .clients__box { grid-template-columns: 1fr max(320px, calc(15.2% + 157px)); } }

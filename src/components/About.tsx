@@ -12,7 +12,7 @@ export function About() {
         {about.photos.length > 0 ? <Gallery /> : <Sea />}
         <div className="head">
           <Eyebrow>Sobre mim</Eyebrow>
-          <h2 id="sobre-t" data-in="" data-kind="title"><Words>Prazer, {person.name}. <span className="tint">Product Designer, com foco em design systems e pesquisa com usuários.</span></Words></h2>
+          <h2 id="sobre-t" data-in="" data-kind="title"><Words>Prazer, {person.name}. <span className="tint">Product Designer.</span></Words></h2>
         </div>
         <div className="about__text">
           <p data-in="">{about.intro}</p>
