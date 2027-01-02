@@ -43,3 +43,15 @@ h1 { line-height: round(1.12em, 4px); } .hero h1 { margin-top: var(--e-texto); }
 @media (min-width: 810px) { .moments { --vao: var(--e-acao); mask-image: linear-gradient(90deg, transparent, #000 140px calc(100% - 140px), transparent); } .moments__row li { width: 270px; } }
 @media (min-width: 1200px) { .moments__row li { width: 330px; } }
 @media (prefers-reduced-motion: reduce) { .moments { overflow-x: auto; } .moments__track { animation: none; } .moments__row + .moments__row { display: none; } }
+
+/* 3. Projetos: 16 entre os textos do cartão, 32 entre a imagem, os textos e os botões, 64 de um projeto para o de baixo. */
+.projects .content { gap: var(--e-titulo); padding-block: var(--e-secao); }
+.projects .head { gap: var(--e-texto); } .projects .eyebrow { gap: var(--e-marca); }
+.projects .carousel__foot { gap: var(--e-acao); margin-top: var(--e-texto); }
+.projects .caption p { margin: var(--e-texto) 0 0; } .projects .caption .caption__links { margin-top: var(--e-acao); }
+@media (min-width: 640px) {
+  .projects .work { gap: var(--e-bloco) var(--e-acao); }
+  .projects .work__name { margin-top: var(--e-acao); gap: var(--e-marca) var(--e-texto); }
+  .projects .work > li .work__name + .work__text { margin-top: var(--e-texto); }
+  .projects .work__links { padding-top: var(--e-acao); gap: var(--e-marca) var(--e-acao); }
+}
