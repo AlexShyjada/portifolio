@@ -34,3 +34,9 @@ h3, .work__name h3, .step__head button, .menu nav a, .stats strong, .clients__ct
 
 /* O cargo no título do Sobre mim não quebra no meio. */
 #sobre-t .tint { white-space: nowrap; }
+
+/* Escala no celular: cada nível é bem maior que o seguinte (no iPhone comum: H1 39 px, H2 34 px, H3 20 px), porque em traço leve a diferença aparece menos. */
+.hero h1 .tint { display: block; white-space: nowrap; }
+@media (max-width: 809px) { h2 { font-size: clamp(30px, 8.7vw, 40px); line-height: 1.12; } .perks .trail__list li:first-child h3 { font-size: 20px; line-height: 28px; } }
+@media (max-width: 599px) { html body .hero h1:not(.x) { max-width: none; font-size: calc((100vw - 58px) / 8.45); line-height: 1.08; letter-spacing: -0.05em; text-wrap: balance; } }
+@media (min-width: 600px) { html body .hero h1:not(.x) { font-size: min(88px, calc((100vw - var(--folga) - 16px) / 11.6)); } }

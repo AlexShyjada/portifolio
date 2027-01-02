@@ -1,4 +1,5 @@
 import { about, jobs, person } from '@/data/site';
+import { CardDots } from './CardDots';
 import { Gallery } from './Gallery';
 import { Moments } from './Moments';
 import { Sea } from './Sea';
@@ -22,6 +23,7 @@ export function About() {
       </div>
       <Moments />
       <div className="perks" id="experiencia" data-in="">
+        <CardDots />
         <div className="perks__head">
           <h2 data-in="" data-kind="title"><Words>Experiência <span className="soft">profissional</span></Words></h2>
           <div className="perks__links"><PillCta text="Ver no LinkedIn" href={person.linkedin} /><PillDownload text="Baixar currículo" kind="PDF" href={person.curriculo} /></div>

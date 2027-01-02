@@ -12,7 +12,7 @@ export function Hero() {
     <Section id="topo" className="hero" tone="dark" labelledby="hero-t" backdrop={<Dots />}>
       <div className="hero__head">
         <p className="status"><i aria-hidden="true" />Product Designer em Salvador, Bahia</p>
-        <h1 id="hero-t"><Words><span className="tint">Transformo regras de negócio complexas</span> em produtos fáceis de usar.</Words></h1>
+        <h1 id="hero-t"><Words><span className="tint">Regras complexas,</span> produtos fáceis de usar.</Words></h1>
         <p className="hero__lead">
           Há seis anos cuido do produto de ponta a ponta: pesquisa com usuários, interfaces e design system.
         </p>

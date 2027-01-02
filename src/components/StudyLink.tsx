@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { createPortal, flushSync } from 'react-dom';
 import { coverSized } from '@/lib/imagem';
 import { prefersCalm } from '@/lib/hooks';
-import { grid } from './Dots';
+import { grid } from '@/lib/dither';
 import { Roll } from './ui';
 import { StudyHero, type HeroData } from './StudyHero';
 
