@@ -1,5 +1,6 @@
 import { about, jobs, person, volunteering } from '@/data/site';
 import { Gallery } from './Gallery';
+import { Moments } from './Moments';
 import { Sea } from './Sea';
 import { Slider } from './Slider';
 import { Words } from './Words';
@@ -20,6 +21,7 @@ export function About() {
           <p className="about__end" data-in="">{about.closing}</p>
         </div>
       </div>
+      <Moments />
       <div className="perks" id="experiencia" data-in="">
         <h2 data-in="" data-kind="title"><Words>Experiência <span className="soft">profissional</span></Words></h2>
         <div className="perks__side">

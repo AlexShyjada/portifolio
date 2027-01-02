@@ -206,6 +206,30 @@ export const about = {
   photos: [
     { src: '/fotos/alex-mar-notebook.webp', caption: 'Alex Shyjada com o notebook em uma mesa à beira-mar' },
   ] as { src: string; caption: string }[],
+  // Ticker entre o Sobre mim e a experiência. Fotos da galeria de Alex; sem nomes de outras pessoas.
+  moments: [
+    'Alex diante do Elevador Lacerda, em Salvador',
+    'Notebook com código aberto e dois milk-shakes ao lado',
+    'Alex e a esposa em um jantar',
+    'A Praça Castro Alves e a Baía de Todos os Santos',
+    'Bolo e café gelado em uma mesa de cafeteria',
+    'Píeres de madeira à beira da água',
+    'Mesa de trabalho com o Figma aberto no monitor',
+    'Alex e a esposa em uma escadaria antiga',
+    'Cachorro deitado, abraçado a um urso de pelúcia',
+    'O Farol da Barra no fim da tarde',
+    'Torta e chocolate gelado em uma cafeteria',
+    'Alex de óculos, com o mar ao fundo',
+    'Protótipo no Figma em dois monitores',
+    'Alex e a esposa em um jardim',
+    'Píeres e barcos na Baía de Todos os Santos',
+    'Cheesecake e café com leite perto da janela',
+    'Alex e a família em um jardim',
+    'Casa de pescadores e coqueiros no fim da tarde',
+    'Notebook com código aberto em um salão',
+    'Mãos dadas com aliança e um buquê de flores',
+    'Estacas de madeira na maré, com céu de nuvens',
+  ].map((alt, i) => ({ src: `/fotos/ticker/${String(i + 1).padStart(2, '0')}.webp`, alt })),
   // Valor profissional em poucas linhas: nem relato pessoal, nem processo de trabalho. Sem nomes de empresas.
   intro:
     'O design me acompanha desde a adolescência, e o front-end eu aprendi na universidade, em uma empresa júnior. De lá para cá, foram seis anos de UI/UX em plataformas para instituições públicas, sistemas de atendimento e de gestão de crédito e produtos para saúde e turismo: operações cheias de regras, que entrego em interfaces claras e fáceis de usar.',
