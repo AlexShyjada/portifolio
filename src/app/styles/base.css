@@ -46,7 +46,7 @@ main:focus { outline: none; }
 .grad-2 { background: linear-gradient(var(--ink), var(--deep-2)); }
 
 /* Tipografia */
-h2 { font: 500 var(--h2) var(--font); }
+h2 { font: 500 var(--h2) var(--font); letter-spacing: -0.03em; }
 .lead { color: var(--lead); }
 .label, .eyebrow { font: 500 var(--label)/24px var(--font); color: var(--brow); }
 .label.tint { color: var(--tint-2); }
@@ -55,7 +55,7 @@ h2 { font: 500 var(--h2) var(--font); }
 .eyebrow--s { font-size: min(16px, var(--label)); }
 .head { display: flex; flex-direction: column; gap: var(--head-gap); max-width: 880px; }
 .head--center { align-items: center; align-self: center; text-align: center; }
-@media (min-width: 810px) { h2 { letter-spacing: -0.5px; } .lead { font-size: 20px; line-height: 28px; } }
+@media (min-width: 810px) { .lead { font-size: 20px; line-height: 28px; } }
 
 /* Peças repetidas */
 .roll { flex: none; display: block; height: 24px; overflow: hidden; white-space: nowrap; }

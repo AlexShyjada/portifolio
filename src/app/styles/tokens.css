@@ -30,7 +30,7 @@
   --line-light: rgb(0 0 0 / 0.15);
   --line-dark: rgb(255 255 255 / 0.2);
 
-  --font: 'Manrope Variable', system-ui, sans-serif;
+  --font: 'Loligora Variable', system-ui, sans-serif;
   /* Rótulos pequenos: acompanham a largura da tela, como os títulos. */
   --label: clamp(14px, calc(7.2px + 0.75vw), 18px);
 
