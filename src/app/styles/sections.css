@@ -34,7 +34,7 @@
 .hero__head { display: grid; gap: 24px; justify-items: start; }
 .status { display: flex; align-items: center; font: 500 var(--label)/24px var(--font); color: var(--n-400); } .status i { margin-inline: 8px 12px; }
 h1 { font-size: clamp(30px, calc(11.2vw - 9px), 68px); line-height: 1.12; letter-spacing: -0.045em; font-weight: 300; }
-.hero__lead { max-width: 592px; color: var(--n-200); font-weight: 500; }
+.hero__lead { max-width: 592px; color: var(--n-200); font-weight: 400; }
 .benefits { display: grid; gap: 32px; } .benefits li { display: flex; align-items: center; gap: 16px; max-width: 344px; font-weight: 500; } .hero .benefits .chip { background: rgb(255 255 255 / 0.12); }
 .marquee { position: relative; margin-inline: calc(50% - 50vw); overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 40px calc(100% - 40px), transparent); }
 .marquee__link { display: block; } .marquee__track { display: flex; gap: 16px; width: max-content; animation: slide 60s linear infinite; }
