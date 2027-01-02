@@ -33,15 +33,15 @@ h1 { line-height: round(1.12em, 4px); } .hero h1 { margin-top: var(--e-texto); }
 /* Sobre mim: texto, fotos e experiência são blocos da mesma seção. */
 .about .content { gap: var(--e-bloco); }
 .moments { --vao: var(--e-texto); margin-inline: calc(50% - 50vw); overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 40px calc(100% - 40px), transparent); }
-.moments__track { display: flex; width: max-content; animation: momentos 150s linear infinite; }
+.moments__track { display: flex; width: max-content; animation: momentos 90s linear infinite; }
 .moments__row { display: flex; gap: var(--vao); padding-right: var(--vao); }
-.moments__row li { flex: none; width: 210px; aspect-ratio: 3 / 4; border-radius: 16px; overflow: hidden; background: var(--deep-1); }
+.moments__row li { flex: none; width: 132px; aspect-ratio: 3 / 4; border-radius: 16px; overflow: hidden; background: var(--deep-1); }
 .moments__row img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .moments:focus-visible .moments__track { animation-play-state: paused; } .moments:focus-visible { outline-offset: -2px; }
 @media (hover: hover) { .moments:hover .moments__track { animation-play-state: paused; } }
 @keyframes momentos { to { transform: translateX(-50%); } }
-@media (min-width: 810px) { .moments { --vao: var(--e-acao); mask-image: linear-gradient(90deg, transparent, #000 140px calc(100% - 140px), transparent); } .moments__row li { width: 270px; } }
-@media (min-width: 1200px) { .moments__row li { width: 330px; } }
+@media (min-width: 810px) { .moments { mask-image: linear-gradient(90deg, transparent, #000 140px calc(100% - 140px), transparent); } .moments__row li { width: 156px; } }
+@media (min-width: 1200px) { .moments__row li { width: 180px; } }
 @media (prefers-reduced-motion: reduce) { .moments { overflow-x: auto; } .moments__track { animation: none; } .moments__row + .moments__row { display: none; } }
 
 /* 3. Projetos: 16 entre os textos do cartão, 32 entre a imagem, os textos e os botões, 64 de um projeto para o de baixo. */
