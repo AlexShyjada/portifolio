@@ -1,0 +1,101 @@
+/* Espaços por relação: cada nível dobra o anterior. Escolha o nível pela ligação entre os dois elementos, não pelo olho.
+   4   dentro de um componente (a foto e a borda do botão)
+   8   marcador e o texto dele, e peças do mesmo quadro
+   16  textos do mesmo grupo, ícone grande e texto
+   32  do texto para a ação, e entre itens iguais
+   64  entre blocos da mesma seção, e do título da seção para o conteúdo (no celular, 32)
+   128 entre seções; no celular, desce um nível (64)
+   As entrelinhas são múltiplos de 4, para a soma continuar na escala. */
+:root { --e-dentro: 4px; --e-marca: 8px; --e-texto: 16px; --e-acao: 32px; --e-bloco: 64px; --e-titulo: 32px; --e-secao: 64px; }
+@media (min-width: 810px) { :root { --e-titulo: 64px; --e-secao: 128px; } }
+@media (min-width: 1200px) { h2 { line-height: round(1.16em, 4px); } }
+
+/* 1. Hero: a navbar e a abertura são blocos da mesma tela, não duas seções. */
+.hero { --e-topo: var(--e-acao); } @media (min-width: 810px) { .hero { --e-topo: var(--e-bloco); } }
+.hero .content { gap: var(--e-bloco); padding-block: var(--e-topo) var(--e-secao); }
+.hero .status i { margin-right: var(--e-marca); }
+.hero .hero__head { row-gap: 0; column-gap: var(--e-acao); }
+h1 { line-height: round(1.12em, 4px); } .hero h1 { margin-top: var(--e-texto); }
+.hero .hero__lead { margin-top: var(--e-texto); }
+.hero .pill { margin-top: var(--e-acao); gap: var(--e-texto); padding: var(--e-dentro) var(--e-texto) var(--e-dentro) var(--e-dentro); }
+.hero .benefits { gap: var(--e-acao); } .hero .benefits li { gap: var(--e-texto); }
+@media (min-width: 810px) { .hero .pill { margin-top: var(--e-texto); } .hero .marquee__track { gap: var(--e-acao); } }
+
+/* 2. Empresas e projetos */
+.clients .content { gap: var(--e-titulo); padding-block: var(--e-secao); }
+.clients .head { gap: var(--e-texto); } .clients .eyebrow { gap: var(--e-marca); }
+.clients .clients__box, .clients .clients__grid, .clients .clients__flow { gap: var(--e-marca); }
+.clients .clients__cta { gap: var(--e-acao); padding: var(--e-texto); } .clients .clients__cta .pill { gap: var(--e-texto); padding-right: var(--e-texto); }
+@media (min-width: 810px) { .clients .clients__cta { padding: var(--e-acao); } }
+/* O botão cabe inteiro dentro da margem do cartão. */
+@media (min-width: 1200px) { .clients .clients__box { grid-template-columns: 1fr max(320px, calc(15.2% + 157px)); } }
+
+/* Sobre mim: texto, fotos e experiência são blocos da mesma seção. */
+.about .content { gap: var(--e-bloco); }
+.moments { --vao: var(--e-texto); margin-inline: calc(50% - 50vw); overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 40px calc(100% - 40px), transparent); }
+.moments__track { display: flex; width: max-content; animation: momentos 90s linear infinite; }
+.moments__row { display: flex; gap: var(--vao); padding-right: var(--vao); }
+.moments__row li { flex: none; width: 132px; aspect-ratio: 3 / 4; border-radius: 16px; overflow: hidden; background: var(--deep-1); }
+.moments__row img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.moments:focus-visible .moments__track { animation-play-state: paused; } .moments:focus-visible { outline-offset: -2px; }
+@media (hover: hover) { .moments:hover .moments__track { animation-play-state: paused; } }
+@keyframes momentos { to { transform: translateX(-50%); } }
+@media (min-width: 810px) { .moments { mask-image: linear-gradient(90deg, transparent, #000 140px calc(100% - 140px), transparent); } .moments__row li { width: 156px; } }
+@media (min-width: 1200px) { .moments__row li { width: 180px; } }
+@media (prefers-reduced-motion: reduce) { .moments { overflow-x: auto; } .moments__track { animation: none; } .moments__row + .moments__row { display: none; } }
+
+/* 3. Projetos: 16 entre os textos do cartão, 32 entre a imagem, os textos e os botões, 64 de um projeto para o de baixo. */
+.projects .content { gap: var(--e-titulo); padding-block: var(--e-secao); }
+.projects .head { gap: var(--e-texto); } .projects .eyebrow { gap: var(--e-marca); }
+.projects .carousel__foot { gap: var(--e-acao); margin-top: var(--e-texto); }
+.projects .caption p { margin: var(--e-texto) 0 0; } .projects .caption .caption__links { margin-top: var(--e-acao); }
+@media (min-width: 640px) {
+  .projects .work { gap: var(--e-bloco) var(--e-acao); }
+  .projects .work__name { margin-top: var(--e-acao); gap: var(--e-marca) var(--e-texto); }
+  .projects .work > li .work__name + .work__text { margin-top: var(--e-texto); }
+  .projects .work__links { padding-top: var(--e-acao); gap: var(--e-marca) var(--e-acao); }
+}
+
+/* Experiência: uma linha do tempo, da mais recente para a mais antiga. O ponto cheio e o nome maior marcam o trabalho atual. */
+.perks { gap: var(--e-acao); }
+.perks__head { display: grid; gap: var(--e-acao); }
+.perks__links { display: grid; gap: var(--e-texto); width: fit-content; }
+.perks__links .pill { width: 100%; gap: var(--e-texto); padding-right: var(--e-texto); } .perks__links .pill > svg { margin-left: auto; }
+.pill--line { background: none; color: inherit; box-shadow: inset 0 0 0 1px color-mix(in oklab, currentColor 32%, transparent); transition: box-shadow 0.3s; } .pill--line:hover { box-shadow: inset 0 0 0 1px currentColor; }
+.pill__kind { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 50%; background: color-mix(in oklab, currentColor 10%, transparent); font-size: 14px; line-height: 16px; }
+.pill.pill--line:hover > svg { transform: translateY(4px); }
+.trail { display: grid; gap: var(--e-acao); justify-items: start; }
+.trail__list { --ponto: 12px; display: grid; gap: var(--e-acao); }
+.trail__list li { position: relative; display: grid; gap: var(--e-marca); padding-left: calc(var(--ponto) + var(--e-texto)); }
+.trail__list li::before { content: ''; position: absolute; z-index: 1; left: 0; top: 6px; width: var(--ponto); height: var(--ponto); border: 2px solid var(--mute); border-radius: 50%; }
+.trail__list li::after { content: ''; position: absolute; left: calc(var(--ponto) / 2 - 0.5px); top: calc(6px + var(--ponto) + var(--e-marca)); bottom: calc(-1 * var(--e-acao) + 6px - var(--e-marca) + 8px); width: 1px; background: currentColor; opacity: 0.2; }
+.trail__list li:last-child::after { content: none; }
+.trail__list li:first-child::before { border-color: var(--brand-1); background: var(--brand-1); box-shadow: 0 0 0 4px color-mix(in oklab, var(--brand-1) 24%, transparent); }
+.trail__list .label { color: var(--mute); }
+.trail__list li > div { max-width: 640px; }
+.perks .trail__list h3 { margin: 0; font-size: 20px; line-height: 28px; }
+.trail__list div p { margin-top: var(--e-marca); color: var(--mute); }
+.trail__list .trail__role { margin-top: 0; color: inherit; font-weight: 500; }
+/* No celular não há cartão, e a linha do tempo ficaria colada na linha lateral da página: sai a linha, fica só o texto. */
+@media (max-width: 809px) { .perks .trail__list li { padding-left: 0; gap: var(--e-dentro); } .perks .trail__list li:is(:first-child, :not(:first-child))::before, .perks .trail__list li::after { content: none; } .perks .perks__head, .perks .trail { padding-inline: 12px; } .perks .trail__list .label { color: var(--n-300); } }
+@media (min-width: 810px) {
+  .perks { padding: var(--e-acao); } .perks__links { display: flex; flex-wrap: wrap; } .perks__links .pill { width: fit-content; } .perks__links .pill:not(.pill--line) { background: var(--ink); color: var(--white); }
+  .trail__list li { grid-template-columns: 136px minmax(0, 1fr); column-gap: var(--e-acao); }
+  .perks .trail__list h3 { font-size: 24px; line-height: 32px; margin-top: -4px; }
+  .perks .trail__list li:first-child h3 { font-size: 32px; line-height: 40px; margin-top: -8px; }
+}
+@media (min-width: 1200px) { .perks__links { display: grid; } .perks__links .pill { width: 100%; } .perks { padding: var(--e-bloco); gap: var(--e-bloco); } .perks__head { align-self: start; } }
+
+/* 7. Contato: título, uma ação e uma lista só, com e-mail e perfis em células iguais. */
+.final .content { display: grid; gap: var(--e-bloco); padding-block: var(--e-secao); } .final .content > * { min-width: 0; } .final .marquee.marquee { margin-block: 0; }
+.final .final__grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.final .head { display: grid; gap: var(--e-texto); } .final h2 { max-width: none; } .final h2 .tint { display: block; }
+.final__cta { margin-top: var(--e-acao); }
+.final__list { display: grid; grid-template-columns: 1fr 1fr; margin-top: var(--e-bloco); border-bottom: 1px solid var(--line-dark); }
+.final__list li { border-top: 1px solid var(--line-dark); } .final__list li:first-child { grid-column: 1 / -1; } .final__list li:nth-child(odd):not(:first-child) { border-left: 1px solid var(--line-dark); padding-left: var(--e-texto); }
+.final__list a { display: flex; align-items: center; gap: var(--e-marca); min-height: 64px; font-weight: 500; } .final__list svg { flex: none; }
+@media (min-width: 810px) { .final__list { grid-template-columns: repeat(4, 1fr); } .final__list li:not(:first-child) { border-left: 1px solid var(--line-dark); padding-left: var(--e-texto); } .final__list li:nth-child(2) { border-left: 0; padding-left: 0; } }
+@media (min-width: 1200px) { .final__list { grid-template-columns: minmax(0, 2fr) repeat(4, minmax(0, 1fr)); } .final__list li:first-child { grid-column: auto; } .final__list li:nth-child(2) { border-left: 1px solid var(--line-dark); padding-left: var(--e-texto); } }
+.final .head { max-width: none; } @media (max-width: 359px) { .final__list li:first-child a { font-size: 14px; } }
+/* Pontos de 8 bits no espaço vazio do cartão branco; no celular não há cartão. */
+.perks__dots { display: none; } @media (min-width: 810px) { .perks { position: relative; } .perks__dots { display: block; position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 16px; pointer-events: none; } .perks > :not(.perks__dots) { position: relative; } }

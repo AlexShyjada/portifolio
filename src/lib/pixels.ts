@@ -1,4 +1,4 @@
-import { grid } from '@/components/Dots';
+import { grid } from '@/lib/dither';
 
 const DOT = 4, TILE = 8 * DOT, WIDE = 256;
 const strips = new Map<number, Promise<string>>();

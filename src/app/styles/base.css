@@ -33,10 +33,6 @@ main:focus { outline: none; }
 .frame { position: relative; border-inline: 1px solid var(--line); }
 .frame--fade { border-image: linear-gradient(var(--line-dark) 40%, var(--line-light)) 1; }
 .content { display: flex; flex-direction: column; gap: var(--gap); padding: var(--pad-y) var(--pad-x); }
-.joint { position: absolute; z-index: 1; top: 0; width: 16px; height: 16px; background: var(--line); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M0 0H7.5V16C7.500 4 7 0 0 0ZM16 0H8.500V16C8.500 4 9 0 16 0Z'/%3E%3C/svg%3E") center / 16px; }
-.joint--l { left: -8.5px; } .joint--r { right: -8.5px; }
-.joint--end { top: auto; bottom: 0; transform: scaleY(-1); }
-.joint--light { background: var(--line-light); }
 
 /* Grão fino sobre os degradês */
 .grad-1, .grad-2, .hero, .about, .final, .footer { isolation: isolate; }
@@ -46,7 +42,7 @@ main:focus { outline: none; }
 .grad-2 { background: linear-gradient(var(--ink), var(--deep-2)); }
 
 /* Tipografia */
-h2 { font: 500 var(--h2) var(--font); }
+h2 { font: 500 var(--h2) var(--font); letter-spacing: -0.03em; }
 .lead { color: var(--lead); }
 .label, .eyebrow { font: 500 var(--label)/24px var(--font); color: var(--brow); }
 .label.tint { color: var(--tint-2); }
@@ -55,7 +51,7 @@ h2 { font: 500 var(--h2) var(--font); }
 .eyebrow--s { font-size: min(16px, var(--label)); }
 .head { display: flex; flex-direction: column; gap: var(--head-gap); max-width: 880px; }
 .head--center { align-items: center; align-self: center; text-align: center; }
-@media (min-width: 810px) { h2 { letter-spacing: -0.5px; } .lead { font-size: 20px; line-height: 28px; } }
+@media (min-width: 810px) { .lead { font-size: 20px; line-height: 28px; } }
 
 /* Peças repetidas */
 .roll { flex: none; display: block; height: 24px; overflow: hidden; white-space: nowrap; }

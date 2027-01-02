@@ -18,6 +18,7 @@ export const person = {
   // Opcionais: 'https://wa.me/55DDDNUMERO' e 'voce@dominio.com'. Vazios, não aparecem.
   whatsapp: 'https://wa.me/5571993187966',
   email: 'contato.alexshyjada@gmail.com',
+  curriculo: '/curriculo/Curriculo-Alex-Shyjada.pdf',
 };
 
 /** Contatos do rodapé. O primeiro também é o destino dos botões de contato. */
@@ -36,7 +37,6 @@ export const nav = [
   { label: 'Projetos', href: '#projetos' },
   { label: 'Processo', href: '#processo' },
   { label: 'Sobre', href: '#sobre' },
-  { label: 'Experiência', href: '#experiencia' },
   { label: 'Contato', href: '#contato' },
 ];
 
@@ -206,6 +206,30 @@ export const about = {
   photos: [
     { src: '/fotos/alex-mar-notebook.webp', caption: 'Alex Shyjada com o notebook em uma mesa à beira-mar' },
   ] as { src: string; caption: string }[],
+  // Ticker entre o Sobre mim e a experiência. Fotos da galeria de Alex; sem nomes de outras pessoas.
+  moments: [
+    'Alex diante do Elevador Lacerda, em Salvador',
+    'Notebook com código aberto e dois milk-shakes ao lado',
+    'Alex e a esposa em um jantar',
+    'A Praça Castro Alves e a Baía de Todos os Santos',
+    'Bolo e café gelado em uma mesa de cafeteria',
+    'Píeres de madeira à beira da água',
+    'Mesa de trabalho com o Figma aberto no monitor',
+    'Alex e a esposa em uma escadaria antiga',
+    'Cachorro deitado, abraçado a um urso de pelúcia',
+    'O Farol da Barra no fim da tarde',
+    'Torta e chocolate gelado em uma cafeteria',
+    'Alex de óculos, com o mar ao fundo',
+    'Protótipo no Figma em dois monitores',
+    'Alex e a esposa em um jardim',
+    'Píeres e barcos na Baía de Todos os Santos',
+    'Cheesecake e café com leite perto da janela',
+    'Alex e a família em um jardim',
+    'Casa de pescadores e coqueiros no fim da tarde',
+    'Notebook com código aberto em um salão',
+    'Mãos dadas com aliança e um buquê de flores',
+    'Estacas de madeira na maré, com céu de nuvens',
+  ].map((alt, i) => ({ src: `/fotos/ticker/${String(i + 1).padStart(2, '0')}.webp`, alt })),
   // Valor profissional em poucas linhas: nem relato pessoal, nem processo de trabalho. Sem nomes de empresas.
   intro:
     'O design me acompanha desde a adolescência, e o front-end eu aprendi na universidade, em uma empresa júnior. De lá para cá, foram seis anos de UI/UX em plataformas para instituições públicas, sistemas de atendimento e de gestão de crédito e produtos para saúde e turismo: operações cheias de regras, que entrego em interfaces claras e fáceis de usar.',
@@ -218,11 +242,8 @@ export const about = {
 };
 
 export const jobs = [
-  { company: 'ServiceNet', role: 'Product Designer Pleno', period: '2022 até hoje', text: 'Projeto plataformas white-label de iGaming, web e mobile, adaptadas à marca de cada instituição pública. Criei e mantenho o design system desses produtos, com a acessibilidade como um dos focos.' },
-  { company: 'Ingenium Systems', role: 'Product Designer Júnior', period: '2020 a 2022', text: 'Fui responsável por todas as telas de três sistemas de atendimento e de gestão de equipes de suporte, por voz, chat e bots. Planejei os relatórios com quem iria usá-los.' },
-  { company: 'Klutch Tecnologia', role: 'Product Designer Júnior', period: '2021', text: 'Comecei no front-end e migrei para Product Design. Assumi o design de um sistema de gestão para agências de crédito e criei boa parte das telas, para desktop e celular.' },
-  { company: 'Saltur', role: 'Estágio em Tecnologia', period: '2020', text: 'Trabalhei na intranet da empresa do Figma ao código, com Next.js e Prismic CMS, e apoiei a infraestrutura de TI.' },
+  { company: 'ServiceNet', role: 'Product Designer Pleno', period: '2022 até hoje', text: 'Projeto plataformas white-label de iGaming para instituições públicas. Criei e mantenho o design system, com foco em acessibilidade.' },
+  { company: 'Ingenium Systems', role: 'Product Designer Júnior', period: '2020 a 2022', text: 'Projetei, sem equipe, todas as telas de três sistemas de atendimento e de gestão de equipes de suporte.' },
+  { company: 'Klutch Tecnologia', role: 'Product Designer Júnior', period: '2021', text: 'Comecei no front-end e assumi o design de um sistema de gestão para agências de empréstimos.' },
+  { company: 'Saltur', role: 'Estágio em Tecnologia', period: '2020', text: 'Trabalhei na intranet da empresa, do Figma ao código, com Next.js e Prismic CMS.' },
 ];
-
-export const volunteering =
-  'No Ânima Hub, rede de laboratórios de inovação da Ânima Educação, projetei telas para estudantes encontrarem squads e criei o design system. Na InfoJr, empresa júnior de informática da UFBA, estruturei e liderei o primeiro time de UX/UI.';

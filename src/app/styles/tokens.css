@@ -30,7 +30,7 @@
   --line-light: rgb(0 0 0 / 0.15);
   --line-dark: rgb(255 255 255 / 0.2);
 
-  --font: 'Manrope Variable', system-ui, sans-serif;
+  --font: 'Loligora Variable', system-ui, sans-serif;
   /* Rótulos pequenos: acompanham a largura da tela, como os títulos. */
   --label: clamp(14px, calc(7.2px + 0.75vw), 18px);
 
@@ -47,5 +47,5 @@
   :root { --gutter: 40px; --pad-x: 40px; --pad-y: 96px; --gap: 64px; --head-gap: 24px; --h2: 40px/48px; }
 }
 @media (min-width: 1200px) {
-  :root { --pad-x: 64px; --pad-y: 120px; }
+  :root { --pad-x: 64px; --pad-y: 120px; --h2: clamp(44px, 3.34vw, 56px)/1.16; }
 }

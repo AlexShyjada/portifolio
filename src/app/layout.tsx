@@ -1,13 +1,16 @@
 import type { Metadata, Viewport } from 'next';
 import { home, share, SITE } from '@/lib/seo';
 import { Cookies } from '@/components/Cookies';
-import '@fontsource-variable/manrope/index.css';
+import '@fontsource-variable/loligora/index.css';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/sections.css';
 import './styles/process.css';
 import './styles/viewer.css';
 import './styles/study.css';
+import './styles/titulos.css';
+import './styles/espacos.css';
+import './styles/menu.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
