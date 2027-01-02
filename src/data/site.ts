@@ -242,11 +242,14 @@ export const about = {
 };
 
 export const jobs = [
-  { company: 'ServiceNet', role: 'Product Designer Pleno', period: '2022 até hoje', text: 'Projeto plataformas white-label de iGaming, web e mobile, adaptadas à marca de cada instituição pública. Criei e mantenho o design system desses produtos, com a acessibilidade como um dos focos.' },
-  { company: 'Ingenium Systems', role: 'Product Designer Júnior', period: '2020 a 2022', text: 'Fui responsável por todas as telas de três sistemas de atendimento e de gestão de equipes de suporte, por voz, chat e bots. Planejei os relatórios com quem iria usá-los.' },
-  { company: 'Klutch Tecnologia', role: 'Product Designer Júnior', period: '2021', text: 'Comecei no front-end e migrei para Product Design. Assumi o design de um sistema de gestão para agências de crédito e criei boa parte das telas, para desktop e celular.' },
-  { company: 'Saltur', role: 'Estágio em Tecnologia', period: '2020', text: 'Trabalhei na intranet da empresa do Figma ao código, com Next.js e Prismic CMS, e apoiei a infraestrutura de TI.' },
+  { company: 'ServiceNet', role: 'Product Designer Pleno', period: '2022 até hoje', text: 'Projeto plataformas white-label de iGaming para instituições públicas. Criei e mantenho o design system, com foco em acessibilidade.' },
+  { company: 'Ingenium Systems', role: 'Product Designer Júnior', period: '2020 a 2022', text: 'Projetei, sem equipe, todas as telas de três sistemas de atendimento e de gestão de equipes de suporte.' },
+  { company: 'Klutch Tecnologia', role: 'Product Designer Júnior', period: '2021', text: 'Comecei no front-end e assumi o design de um sistema de gestão para agências de empréstimos.' },
+  { company: 'Saltur', role: 'Estágio em Tecnologia', period: '2020', text: 'Trabalhei na intranet da empresa, do Figma ao código, com Next.js e Prismic CMS.' },
 ];
 
-export const volunteering =
-  'No Ânima Hub, rede de laboratórios de inovação da Ânima Educação, projetei telas para estudantes encontrarem squads e criei o design system. Na InfoJr, empresa júnior de informática da UFBA, estruturei e liderei o primeiro time de UX/UI.';
+export const volunteering = {
+  label: 'Voluntariado',
+  places: 'Ânima Hub e InfoJr',
+  text: 'Na Ânima Educação, criei o design system do Ânima Hub. Na InfoJr, estruturei e liderei o primeiro time de UX/UI.',
+};

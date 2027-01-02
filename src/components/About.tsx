@@ -2,7 +2,6 @@ import { about, jobs, person, volunteering } from '@/data/site';
 import { Gallery } from './Gallery';
 import { Moments } from './Moments';
 import { Sea } from './Sea';
-import { Slider } from './Slider';
 import { Words } from './Words';
 import { Eyebrow, PillCta, Section } from './ui';
 
@@ -24,14 +23,12 @@ export function About() {
       <Moments />
       <div className="perks" id="experiencia" data-in="">
         <h2 data-in="" data-kind="title"><Words>Experiência <span className="soft">profissional</span></Words></h2>
-        <div className="perks__side">
-          <Slider className="perks__list" label="Experiência" count={jobs.length}>
-            {jobs.map((j) => <li key={j.company}><p className="label">{j.period}</p><h3>{j.company}</h3><p><b>{j.role}.</b> {j.text}</p></li>)}
-          </Slider>
-          <div className="perks__wide grad-1 on-dark">
-            <p className="label tint">Voluntariado</p>
-            <div><p>{volunteering}</p><PillCta text="Ver no LinkedIn" href={person.linkedin} /></div>
-          </div>
+        <div className="trail">
+          <ol className="trail__list">
+            {jobs.map((j) => <li key={j.company}><p className="label">{j.period}</p><div><h3>{j.company}</h3><p className="trail__role">{j.role}</p><p>{j.text}</p></div></li>)}
+            <li><p className="label">{volunteering.label}</p><div><h3>{volunteering.places}</h3><p>{volunteering.text}</p></div></li>
+          </ol>
+          <PillCta text="Ver no LinkedIn" href={person.linkedin} />
         </div>
       </div>
     </Section>
