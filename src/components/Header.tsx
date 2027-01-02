@@ -57,10 +57,9 @@ export function Header({ base = '' }: { base?: string }) {
       </div>
       <dialog className="menu on-dark" ref={menu} aria-label="Menu" onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
         <div>
-          <p className="menu__top">Menu<button type="button" aria-label="Fechar menu" onClick={close}><X size={18} aria-hidden="true" /></button></p>
-          <nav aria-label="Menu">{nav.map((l, i) => <a key={l.href} href={base + l.href} onClick={close}><span aria-hidden="true">0{i + 1}</span>{l.label}</a>)}</nav>
-          <p className="menu__status"><i aria-hidden="true" />Product Designer em Salvador, Bahia</p>
-          <p className="menu__social">{contacts.map((c) => <a key={c.label} {...link(c.href)}>{c.label}</a>)}</p>
+          <p className="menu__top">Menu<button type="button" aria-label="Fechar menu" onClick={close}><X size={32} strokeWidth={1.5} aria-hidden="true" /></button></p>
+          <nav aria-label="Menu">{nav.map((l) => <a key={l.href} href={base + l.href} onClick={close}>{l.label}</a>)}</nav>
+          <p className="menu__social">{contacts.filter((c) => c.icon === 'whatsapp' || c.icon === 'linkedin').map((c) => <a key={c.label} {...link(c.href)}>{c.label}</a>)}</p>
         </div>
       </dialog>
     </header>

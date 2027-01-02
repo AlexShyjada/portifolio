@@ -18,6 +18,7 @@ export const person = {
   // Opcionais: 'https://wa.me/55DDDNUMERO' e 'voce@dominio.com'. Vazios, não aparecem.
   whatsapp: 'https://wa.me/5571993187966',
   email: 'contato.alexshyjada@gmail.com',
+  curriculo: '/curriculo/Curriculo-Alex-Shyjada.pdf',
 };
 
 /** Contatos do rodapé. O primeiro também é o destino dos botões de contato. */
@@ -36,7 +37,6 @@ export const nav = [
   { label: 'Projetos', href: '#projetos' },
   { label: 'Processo', href: '#processo' },
   { label: 'Sobre', href: '#sobre' },
-  { label: 'Experiência', href: '#experiencia' },
   { label: 'Contato', href: '#contato' },
 ];
 
@@ -247,9 +247,3 @@ export const jobs = [
   { company: 'Klutch Tecnologia', role: 'Product Designer Júnior', period: '2021', text: 'Comecei no front-end e assumi o design de um sistema de gestão para agências de empréstimos.' },
   { company: 'Saltur', role: 'Estágio em Tecnologia', period: '2020', text: 'Trabalhei na intranet da empresa, do Figma ao código, com Next.js e Prismic CMS.' },
 ];
-
-export const volunteering = {
-  label: 'Voluntariado',
-  places: 'Ânima Hub e InfoJr',
-  text: 'Na Ânima Educação, criei o design system do Ânima Hub. Na InfoJr, estruturei e liderei o primeiro time de UX/UI.',
-};

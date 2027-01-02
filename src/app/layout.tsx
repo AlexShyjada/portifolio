@@ -10,6 +10,7 @@ import './styles/viewer.css';
 import './styles/study.css';
 import './styles/titulos.css';
 import './styles/espacos.css';
+import './styles/menu.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),

@@ -1,9 +1,9 @@
-import { about, jobs, person, volunteering } from '@/data/site';
+import { about, jobs, person } from '@/data/site';
 import { Gallery } from './Gallery';
 import { Moments } from './Moments';
 import { Sea } from './Sea';
 import { Words } from './Words';
-import { Eyebrow, PillCta, Section } from './ui';
+import { Eyebrow, PillCta, PillDownload, Section } from './ui';
 
 export function About() {
   return (
@@ -22,13 +22,14 @@ export function About() {
       </div>
       <Moments />
       <div className="perks" id="experiencia" data-in="">
-        <h2 data-in="" data-kind="title"><Words>Experiência <span className="soft">profissional</span></Words></h2>
+        <div className="perks__head">
+          <h2 data-in="" data-kind="title"><Words>Experiência <span className="soft">profissional</span></Words></h2>
+          <div className="perks__links"><PillCta text="Ver no LinkedIn" href={person.linkedin} /><PillDownload text="Baixar currículo" kind="PDF" href={person.curriculo} /></div>
+        </div>
         <div className="trail">
           <ol className="trail__list">
             {jobs.map((j) => <li key={j.company}><p className="label">{j.period}</p><div><h3>{j.company}</h3><p className="trail__role">{j.role}</p><p>{j.text}</p></div></li>)}
-            <li><p className="label">{volunteering.label}</p><div><h3>{volunteering.places}</h3><p>{volunteering.text}</p></div></li>
           </ol>
-          <PillCta text="Ver no LinkedIn" href={person.linkedin} />
         </div>
       </div>
     </Section>

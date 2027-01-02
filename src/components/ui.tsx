@@ -1,4 +1,4 @@
-import { ArrowRight, Mail } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { contacts } from '@/data/site';
 import { brandPaths, type BrandName } from '@/lib/brand-icons';
@@ -11,7 +11,7 @@ export function Brand({ name, size = 16, color = false }: { name: BrandName; siz
 }
 
 export function ContactIcon({ icon, size = 16 }: { icon: BrandName | 'mail'; size?: number }) {
-  return icon === 'mail' ? <Mail size={size} strokeWidth={1.75} aria-hidden="true" /> : <Brand name={icon} size={size} />;
+  return icon === 'mail' ? <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg> : <Brand name={icon} size={size} />;
 }
 
 export function Roll({ text }: { text: ReactNode }) {
@@ -31,6 +31,11 @@ export const link = (href: string) => (href.startsWith('http') ? { href, target:
 
 export function PillCta({ text, href = contacts[0].href }: { text: string; href?: string }) {
   return <a className="pill" {...link(href)}><Avatar /><Roll text={text} /><ArrowRight size={16} aria-hidden="true" /></a>;
+}
+
+/** Par do PillCta para baixar um arquivo; `kind` diz o formato. */
+export function PillDownload({ text, kind, href }: { text: string; kind: string; href: string }) {
+  return <a className="pill pill--line" href={href} download=""><span className="pill__kind">{kind}</span><Roll text={text} /><svg viewBox="0 0 24 24" width={16} height={16} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7" /></svg></a>;
 }
 
 export function ContactButton({ text, light, rise }: { text: string; light?: boolean; rise?: boolean }) {
