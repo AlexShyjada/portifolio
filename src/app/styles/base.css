@@ -33,10 +33,6 @@ main:focus { outline: none; }
 .frame { position: relative; border-inline: 1px solid var(--line); }
 .frame--fade { border-image: linear-gradient(var(--line-dark) 40%, var(--line-light)) 1; }
 .content { display: flex; flex-direction: column; gap: var(--gap); padding: var(--pad-y) var(--pad-x); }
-.joint { position: absolute; z-index: 1; top: 0; width: 16px; height: 16px; background: var(--line); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M0 0H7.5V16C7.500 4 7 0 0 0ZM16 0H8.500V16C8.500 4 9 0 16 0Z'/%3E%3C/svg%3E") center / 16px; }
-.joint--l { left: -8.5px; } .joint--r { right: -8.5px; }
-.joint--end { top: auto; bottom: 0; transform: scaleY(-1); }
-.joint--light { background: var(--line-light); }
 
 /* Grão fino sobre os degradês */
 .grad-1, .grad-2, .hero, .about, .final, .footer { isolation: isolate; }

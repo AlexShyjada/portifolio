@@ -60,8 +60,6 @@ export function Section({ id, className, tone = 'light', toneEnd, labelledby, as
       {backdrop}
       <div className="container">
         <div className={cx('frame', toneEnd && 'frame--fade')}>
-          <i className="joint joint--l" aria-hidden="true" /><i className="joint joint--r" aria-hidden="true" />
-          <i className={cx('joint joint--end joint--l', toneEnd && `joint--${toneEnd}`)} aria-hidden="true" /><i className={cx('joint joint--end joint--r', toneEnd && `joint--${toneEnd}`)} aria-hidden="true" />
           <div className="content">{children}</div>
         </div>
       </div>

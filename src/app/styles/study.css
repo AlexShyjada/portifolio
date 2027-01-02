@@ -1,6 +1,5 @@
 /* Estudo de caso */
 .study-hero { --bg: linear-gradient(in oklab, var(--ink) 8%, var(--deep-1)); isolation: isolate; border-top: 0; padding-top: 64px; }
-.study-hero > .container > .frame > .joint:not(.joint--end) { display: none; }
 .study-hero .content { gap: 40px; padding-top: 32px; }
 .study__back { display: inline-flex; align-items: center; gap: 8px; width: fit-content; min-height: 44px; color: var(--n-300); font-weight: 500; } .study__back:hover { color: var(--white); }
 .study__facts { display: grid; gap: 20px 40px; padding-top: 24px; border-top: 1px solid var(--line-dark); }

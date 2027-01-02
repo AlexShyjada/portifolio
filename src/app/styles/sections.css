@@ -29,7 +29,6 @@
 
 /* Abertura */
 .hero { --bg: radial-gradient(in oklab 90% 560px at 50% 100%, oklch(from var(--brand-1) 0.5 min(c, 0.095) h / 0.55), oklch(from var(--brand-1) 0.46 min(c, 0.095) h / 0.2) 52%, oklch(from var(--brand-1) 0.38 min(c, 0.09) h / 0)), linear-gradient(in oklab, var(--ink) 8%, var(--deep-2) 36%, var(--deep-1) 70%, var(--halo)); padding-top: 64px; }
-.hero > .container > .frame > .joint:not(.joint--end) { display: none; }
 .hero .content { gap: 64px; }
 .hero__head { display: grid; gap: 24px; justify-items: start; }
 .status { display: flex; align-items: center; font: 500 var(--label)/24px var(--font); color: var(--n-400); } .status i { margin-inline: 8px 12px; }
@@ -138,7 +137,7 @@ h1 { font-size: clamp(30px, calc(11.2vw - 9px), 68px); line-height: 1.12; letter
 @media (min-width: 1200px) { .sea { grid-area: 2 / 1; align-self: end; } .sea ~ .head { grid-area: 1 / 1; } .sea ~ .about__text { grid-area: 1 / 2 / 3; } }
 
 /* Chamada final */
-.final { border-top: 0; --bg: var(--deep-2); --line: var(--line-dark); } .final .joint:not(.joint--end) { display: none; }
+.final { border-top: 0; --bg: var(--deep-2); --line: var(--line-dark); }
 .final .content { padding-top: 40px; } .final__grid { display: grid; gap: 32px; } .final__side { display: grid; align-content: space-between; gap: 32px; } .final__side ul { display: grid; gap: 16px; } .final__side li { display: flex; gap: 12px; color: var(--n-300); } .final__side li svg { color: var(--tint-2); }
 @media (min-width: 810px) { .final__side li { font-size: 20px; line-height: 28px; } }
 @media (min-width: 1200px) { .final__grid { grid-template-columns: 1fr 1fr; gap: 80px; } .final .marquee { margin-block: 16px; } }
