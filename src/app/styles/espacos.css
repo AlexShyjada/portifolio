@@ -9,8 +9,9 @@
 :root { --e-dentro: 4px; --e-marca: 8px; --e-texto: 16px; --e-acao: 32px; --e-bloco: 64px; --e-secao: 64px; }
 @media (min-width: 810px) { :root { --e-secao: 128px; } }
 
-/* 1. Hero */
-.hero .content { gap: var(--e-bloco); padding-block: var(--e-secao); }
+/* 1. Hero: a navbar e a abertura são blocos da mesma tela, não duas seções. */
+.hero { --e-topo: var(--e-acao); } @media (min-width: 810px) { .hero { --e-topo: var(--e-bloco); } }
+.hero .content { gap: var(--e-bloco); padding-block: var(--e-topo) var(--e-secao); }
 .hero .status i { margin-right: var(--e-marca); }
 .hero .hero__head { row-gap: 0; column-gap: var(--e-acao); }
 h1 { line-height: round(1.12em, 4px); } .hero h1 { margin-top: var(--e-texto); }
