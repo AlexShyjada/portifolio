@@ -1,0 +1,33 @@
+/* Títulos em traço leve. Os menores ficam no peso normal, para não perder leitura. */
+h2 { font-weight: 300; letter-spacing: -0.035em; }
+h3, .work__name h3, .step__head button, .menu nav a, .stats strong, .clients__cta, .policy h2 { font-weight: 400; letter-spacing: -0.02em; }
+.clients__cta .pill { font-weight: 500; }
+
+/* Espaços: escala de 8 px, com meio passo de 4. Quanto mais próximo o assunto, menor o espaço:
+   8 no mesmo texto, 24 no mesmo bloco, 32 antes de uma ação, 64 a 96 entre blocos, 80 a 120 entre seções (--pad-y). */
+:root { --s-1: 8px; --s-2: 16px; --s-3: 24px; --s-4: 32px; --s-8: 64px; --s-12: 96px; }
+.header__nav a { padding-inline: 12px; }
+.about__text .bullets li { padding-left: var(--s-3); }
+.study__body :is(th, td) { padding-block: var(--s-2); }
+.cookies .cookies__yes { padding-inline: var(--s-2); }
+
+/* Cartões de projeto: a categoria é uma tag junto do nome, e os botões de uma mesma linha ficam alinhados. */
+@media (min-width: 640px) {
+  .work { row-gap: var(--s-8); }
+  .work > li { display: flex; flex-direction: column; }
+  .work__name { justify-content: flex-start; align-items: center; gap: var(--s-1) 12px; margin-top: var(--s-3); }
+  .work__name span { display: inline-flex; align-items: center; height: 28px; padding-inline: 12px; border-radius: 999px; background: color-mix(in oklab, var(--brand-1) 16%, var(--white)); color: var(--deep-1); font-size: 14px; line-height: 20px; font-weight: 500; }
+  .work__text { margin-top: var(--s-1); }
+  .work__links { margin-top: auto; padding-top: var(--s-4); }
+}
+/* Em duas colunas estreitas, a tag vai sempre para baixo do nome, para os cartões ficarem iguais. */
+@media (min-width: 640px) and (max-width: 1199px) { .work > li:not(:first-child, :last-child:nth-child(even)) .work__name { flex-direction: column; align-items: flex-start; } .work > li:not(:first-child, :last-child:nth-child(even)) .work__text { margin-top: 12px; } }
+@media (max-width: 639px) { .caption .caption__links { margin-top: var(--s-3); } }
+
+@media (min-width: 1200px) {
+  .work { row-gap: var(--s-12); }
+  .work__name h3 { font-size: 32px; line-height: 40px; }
+  .step__head button { font-size: 28px; line-height: 36px; }
+  .perks h3 { font-size: 24px; line-height: 32px; }
+  .study__body h3 { font-size: 28px; line-height: 36px; }
+}
